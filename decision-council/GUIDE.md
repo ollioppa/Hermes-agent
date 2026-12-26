@@ -4,27 +4,15 @@
 
 ## Quickstart
 
-- **Purpose:** stress-test an uncertain architecture, plan or root-cause thesis and retain a reasoned verdict, sources and limits.
-- **Why not normal chat?** The reusable method separates evidence collection, four blind challenges, a challenge to their shared frame and final synthesis. Two human checkpoints and saved progress make that process inspectable and resumable. A capable chat agent could organize it manually; this project supplies the contract and record coordinator. It does not establish superior model intelligence or guarantee correctness.
-- **Good fit:** a consequential decision with plausible alternatives and evidence that deserves adversarial scrutiny. A simple lookup or straightforward known edit is better handled directly.
-- **First action:** make `decision-council/SKILL.md` and its references available through the host's supported instruction mechanism, then use the prompt below. No slash command or installation location is assumed.
-- **Expected result:** a plain-language verdict and saved `report.md`, including findings, sources, uncertainty and requested/observed model records. “Undecidable” can be a complete result; missing roles cannot.
+- **When to use it** — Several reviewers can agree because they all accepted the same faulty premise. For a consequential plan or suspected cause, you want to know what could overturn that agreement. A simple lookup can go straight to chat.
+- **What changes** — You approve the question and models. One agent gathers the facts for you to check. Four reviewers assess those facts without seeing each other’s answers. Another reviewer challenges what they all took for granted. A final reviewer weighs the evidence. The workflow saves the reasoning so you can inspect it without coordinating each review yourself.
+- **Before you start** — Make [SKILL.md](SKILL.md) and its references available to the main agent. It needs Python 3.10+, authorized file and tool access, private storage outside Git and this package, and seven isolated role contexts with verified model selection. One model can fill all seven roles separately. If the host cannot isolate the reviews or verify the models, [check the requirements](#before-starting) before proceeding.
+- **Ask** — “Use Decision Council to review this rollout plan. What could fail, and what evidence would change the decision?” Supply the plan or its path.
+- **Check the result** — Read the saved `report.md` for the verdict, sources, uncertainties and a check that could change it. “Undecidable” is valid. Check the coordinator’s `complete` status and compare requested and observed models in the run records. An incomplete run can also produce a report. You decide whether to act.
 
-```text
-Question + models → Grounding → YOU review facts
-                                   ↓
-                        Four mutually blind workers
-                                   ↓
-                      Outflanker → Chair → Saved verdict
-                                               ↓
-                                  YOU decide what happens next
-```
+**Question → approved facts → four independent reviews → shared assumptions challenged → saved verdict**
 
-**Start in the main conversation:**
-
-> Use Decision Council to review this plan: <file>. What could fail, and what evidence would change the decision?
-
-Replace `<file>` with the real plan. Agree scope, thesis/antithesis and explicit available models; choose an authorized private records folder; review the gathered facts before workers start. The canonical introduction is `decision-council/START-HERE.html`; its quickstart and presentation remain the primary user journey. `decision-council/demo.html` is an offline fictional illustration, not a runnable Council session.
+[Offline introduction](START-HERE.html#quickstart) · [Fictional example](demo.html)
 
 ## Before starting
 

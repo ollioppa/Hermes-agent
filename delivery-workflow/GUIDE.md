@@ -4,26 +4,15 @@
 
 ## Quickstart
 
-- **Purpose:** carry an idea or substantial existing-system change through implementation, actual verification and documented handover.
-- **Why not ordinary coding chat?** The reusable contract makes scope, phase choices, recorded evidence and resumption explicit. A small Python coordinator returns the next assignment and checks saved records. It does not make the model smarter, write the product by itself or deploy it. Small known edits and read-only questions usually need no full workflow.
-- **Good fit:** connected changes, uncertain implementation paths and work resumed across sessions. An empty project folder is a valid start.
-- **Prepare:** a host that can read instructions, edit the authorized project, execute local commands, preserve real evidence and resume; Python 3.10+, PyYAML, jsonschema and Git; approved private records/configuration locations outside all Git ancestors and the package.
-- **First action:** supply `delivery-workflow/SKILL.md` and its references through the host's documented mechanism. Use the request below; no universal slash command is assumed.
-- **Expected result:** working files and usage instructions, real verification evidence, retained receipts and a report. A successful final `check` establishes evidence completion—not publication or semantic correctness.
+- **When to use it** — A change spans several sessions. The last message says “done”, but you cannot tell which version was tested, which checks ran or where to resume. Use this for a new build, even in an empty folder, or a substantial change. A small known edit usually needs only a direct request.
+- **What changes** — The host agent builds and tests the actual files. A Python coordinator checks saved records and returns the next assignment. After a break you can inspect the evidence and continue from the recorded state.
+- **Prepare** — Load [SKILL.md](SKILL.md) and its references into a host with authorized project edits, local commands and persistent files. Provide Python 3.10+, PyYAML, jsonschema and Git. Keep private records and configuration outside the package and all Git working trees. [Setup and commands](README.md#prerequisites-and-first-use).
+- **Ask** — “Use Delivery Workflow to build a small CSV exporter in this folder. Use two fictional contacts with name and city. Agree the output with me, test the exported file, save the evidence and give me the run directory with the result. Keep deployment separate.”
+- **Check the result** — Expect working files, instructions and a report tied to the checks performed. To resume from the repository root, replace `<run-dir>` in `python3 delivery-workflow/scripts/arc_run.py status <run-dir>` with the directory returned by [`audit`](#existing-cli-action-result-and-next-step). A successful final `check` confirms the required evidence is recorded. You still need to judge whether those tests cover the desired behavior.
 
-```text
-Outcome → private task → audit → host designs/builds/checks
-                            ↑                ↓
-                       next assignment ← record real evidence
-                                             ↓
-                               postmortem → check → handover
-```
+**Agree the outcome → build → test the result → save evidence → resume or hand over**
 
-**Suggested user prompt, composed from the existing contract:**
-
-> Use Delivery Workflow to implement this scoped change in <project-folder>: <outcome>. Reuse the existing design and tests. Agree only unresolved material choices and permission boundaries. Keep private task/evidence records outside Git, verify the actual changed artifact, and hand over working files, use instructions, actual checks and remaining gaps. Do not commit, push, deploy or schedule without separate authorization.
-
-This is an ordinary-language request, not a new CLI. The primary introduction remains `delivery-workflow/START-HERE.html`; `delivery-workflow/README.md` remains the canonical command quickstart. `delivery-workflow/demo.html` shows a hypothetical document tool, not an execution record.
+[Offline introduction](START-HERE.html) · [Hypothetical example](demo.html)
 
 ## Prepare once without weakening the storage guard
 

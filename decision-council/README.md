@@ -1,21 +1,23 @@
 # Decision Council
 
-**Start here: [User guide](GUIDE.md).** Purpose, first steps and expected results.
+**[Quickstart](GUIDE.md#quickstart)** · [Full guide](GUIDE.md)
 
 For technical depth: [open the walkthrough](https://ollioppa.github.io/Hermes-agent/decision-council/walkthrough.html). Its [source manifest](walkthrough.json) is for inspection, not required reading.
 
 Created by Roland Chotika with AI assistance.
 
-Stress-test an uncertain design, plan or root-cause thesis. The method combines a shared evidence base with independent challenges and a saved verdict; it informs a decision without approving or executing changes.
+Several reviewers can agree because they share a faulty assumption. Decision Council organizes four independent reviews of the same evidence, then asks a separate reviewer to challenge their common ground. You get a saved verdict with reasons and uncertainties, and retain the decision to act.
 
-**Grounding → human fact review → four blind workers → outflanker → chair**
+**Grounding → human fact review → four independent reviews → shared assumptions challenged → verdict**
 
 ## Start
+
+Use independent reviews to catch objections that a single discussion might miss. A separate reviewer then checks assumptions shared by all four. Confirm [host capabilities](#required-capabilities-and-execution-boundary) before starting.
 
 1. Make [SKILL.md](SKILL.md) and its references available to the main agent. No installation destination, UI command or automatic registration is assumed.
 2. Ask: “Use Decision Council to review this plan: <file>. What could fail, and what evidence would change the decision?”
 3. Agree scope, thesis/antithesis and explicit available models. Choose a private folder outside Git repositories and this package. Review the gathered facts before the four workers begin.
-4. Expect a plain-language verdict and saved report with findings, sources, limitations and model records. A complete workflow may conclude that the question is undecidable; an incomplete workflow is not a completed verdict.
+4. Check the coordinator for `complete` and compare requested and observed models in the private run records. The seven roles gather facts, conduct four independent reviews, challenge shared assumptions and weigh the evidence. Expect a plain-language verdict and saved report with findings, sources, limitations and model records. A complete workflow may conclude that the question is undecidable; an incomplete workflow is not a completed verdict.
 
 [Read the visual guide](START-HERE.html) or [explore the fictional interactive examples](demo.html). Both are offline documents; the demo invokes no models and writes no reports. An ordinary conversation is sufficient for a simple lookup.
 

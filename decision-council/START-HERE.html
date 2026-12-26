@@ -150,6 +150,7 @@
       footer .shell { flex-direction:column; gap:10px; }
       footer a { margin:0 16px 0 0; }
     }
+    @media(max-width:380px) { nav { max-width:100%; flex-wrap:wrap; justify-content:center; border-radius:14px; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
     @media print {
       .topbar { position:static; }
@@ -314,9 +315,9 @@
         <div class="quick-grid">
           <ul class="answers">
             <li><strong>What does it do?</strong>Tests a decision and returns a recommendation, its evidence and the check that could change it.</li>
-            <li><strong>Why use Decision Council?</strong>It organises four independent reviews, challenges their shared assumptions and saves the reasoning. You do not have to set up that process each time.</li>
+            <li><strong>Why use Decision Council?</strong>Four reviewers can agree for the same wrong reason. The method separates their reviews, challenges shared assumptions and saves the evidence behind the verdict.</li>
             <li><strong>When is it useful?</strong>For a design, plan or suspected cause with plausible alternatives. Use an ordinary chat for a simple lookup.</li>
-            <li><strong>What do I need?</strong>A question; relevant sources if you have them. Decision Council needs Python 3.10+ and environment support for separate agents with selectable models. The main agent checks the setup. <a href="#install">Check setup ↓</a></li>
+            <li><strong>What do I need?</strong>Load SKILL.md and its references. The host needs Python 3.10+ and seven isolated roles with verified models. The main agent checks the setup. <a href="#install">Check setup ↓</a></li>
           </ul>
           <div class="start-panel">
             <h2>Start in your main conversation</h2>
@@ -328,7 +329,7 @@ What could go wrong, and what should we check before proceeding?</code></pre>
               <li><strong>Agree the review.</strong> Confirm the question, boundary and proposed models.</li>
               <li><strong>Review the facts.</strong> Correct gaps or mistakes before the four agents begin.</li>
             </ol>
-            <p class="result"><strong>Then:</strong> read the explanation and saved <code>report.md</code>. Expect reasons, unresolved questions and a next check. “Undecidable” is a valid result.</p>
+            <p class="result"><strong>Then:</strong> read the explanation and saved <code>report.md</code>. Check for <code>complete</code> and compare requested and observed models. A report alone can be incomplete. “Undecidable” is a valid result.</p>
           </div>
         </div>
         <div class="jump-links" aria-label="Quickstart details"><a href="#install">Setup</a><a href="#sources">Sources</a><a href="#models">Model choices</a><a href="#report">Read the result</a><a href="#help">Help</a></div>

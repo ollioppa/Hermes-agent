@@ -1,20 +1,22 @@
 # Project Discovery
 
-**Start here: [User guide](GUIDE.md).** Purpose, first steps and expected results.
+**[Quickstart](GUIDE.md#quickstart)** · [Full guide](GUIDE.md)
 
 For technical depth: [open the walkthrough](https://ollioppa.github.io/Hermes-agent/project-discovery/walkthrough.html). Its [source manifest](walkthrough.json) is for inspection, not required reading.
 
 Created by Roland Chotika with AI assistance.
 
-Clarify an uncertain question, task or spike before committing to work. Adaptive questions turn supplied evidence and user answers into a saved answer or actionable handoff—not an unsolicited implementation project.
+When a request leaves a decision open, a handoff can turn a guess into a requirement. Project Discovery asks the questions that affect the outcome and saves the answers alongside unresolved issues. The next person can see what still needs deciding before work begins.
 
 **Sources → material question → user answer → saved answer/handoff**
 
 ## Start
 
+If a request could mean two things, ask the agent to clarify it before implementation. Check the saved handoff for both the decisions and any remaining uncertainty.
+
 1. Make [SKILL.md](SKILL.md) and its relative references available to your agent. No particular installation path or UI command is assumed.
 2. Ask: “Use Project Discovery to clarify this question: …”. The agent reads relevant supplied evidence and asks only questions whose answers could change the result.
-3. On first use, choose private storage. At completion, expect an actual saved report, its path and a brief answer. Task readiness is not permission to execute.
+3. On first use, choose private storage. At completion, expect an actual saved report, its path and a brief answer. Check that the report separates facts from proposals and identifies what blocks the next step. For instance, if an undecided audience determines which fields may be exported, keep the export task in Draft. Ready means clear enough to proceed, without granting permission to execute.
 
 Use an ordinary direct answer when the request is already clear. This method adds adaptive clarification, explicit evidence boundaries, a reusable handoff and optional user-confirmed learning—not a requirement for seven agents.
 
