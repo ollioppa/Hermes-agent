@@ -10,9 +10,9 @@ Seven practical projects by **Roland Chotika**, developed with AI assistance. Tu
 
 ## Pick the problem you have
 
-### “What if I’m asking the wrong question?”
+### “Why does the AI keep refining the same idea?”
 
-- **[Open Exploration](open-exploration/GUIDE.md)** lets an assistant reconsider the goal and follow an unexpected idea through several turns. [See how one detail changes a story](https://ollioppa.github.io/Hermes-agent/open-exploration/walkthrough.html).
+- **[Open Exploration](open-exploration/GUIDE.md)** helps when a follow-up turns one suggestion into the whole plan. The assistant looks for assumptions it can challenge without waiting for you to redirect it. [Compare two answers to the same question](https://ollioppa.github.io/Hermes-agent/open-exploration/walkthrough.html).
 
 ### “I need to decide what to build—and finish it properly.”
 

@@ -1,50 +1,50 @@
 {
   "title": "Open Exploration",
-  "version": 1,
+  "version": 2,
   "authority": {
     "SKILL.md": "94b98b39be166bf89fa0faa76d053e0d4e9286c9823a25b064f7a68547654f78",
-    "README.md": "4ccaa45fa5ec8f3331bc1a1eb951829201ccbccce0dbdb6a05dc090a99123ffc",
-    "GUIDE.md": "a83872f6bd5578bb0da9ba5bfaa7f4cc7434b673a0d6a01336e0fca59144fc2c",
-    "map.svg": "abd78ae22029db6b741b568db1493355d3ff8e9f563642c20b320474a85cd35c",
+    "README.md": "41e087b138e426f80343d5dec9118eeefccd071403b55cc491f6d38f62a515bf",
+    "GUIDE.md": "7bb64249c9bc1fd59abd6c253852fc9ff9a186514216a4a2102fb81917156859",
+    "map.svg": "3e47f223d38b200fbf4618c0952701a0f5a7684437039aea673171ccb746ba17",
     "LICENSE": "5b4841ac7396cd5a7dbeb10f716f0b771744e644c1af8bc0773a76dc23c5054a"
   },
-  "scenario": "Illustrative dialogue. No runtime execution.",
+  "scenario": "Illustrative repair shop dialogue. No runtime execution.",
   "stages": [
     {
-      "title": "Start with a subject",
-      "example": "“Fly free. How can we finish our novel sooner?” An invitation opens the inquiry. A quotation by itself does not.",
+      "title": "How one suggestion becomes the plan",
+      "example": "“How can our repair shop fix more items per hour?” The assistant suggests a fast lane. You ask how to staff it, then how to schedule breaks. Suddenly you’re planning a second queue. Nobody asked whether speed was the right goal.",
       "file": "SKILL.md",
       "line": 1,
       "end_line": 10,
       "code": "---\nname: open-exploration\ndescription: \"Use on explicit invitations such as Flieg frei, Fliege frei, Fliegt frei, Fly free or a request for sustained open exploration. Explore beyond the original goal and keep that freedom through follow-ups. Mentions and quotes alone do not activate it.\"\nversion: 1.0.0\n---\n\n# Open Exploration\n\nTake responsibility for where the inquiry goes. Answer in the user's language. Start from the live conversation. If there is no subject at all, ask for a starting point. Leave the direction open.\n"
     },
     {
-      "title": "Change the question",
-      "example": "Perhaps the ending is already on page 60. What changes if the later chapters belong to another character’s story? This is a possibility, not a finding about the manuscript.",
+      "title": "What if a slow repair is valuable?",
+      "example": "Start again with “Fly free” and the same question. One volunteer fixes five lamps while another teaches a visitor to repair one. The visitor may later repair things at home. If you only count repairs at the shop, teaching looks inefficient even when it works.",
       "file": "SKILL.md",
       "line": 11,
       "end_line": 18,
       "code": "## Follow what might change the question\n\nNotice what everyone has quietly accepted, including assumptions introduced by your own last answer. You may set aside the proposed solution, the problem definition and even the goal. Pursue a surprising connection while its usefulness is still unclear. The starting point need never become the destination.\n\nFollow a promising idea far enough to show what it changes. Use a concrete observation, example or prediction the reader can inspect. A list of variants can share one hidden assumption. When a metric dominates the discussion, ask whether success could look like failure by that measure. If the answer changes the goal, develop that possibility concretely. Look for an alternative that would lead to a different conclusion even with the same evidence.\n\nKeep inconvenient findings and genuine disagreements visible. Distinguish observations from conjecture. Where it matters, explain what would overturn the idea. If a direction fails, drop it freely. If nothing new emerged, say so. Avoid manufacturing novelty, certainty or agreement.\n"
     },
     {
-      "title": "Go deeper and widen again",
-      "example": "“Follow that.” Look at what the character wants after page 60. If their wish contradicts the narrator’s account, whose story have we been reading?",
+      "title": "The follow-up that tests the skill",
+      "example": "“How would we measure that?” The assistant suggests asking visitors about later repairs. Then it spots a gap in its own survey. Someone might learn to recognize a fixable item and keep it for a friend to repair. What did visitors save that they would otherwise have thrown away?",
       "file": "SKILL.md",
       "line": 19,
       "end_line": 23,
       "code": "## Hold the mode across turns\n\n- “Verfolge das weiter”, “go deeper”, a correction or a factual detour keeps exploration active in this thread. Honor the immediate request first.\n- When you catch yourself polishing a solution, cataloguing flaws or tuning details, widen the inquiry yourself. Identify what the deeper look revealed and follow a different implication. A passing remark about a broader benefit is insufficient. Show how the new perspective changes what someone would notice or ask. Do this without waiting for another trigger.\n- Respect narrower constraints immediately. If asked for a short fact, give just that fact. Resume breadth when the conversation opens again. Never force a tangent into every reply."
     },
     {
-      "title": "Recognize the stop",
-      "example": "“Enough. Give me one title.” Answer with one title. The invitation never authorizes external actions.",
+      "title": "When you want one answer",
+      "example": "“Stop exploring. Give me just one survey question.” A fitting reply is simply “Since your visit, what, if anything, have you kept that you would otherwise have thrown away?”",
       "file": "SKILL.md",
       "line": 24,
       "end_line": 26,
       "code": "- End on a clear stop, a request to settle or execute, or an unrelated new task. A later invitation reopens exploration. Never assume a fresh session inherited this state.\n- Finish each reply at a useful stopping point. This mode gives no permission to change systems, publish, schedule work or act in the background.\n"
     },
     {
-      "title": "Judge the result",
-      "example": "Different stories can emerge from the same prompt. Look for an insight you can examine, even if the original deadline question has fallen away.",
+      "title": "What changed?",
+      "example": "The conversation moved from speed to teaching to the decision to keep an item. Each shift followed from a detail. You only had to invite exploration once. If the sole aim is to clear today’s queue, the original scheduling answer may still be the best fit.",
       "file": "SKILL.md",
       "line": 27,
       "end_line": 33,
