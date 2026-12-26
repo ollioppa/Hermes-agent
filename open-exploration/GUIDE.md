@@ -38,11 +38,14 @@ That last question is the behavior to look for. The assistant answered the reque
 
 ## Quickstart
 
-- **Use it** when you are willing to reconsider the goal. Ordinary brainstorming is enough for more options under fixed constraints.
-- **Bring** a conversational assistant and a starting point. No special tools, accounts or team of agents are required by the skill.
-- **Load** [SKILL.md](SKILL.md) with your assistant’s skill loader, or paste its body below the YAML header as instructions for the current conversation.
-- **Try** “Fly free. How can our community repair shop fix more items per hour?” Then say “Follow that. How could we measure it?”
-- **Look for** a concrete change in perspective that survives the follow-up. Say “Stop exploring” when you want to settle on an answer.
+- **When to use it** — You ask how one suggestion would work. After a few follow-ups, the assistant is polishing a plan you never chose. You keep having to interrupt to get alternatives back on the table.
+- **What changes** — Open Exploration asks the assistant to notice that drift itself. It answers the detail you asked about, then follows a clue that could change an assumption or even the goal. The invitation stays active through follow-ups in this conversation. If you already know the goal and only want a list of options, ask directly.
+- **Load it** — In a compatible assistant, load [SKILL.md](SKILL.md). In an ordinary chat, paste the instructions from the heading “Open Exploration” through the end of the file. [Hermes setup](#optional-hermes-setup) is optional.
+- **Try two turns** — Ask “Fly free. How can our community repair shop fix more items per hour?” Pick an idea from the reply. Ask “How would we measure that?” and name the idea. You can also start with “Flieg frei”.
+- **Check the second reply** — Does it answer the measurement question and spot something the proposed measure misses, without another invitation? If the first reply assumes speed matters, the next might ask whether counting repairs penalizes teaching. If it already suggested teaching, the follow-up might ask what visitors later fixed at home. Another stopwatch would leave the original assumption untouched.
+- **Finish** — Say “Stop exploring. Give me one measure.” Expect one measure. In a fresh chat, supply the context again.
+
+![A measurement question can refine the queue or reveal what visitors learned.](map.svg)
 
 ## Optional Hermes setup
 

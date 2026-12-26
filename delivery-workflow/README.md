@@ -1,12 +1,12 @@
 # Delivery Workflow
 
-**Start here: [User guide](GUIDE.md).** Purpose, first steps and expected results.
+**[Quickstart](GUIDE.md#quickstart)** · [Full guide](GUIDE.md)
 
 For technical depth: [open the walkthrough](https://ollioppa.github.io/Hermes-agent/delivery-workflow/walkthrough.html). Its [source manifest](walkthrough.json) is for inspection, not required reading.
 
 Created by Roland Chotika with AI assistance.
 
-A host-agent workflow for delivering working software and substantial changes with saved evidence. The existing Python coordinator manages records, not inference, deployment or autonomous agents. Small known edits normally do not need it.
+After a break, a chat message saying “done” may be the only clue to what was tested. Delivery Workflow takes an idea or a substantial change through implementation and verification. The host agent does the work. A Python coordinator checks the saved records and shows where to resume. Small known edits usually need no workflow.
 
 **Outcome → design/build → actual verification → documented handover**
 
@@ -17,9 +17,13 @@ A host-agent workflow for delivering working software and substantial changes wi
 
 ## Prerequisites and first use
 
+When work spans sessions, you need to distinguish a completed edit from a verified result. The host saves the evidence for each step. The coordinator reads those records so you can resume with `status` and see which checks still need work. [Start with an example request](GUIDE.md#quickstart).
+
 Use a harness with authorized file read/write, local command execution, evidence retention and session resumption. Load SKILL.md using that host's documented mechanism; no universal discovery path or slash command is assumed. Use Python 3.10+ with PyYAML and jsonschema (`requirements.txt`), plus Git for project inspection. Use the same interpreter throughout. Remote sources and separate reviewers require their own authorized host capabilities; this package supplies neither.
 
-Choose a project folder and user-approved personal/configuration folders **outside every Git ancestor and outside this package**. Ignored directories inside Git are not eligible. Project code stays in the workspace; tasks, receipts, reports, optional board and learning stay private. The configuration default is `~/.config/delivery-workflow/config.json`, or `$XDG_CONFIG_HOME/delivery-workflow/config.json`. See the execution reference for explicit `DELIVERY_WORKFLOW_HOME` / `DELIVERY_WORKFLOW_ROOT` overrides.
+Choose the project workspace. Put the separate personal records and configuration folders **outside every Git working tree and outside this package**. Ignored directories inside Git are not eligible. Project code stays in the workspace; tasks, receipts, reports, optional board and learning stay private. The configuration default is `~/.config/delivery-workflow/config.json`, or `$XDG_CONFIG_HOME/delivery-workflow/config.json`. See the execution reference for explicit `DELIVERY_WORKFLOW_HOME` / `DELIVERY_WORKFLOW_ROOT` overrides.
+
+Replace the placeholders before running anything. `<python>` is your interpreter and `<skill>` is the `delivery-workflow` folder. Use the directory returned by `audit` for `<returned-run-dir>` and the actual project folder for `<workspace>`. Create the private task from [the template](references/task-template.md) before `audit`. Pause after `audit` to do the assigned work. Use the [receipt fields](schemas/receipt.schema.json) and [execution instructions](references/execution.md) to record actual evidence.
 
 ```text
 <python> -c "import yaml, jsonschema"
@@ -30,7 +34,7 @@ Choose a project folder and user-approved personal/configuration folders **outsi
 <python> <skill>/scripts/arc_run.py check <returned-run-dir>
 ```
 
-Prepare the private task using [the template](references/task-template.md). Audit returns the next assignment. Execute real work, save its evidence, then record each included phase before proceeding. `status` supports resumption; only a successful final `check` establishes evidence completion. Scripts and record fields retain internal `arc` identifiers to avoid an unnecessary schema/engine rewrite; product and configuration names use Delivery Workflow.
+Audit returns the next assignment. Execute real work, save its evidence, then record each included phase before proceeding. `status` supports resumption; only a successful final `check` establishes evidence completion. Scripts and record fields retain internal `arc` identifiers to avoid an unnecessary schema/engine rewrite; product and configuration names use Delivery Workflow.
 
 ## Safety and limits
 

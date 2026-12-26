@@ -12,20 +12,20 @@ Seven practical projects by **Roland Chotika**, developed with AI assistance. Tu
 
 ### “Why does the AI keep refining the same idea?”
 
-- **[Open Exploration](open-exploration/GUIDE.md)** helps when a follow-up turns one suggestion into the whole plan. The assistant looks for assumptions it can challenge without waiting for you to redirect it. [Compare two answers to the same question](https://ollioppa.github.io/Hermes-agent/open-exploration/walkthrough.html).
+- **[Open Exploration](open-exploration/GUIDE.md#quickstart)** helps when a follow-up turns one suggestion into the whole plan. The assistant looks for assumptions it can challenge without waiting for you to redirect it. [Compare two answers to the same question](https://ollioppa.github.io/Hermes-agent/open-exploration/walkthrough.html).
 
 ### “I need to decide what to build—and finish it properly.”
 
-- **[Project Discovery](project-discovery/GUIDE.md):** turn an unclear request into a saved answer or implementation handoff. Unlike an ordinary chat, the result explicitly carries evidence, unresolved questions and the next person's starting point.
-- **[Decision Council](decision-council/GUIDE.md):** challenge an important plan through independent perspectives, then read a verdict with supporting findings. For a simple question, a normal chat is enough.
-- **[Delivery Workflow](delivery-workflow/GUIDE.md):** carry an authorized change through implementation, actual checks and a saved handover. Return to its recorded state instead of reconstructing progress from chat history.
+- **[Project Discovery](project-discovery/GUIDE.md#quickstart):** turn an unclear request into a saved answer or implementation handoff. Unlike an ordinary chat, the result explicitly carries evidence, unresolved questions and the next person's starting point.
+- **[Decision Council](decision-council/GUIDE.md#quickstart):** challenge an important plan through independent perspectives, then read a verdict with supporting findings. For a simple question, a normal chat is enough.
+- **[Delivery Workflow](delivery-workflow/GUIDE.md#quickstart):** carry an authorized change through implementation, actual checks and a saved handover. Return to its recorded state instead of reconstructing progress from chat history.
 
 These can be used separately or as **Discovery → Council → Delivery**. You control the handoffs; this is not an automatically connected pipeline.
 
 ### “I need market inputs or a research process I can inspect.”
 
-- **[Market Data Collector](market-data-collector/GUIDE.md):** collect market series, calculate indicators and read structured snapshots. Its offline example produces a synthetic JSON snapshot using the real calculation code.
-- **[Opportunity Radar](opportunity-radar/GUIDE.md):** move from an investment idea to a sourced research proposal and an explicitly accepted watchlist or position. Its offline example produces a reader report and demonstrates state changes without sending mail or placing orders.
+- **[Market Data Collector](market-data-collector/GUIDE.md#quickstart):** collect market series, calculate indicators and read structured snapshots. Its offline example produces a synthetic JSON snapshot using the real calculation code.
+- **[Opportunity Radar](opportunity-radar/GUIDE.md#quickstart):** move from an investment idea to a sourced research proposal and an explicitly accepted watchlist or position. Its offline example produces a reader report and demonstrates state changes without sending mail or placing orders.
 
 These are separate projects, not a bundled data feed or trading system.
 
@@ -37,7 +37,7 @@ These are separate projects, not a bundled data feed or trading system.
 
 **No setup:** open the [Documentation Guide example](documentation-guide/example.md). Compare **Before**, **After** and the preservation check.
 
-**Prefer code?** Follow the [Market Data Collector guide](market-data-collector/GUIDE.md) to install its dependencies and run its credential-free offline example. The output is explicitly synthetic, not current market information.
+**Prefer code?** Follow the [Market Data Collector guide](market-data-collector/GUIDE.md#quickstart) to install its dependencies and run its credential-free offline example. The output is explicitly synthetic, not current market information.
 
 ```sh
 git clone https://github.com/ollioppa/Hermes-agent.git

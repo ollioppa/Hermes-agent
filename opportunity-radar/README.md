@@ -1,6 +1,6 @@
 # Opportunity Radar
 
-**Start here: [User guide](GUIDE.md).** Purpose, first steps and expected results.
+**[Quickstart](GUIDE.md#quickstart)** · [Full guide](GUIDE.md)
 
 For technical depth: [open the walkthrough](https://ollioppa.github.io/Hermes-agent/opportunity-radar/walkthrough.html). Its [source manifest](walkthrough.json) is for inspection, not required reading.
 
@@ -20,7 +20,7 @@ Scanner oder direkte Idee → Agent + LLM + Research-Tools → Vorschlag
 
 ## Technischer Offline-Einstieg
 
-Zweck: ohne Konten, Livekurse, LLM oder Versand die Zustandsübergänge und Consumer prüfen. Kein Investmentbeispiel und kein Nachweis fertiger Produktinstallation.
+Eine Verkaufsempfehlung kann im Bericht stehen, obwohl der Bestand unverändert ist. Der Offline-Lauf zeigt mit Testdaten, wie der Radar Empfehlung und bestätigte Ausführung getrennt speichert. Prüfe, dass EXIT allein nichts verkauft und erst die bestätigte Reduktion den Beispielbestand auf acht Stück senkt. Wähle dafür einen neuen Ausgabeordner. Der Lauf braucht weder Konten noch Livekurse, Sprachmodell oder Versand. Kein Investmentbeispiel und kein Nachweis fertiger Produktinstallation.
 
 Voraussetzungen: Python >=3.11, POSIX für Mailer-Locks; für Scanner/Demo `duckdb`, `huggingface-hub`, `yfinance` gemäß `pyproject.toml`; für Tests zusätzlich `pytest`. Beispiel für eine separat autorisierte Installation mit Paketnetzwerk:
 
@@ -36,7 +36,7 @@ Eine frische Python-3.13-venv wurde mit Paketdownload installiert; Paketimport, 
 python3 -B scripts/smoke.py
 ```
 
-Die Demo erzeugt eine eigene neue SQLite-Datei, selbst erfundene Preisanker, einen ausdrücklich erfundenen Bericht, `reader.md`, `local-mail.md` und `summary.json` im angegebenen neuen Verzeichnis. Ein vorhandenes Ziel wird absichtlich abgewiesen: zum Wiederholen ein neues Ziel wählen. Erwartet: ein Screenhit, Retry `ALREADY_PUBLISHED`, Candidate-Aufnahme zu READY, bestätigte Position, EXIT-Empfehlung ohne Bestandsänderung, anschließend bestätigter synthetischer TRIM auf 8 Einheiten. `local-mail.md` ist nur eine Datei; es wird keine Mail versendet. Systemzeit und absolute Berichtspfade machen Readerbytes zwischen getrennten Läufen unterschiedlich, die fachliche Consumerwirkung bleibt gleich.
+Die Demo erzeugt eine eigene neue SQLite-Datei, selbst erfundene Preisanker, einen ausdrücklich erfundenen Bericht, `reader.md`, `local-mail.md` und `summary.json` im angegebenen neuen Verzeichnis. Ein vorhandenes Ziel wird absichtlich abgewiesen: zum Wiederholen ein neues Ziel wählen. Erwartet: ein Screenhit, Retry `ALREADY_PUBLISHED`, Candidate-Aufnahme zu READY, bestätigte Position, EXIT-Empfehlung mit unverändert zehn Einheiten, anschließend bestätigter synthetischer TRIM auf 8 Einheiten. In `demo-output/summary.json` steht der Endwert `position_quantity: 8.0`. Den Zwischenstand von zehn prüft eine Assertion im [Demo-Skript](scripts/offline_demo.py) direkt nach EXIT. Das JSON allein belegt diesen Zwischenschritt nicht. `local-mail.md` ist nur eine Datei; es wird keine Mail versendet. Systemzeit und absolute Berichtspfade machen Readerbytes zwischen getrennten Läufen unterschiedlich, die fachliche Consumerwirkung bleibt gleich.
 
 ```sh
 .venv/bin/python -B -m pytest -q -p no:cacheprovider

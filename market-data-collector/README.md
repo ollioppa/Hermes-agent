@@ -1,10 +1,12 @@
 # Market Data Collector
 
-**Start here: [User guide](GUIDE.md).** Purpose, first steps and expected results.
+**[Quickstart](GUIDE.md#quickstart)** · [Full guide](GUIDE.md)
 
 For technical depth: [open the walkthrough](https://ollioppa.github.io/Hermes-agent/market-data-collector/walkthrough.html). Its [source manifest](walkthrough.json) is for inspection, not required reading.
 
 Created by Roland Chotika with AI assistance.
+
+Wenn Datenerfassung und Bericht dieselbe Kennzahl unterschiedlich berechnen oder Lücken anders behandeln, können ihre Ergebnisse voneinander abweichen. Market Data Collector verwendet gemeinsame Rechenregeln, Spaltendefinitionen und Regeln für fehlende Werte. Der Offline-Lauf zeigt mit Testdaten, wie aus den Tabellen ein Bericht entsteht.
 
 **Marktdaten sammeln, Kennzahlen berechnen und aus Google Sheets einen strukturierten Snapshot lesen.** Enthalten ist die bestehende BTC-/MSTR-, Markt-/Sektor- und optionale Macro-Pipeline, keine neue Beispielarchitektur. Der lokale Einstieg verwendet ausschließlich synthetische Daten und benötigt keine Konten.
 
@@ -17,6 +19,8 @@ Der Projektcode steht unter der [MIT-Lizenz](LICENSE); Rechte an Drittkomponente
 
 ## Schnellstart ohne Netzwerk und ohne Zugangsdaten
 
+Eine Datenlücke darf im Bericht nicht unbemerkt zur Null werden. Der Testlauf führt erfundene Daten mit den gemeinsamen Rechenregeln von der Erfassung bis zum Bericht. Er prüft den Datenweg. Die Qualität echter Kurse bleibt offen.
+
 Voraussetzung: vorhandenes Python mit den Paketen aus `requirements.txt`. Tatsächlich getestet wurde Python 3.14.5; die Versionen stehen unten. Aus dem Exportverzeichnis:
 
 ```sh
@@ -24,6 +28,8 @@ python -B -m examples.offline_pipeline
 ```
 
 Ergebnis: JSON auf stdout mit `input_kind: SYNTHETIC_ONLY_NOT_MARKET_DATA`, je 1.500 DB-/MARKET_DATA-Zeilen, vollständigem synthetischem Score, 200-Wochen-Durchschnitt und elf Sektor-ETF-Vergleichen. Die Beobachtungsdaten enden fest am 18.10.2026. **Auch die Provider-/Provenienzfelder im Ergebnis sind synthetisch**, nicht Nachweise eines Abrufs. Keine dieser Zahlen ist als Marktinformation nutzbar.
+
+Prüfe im JSON `snapshot.indicators.btc_200w_ma_usd.current` auf `28035.0`. Dieser vollständige Datensatz zeigt noch keine Lücke. Die [Tests zum Wochendurchschnitt](tests/test_200w_ma_contract.py) prüfen 200 Sonntagskurse von 1 bis 200. Der Durchschnitt beträgt `100.5`. Fehlt ein Sonntag, bleibt der Wert leer (`NaN`). Mit installiertem pytest liefert `python -m pytest -q tests/test_200w_ma_contract.py -k sunday` zwei bestandene Tests. Sie prüfen nur die Berechnung. Wie der Bericht eine Datenlücke darstellt, bleibt damit offen.
 
 Das Beispiel ersetzt ausschließlich Datenbeschaffung und Sheet-Transport im eigenen Prozess. Es ruft die produktiven `_build_db_rows`, `_build_market_data_rows`, `compute_all`, `sheet_to_df`, `numericize`, den Snapshot-Haupteinstieg und Score-/Display-Consumer auf. Es berechnet nicht heimlich eine zweite vereinfachte Demo. Der Sektor-Stichtag wird fest übergeben; die Macro-Ansicht ist hier bewusst deaktiviert. Die Produktionsmodule werden nicht umgeschrieben.
 

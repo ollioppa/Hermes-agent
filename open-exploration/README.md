@@ -18,7 +18,9 @@ If clearing today’s queue really is the goal, a direct scheduling question is 
 
 ## Try it in a conversation
 
-Load [SKILL.md](SKILL.md) in a compatible assistant or paste its instructions into a chat. Ask “Fly free. How can our repair shop fix more items per hour?” Then ask “How would we measure that?” See whether the assistant answers the question and uncovers another possibility on its own.
+If a follow-up makes the assistant polish its first idea, this skill asks it to reconsider the assumptions on its own. [Quickstart](GUIDE.md#quickstart)
+
+Load [SKILL.md](SKILL.md) in a compatible assistant or paste from the “Open Exploration” heading to the end of the file into a chat. Ask “Fly free. How can our community repair shop fix more items per hour?” Then ask “How would we measure that?” Look for an answer that also questions an assumption on its own. More ways to time repairs still assume speed is the goal. Asking what visitors later repair at home changes what counts as success.
 
 The Markdown file carries the behavior. The walkthrough displays the instructions offline. It runs no agent. Outcomes depend on the model and retained context. This package contains no integrations, persistent memory or independent permission to act.
 

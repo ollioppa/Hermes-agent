@@ -7,7 +7,7 @@ Scanner or direct idea → agent research → proposal → human admission → W
 Confirmed holding → monthly review → recommendation → confirmed execution record
 ```
 
-**Start here:** exercise the synthetic workflow below. Then read [AGENTS.md](AGENTS.md) for a real research assignment, or open [the technical walkthrough](walkthrough.html). [README.md](README.md) remains the canonical setup and export-boundary reference.
+**Start here:** [try the synthetic workflow](#quickstart). Then read [AGENTS.md](AGENTS.md) for a real research assignment, or open [the technical walkthrough](walkthrough.html). [README.md](README.md) remains the canonical setup and export-boundary reference.
 
 ## Is this a fit?
 
@@ -15,9 +15,20 @@ Use it if you want a bounded research inbox, explicit readiness conditions and t
 
 An intelligent agent with an LLM and authorized research tools is required for the research product. Hermes is not mandatory; compatibility with an arbitrary harness is not proven. Python alone runs the deterministic core, not a substitute Deep Dive.
 
-## First safe workflow
+## Quickstart
+
+- **Why run it?** A research note can say “ready to buy” or “sell” while your actual holdings have never changed. Opportunity Radar keeps proposals, human decisions and confirmed transactions separate so you can reconstruct what really happened. A simple watchlist is enough if you only collect ideas.
+- **What you can check offline** — The demo uses invented research and a new local database. No accounts, model or live market data are needed. Real research requires a separate agent and authorized sources.
+- **First check** — In the synthetic example, READY means an idea is ready for a decision. It buys nothing. The demo then records ten units. EXIT recommends selling but leaves all ten in place. A confirmed TRIM reduces the quantity to eight.
+
+**Research proposal → human admission → decision-ready idea**  
+**Recommendation → confirmed transaction → changed holding**
+
+### First safe workflow
 
 From `opportunity-radar/` in a public checkout, use Python >=3.11. Install dependencies from `pyproject.toml` in your own environment; scanner/demo dependencies include DuckDB, Hugging Face Hub and yfinance. Installation may access package servers; the synthetic demonstration does not fetch market data. POSIX locking is needed by the mailer scripts.
+
+Choose a fresh output directory before running the last command. If `demo-output` already exists, change the name.
 
 ```sh
 python3 -m venv .venv
@@ -25,11 +36,11 @@ python3 -m venv .venv
 .venv/bin/python -B scripts/offline_demo.py --output demo-output
 ```
 
-Choose a **new** output directory. The demonstration refuses an existing destination instead of reusing a potentially real database. It writes a synthetic SQLite database, invented inputs/research, `reader.md`, `local-mail.md` and `summary.json` there. `local-mail.md` is a local file, not a sent message.
+The demonstration refuses an existing destination instead of reusing a potentially real database. It writes a synthetic SQLite database, invented inputs/research, `reader.md`, `local-mail.md` and `summary.json` there. `local-mail.md` is a local file, not a sent message.
 
-**Expected from source assertions, not a new execution in this documentation task:** one screening signal; repeated publication returns `ALREADY_PUBLISHED`; a separate admission produces READY; an EXIT recommendation leaves the holding unchanged; a confirmed synthetic TRIM leaves eight units. Inspect `summary.json` for `synthetic: true`, `live_network: false`, `live_mail: false` and `llm: false`. These labels describe the example, not a runtime firewall.
+**Expected from source assertions, not a new execution in this documentation task:** one screening signal; repeated publication returns `ALREADY_PUBLISHED`; a separate admission produces READY; an EXIT recommendation leaves the holding unchanged; a confirmed synthetic TRIM leaves eight units. Find the final `position_quantity` of `8.0` in `demo-output/summary.json` (or your chosen directory). The intermediate quantity is checked inside [the demo script](scripts/offline_demo.py) by the assertion `assert radar.show_position('DEMO')['quantity']==10.0` after EXIT. The summary alone cannot establish that step. Run with assertions enabled. Check `summary.json` for `synthetic: true`, `live_network: false`, `live_mail: false` and `llm: false`. These labels describe the example, not a runtime firewall.
 
-For a smaller core smoke without scanner dependencies, the existing alternative is `python3 -B scripts/smoke.py`. Neither entrypoint proves an authorized research or delivery integration.
+For a smaller core smoke without scanner dependencies, the existing alternative is `.venv/bin/python -B scripts/smoke.py`. Neither entrypoint proves an authorized research or delivery integration.
 
 ## Failure and recovery
 

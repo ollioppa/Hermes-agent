@@ -1,24 +1,16 @@
 # Project Discovery — user guide
 
-## Quickstart: clarify before committing to work
+<a id="quickstart-clarify-before-committing-to-work"></a>
 
-- **Benefit:** turn an uncertain question into a saved answer or usable task/spike handoff. The contribution is adaptive clarification and an explicit evidence boundary, not automatic implementation or a prescribed team of agents.
-- **Fit:** use when the outcome, scope, acceptance criteria or approach is unclear. An ordinary direct answer is sufficient when the request is already clear.
-- **Need:** an agent with dialogue, access to authorized sources and verified private file writes. Python 3.10+ enables the supplied storage helper; equivalent file tools are supported. No ticket system or repository is required for a general question.
-- **Start:** make `project-discovery/SKILL.md` and its relative references available to your agent, then ask: “Use Project Discovery to clarify this question: …”. This is an example starter request, not a recorded run or special slash command.
-- **Expect:** an actual saved report, its path and a brief answer/handoff. A task may be Draft or Ready; a general answer needs no artificial readiness status.
+## Quickstart
 
-```text
-Authorized sources → material question ⇄ your answer
-                                      ↓
-                              answer or handoff
-                                      ↓
-                              verified private save
-                                      ↓
-                         optional confirmed lesson
-```
+- **When to use it** — A request can sound ready to build while two people still mean different things by “done”. A handoff that silently fills in missing decisions sends the next person to work on a guess. A clear factual question usually needs only a direct answer.
+- **What changes** — Project Discovery reads the available evidence, asks only questions that could change the result and records what remains unresolved. You can stop with an answer or pass on a task without repeating the conversation.
+- **Prepare** — Give an assistant access to [SKILL.md](SKILL.md), its references, the sources you authorize and a way to write and verify a private file. The optional storage helper uses Python 3.10+. On first use, choose a private location outside the shared package, preferably outside repositories. The agent waits for that choice.
+- **Ask** — “Use Project Discovery to clarify a request to export reports. We haven’t decided who will read them. Save a draft and keep unanswered questions visible.” If asked, reply “The audience is undecided and determines which fields we may share.”
+- **Check the result** — If the audience is still unknown, the report should flag it and explain why it affects the export. Open the returned report path. Expect Draft while that blocks the next step. Ready means the next step is clear. Neither status authorizes implementation.
 
-On first use, the agent asks where to keep personal Discovery files **and waits**. Choose a private location, preferably outside repositories. This storage choice is separate from clarifying the task. The shared package remains read-only.
+**Sources → questions that change the answer → decisions and open issues → verified private report**
 
 ## What happens after you start
 
