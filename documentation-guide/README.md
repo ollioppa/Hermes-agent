@@ -1,6 +1,6 @@
 # Documentation Guide
 
-**Start here: [worked example](example.md), then [Quickstart](#quickstart).**
+A guide can list every feature and still leave people guessing why they need it. A shorter edit can bury the answer again. Documentation Guide checks what readers can learn from each opening against the original purpose, then repairs missing explanations. **[Quickstart](#quickstart) · [Worked example](example.md)**
 
 For method details: [open the walkthrough](https://ollioppa.github.io/Hermes-agent/documentation-guide/walkthrough.html). Its [source manifest](walkthrough.json) is for inspection, not required reading.
 
@@ -11,7 +11,7 @@ Created by Roland Chotika with AI assistance.
 ## Quickstart
 
 - **What:** reusable instructions for writing or revising guides from sources.
-- **Why:** keep agreed meaning and its place in the reader's path through later edits—not merely the same keywords.
+- **Why:** A clear-sounding introduction can explain the wrong problem. Compare what each entry says about the difficulty, the method and the result with your source material.
 - **Fit:** maintained guides, start pages and how-tos. A normal prompt is enough for a sentence correction.
 - **Need:** an AI tool that accepts pasted text or attachments, source material you may share, and a place to save the answer. No special assistant or installation.
 
@@ -38,7 +38,7 @@ For your own document, provide METHOD.md, your sources, the current draft if any
 
 ## Presentation
 
-Readable sentences can still lose what a reader needs. Shortening a guide may remove its reason to exist, move a prerequisite after the action, or hide an essential answer in an optional explanation. Documentation Guide connects writing to source material and keeps those decisions available for the next revision.
+Readable sentences can still lose what a reader needs. Shortening a guide may remove its reason to exist, move a prerequisite after the action, or hide an essential answer in an optional explanation. Documentation Guide checks each opening on its own. Can a reader tell what was difficult, how the method changes it and why that matters? Compare the answer with the original decisions before keeping the edit.
 
 Its specific contribution is a reusable editorial discipline: establish the subject and supported value first, select appropriate reader paths, then check that changes preserve meaning, importance and location. A capable assistant can do the same from a detailed prompt. This package organizes those instructions; it does not add model capabilities or establish measured savings.
 

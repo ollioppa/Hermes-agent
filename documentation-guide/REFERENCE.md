@@ -10,7 +10,7 @@ This is a generic extraction of the original method's design, not its private hi
 | HG-02 | Little assumed subject vocabulary, sound judgment; no condescension. | METHOD: Choose and draft. |
 | HG-03 | Useful graphic, plain language, one readable first view and direction together for introductory entries. | METHOD: Choose and draft; rendered entry, not just markup. |
 | HG-04 | Presentation connects introduction, body and useful ending; repair the entry before expanding. | METHOD: Choose and draft; Develop or revise. |
-| HG-05 | Establish specific value against a fair alternative before the example; retain the brief answer in Quickstart. | METHOD: Establish; revision rule. |
+| HG-05 | Compare the difficulty, mechanism and outcome in each opening with the source purpose. Keep a brief answer in Quickstart. | METHOD: Establish; revision rule. |
 | HG-06 | Source-first context; targeted discovery for material gaps only. | METHOD: Establish. Generic available tools/questions replace optional host-specific discovery routing. |
 | HG-07 | Preserve meaning, prominence and location; record dispositions and actual checks. | METHOD: Develop or revise. |
 | HG-08 | English maintained method; agreed language for generated output. | METHOD opening. |
@@ -25,6 +25,12 @@ This is a generic extraction of the original method's design, not its private hi
 Read the authoritative subject design and relevant evidence, including reasons for decisions and alternatives. Trace reader situation → limitation of the familiar approach → specific mechanism → useful outcome. A design states intent; an implementation shows what exists; an exercised check supports only what it observed. If they conflict, mark the gap before using the claim.
 
 The fair alternative may be sufficient. Do not manufacture exclusivity or measured time savings. Remove the example temporarily: if the reason to use the subject disappears, the explanation is not yet grounded. A how-to needs a clear task and outcome instead of an adoption argument.
+
+### Check what the opening actually communicates
+
+An opening can give a credible answer to a different question. Before drafting, take the comparison from the source decisions. During review, reconstruct it from each entry alone and compare the two. For instance, “organizes requests” can describe both a search tool and a system for detecting unanswered requests. If the design concerns missed replies, the entry must explain how a reader can see which requests still need an answer. Removing the example will not detect a wrong but plausible explanation by itself.
+
+Apply HG-05 and HG-11 to the situation, limitation, mechanism and consequence. Under HG-07 and HG-10 check direct entry paths independently after shortening. Keep HG-12 for task-only pages. Under HG-13 record the passage that supports the comparison or the remaining gap. The comparison can be one sentence. It requires no additional reviewer, fixed layout, score or external service.
 
 ## Keep one short documentation baseline
 
