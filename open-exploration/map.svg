@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="112" viewBox="0 0 660 112" role="img" aria-labelledby="title">
+<title id="title">A starting question can lead through a detail or directly to a different question.</title>
+<rect width="660" height="112" rx="14" fill="#10182b"/>
+<path d="M142 49H190l-8 -7m8 7-8 7M406 49h47l-8 -7m8 7-8 7M85 71Q285 124 548 72l-10 -4m10 4-7 8" stroke="#ffc66d" stroke-width="3" fill="none"/>
+<g fill="#edf3ff" font-family="sans-serif" font-size="24" text-anchor="middle"><text x="78" y="57">Question</text><text x="298" y="57">Follow a detail</text><text x="552" y="57">New question</text></g></svg>

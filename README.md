@@ -1,14 +1,18 @@
 # AI-assisted work you can inspect, verify, and resume
 
-Six practical projects by **Roland Chotika**, developed with AI assistance. Turn an unclear question into a useful handoff, challenge a consequential decision, or deliver a change with evidence you can return to later.
+Seven practical projects by **Roland Chotika**, developed with AI assistance. Turn an unclear question into a useful handoff, challenge a consequential decision, or deliver a change with evidence you can return to later.
 
-![Two areas: clarify, challenge and deliver work; collect market data and research opportunities. Documentation Guide helps explain either.](docs/project-map.svg)
+![Open Exploration questions the goal. Two areas: clarify, challenge and deliver work; collect market data and research opportunities. Documentation Guide helps explain either.](docs/project-map.svg)
 
 **[Open the visual project guide](https://ollioppa.github.io/Hermes-agent/)** — examples and interactive walkthroughs, directly in your browser.
 
 **Prefer to stay on GitHub? [See a worked before-and-after example](documentation-guide/example.md).** No installation or account needed. It shows the collection's underlying approach: make the inputs, result and checks inspectable—not just the assistant's final answer.
 
 ## Pick the problem you have
+
+### “What if I’m asking the wrong question?”
+
+- **[Open Exploration](open-exploration/GUIDE.md)** lets an assistant reconsider the goal and follow an unexpected idea through several turns. [See how one detail changes a story](https://ollioppa.github.io/Hermes-agent/open-exploration/walkthrough.html).
 
 ### “I need to decide what to build—and finish it properly.”
 
@@ -46,6 +50,7 @@ Choose one project; there is no shared installer or Python environment. Agent wo
 
 Each project includes a self-contained walkthrough with a map, reading paths and the source behind its claims. Open it directly below—no download or account required. You can also download the HTML from the repository for offline use. No project code runs when you open it.
 
+- [Open Exploration walkthrough](https://ollioppa.github.io/Hermes-agent/open-exploration/walkthrough.html)
 - [Discovery walkthrough](https://ollioppa.github.io/Hermes-agent/project-discovery/walkthrough.html)
 - [Council walkthrough](https://ollioppa.github.io/Hermes-agent/decision-council/walkthrough.html)
 - [Delivery walkthrough](https://ollioppa.github.io/Hermes-agent/delivery-workflow/walkthrough.html)
@@ -63,8 +68,9 @@ The walkthroughs describe a pinned source snapshot, not a recorded live run. The
 - **Market Data Collector:** clean Python 3.14.5 installation on macOS; 255 tests passed; the offline consumer ran twice with identical output; import and network/write isolation checked.
 - **Opportunity Radar:** clean Python 3.13 installation; 132 tests passed at export preparation, including a run at the final export location; offline smoke/demo exercised persistence and reader paths. Canonical prompts and selected research references are included.
 - **Documentation Guide:** method preservation reviewed; example commands executed; local links and packaged entry files checked.
+- **Open Exploration** includes a portable instruction file, illustrative dialogue and an offline walkthrough. The walkthrough was checked against the source text. Live Hermes behavior remains unverified.
 - **Workflow projects:** local nominal checks saved a Discovery report, completed the Council coordinator using explicitly synthetic role responses, and completed a small text change with Delivery verification. These do not establish live model execution or universal host compatibility.
-- **Walkthroughs:** all six passed recorded desktop and mobile browser checks. This establishes tested navigation and layout behavior, not independent reader comprehension.
+- **Walkthroughs:** all seven passed recorded desktop and mobile browser checks. This establishes tested navigation and layout behavior, not independent reader comprehension.
 
 These are scoped checks, not guarantees of investment performance, live-provider availability or mail delivery. Synthetic examples are not market observations. Historical macro inputs omitted from Market Data Collector must be supplied lawfully for its optional full macro workflow. Project-specific limitations remain in the component documentation.
 
