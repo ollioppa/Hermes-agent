@@ -1,14 +1,24 @@
 # Open Exploration
 
-[Quickstart and examples](GUIDE.md) · [Offline walkthrough](walkthrough.html) · [Source manifest](walkthrough.json)
+## Why does the AI keep refining the same idea?
 
-A reusable conversation skill for exploring beyond the original question. It lets an assistant reconsider the goal, follow a surprising detail and widen the inquiry again without another prompt.
+You ask for fresh ideas. The assistant suggests a solution. You ask how it would work. A few turns later, you’re fine-tuning a plan you never chose. Every answer made sense, but you had to notice that the alternatives had disappeared.
 
-![Explore a question, follow a detail, then change perspective.](map.svg)
+**Open Exploration** asks the assistant to spot that shift itself. It answers your follow-up, then uses what it learned to question an assumption, explore another direction or reconsider the goal. You can say “go deeper” without having to keep saying “step back.”
 
-## Use it anywhere
+![One path refines the first idea. The other follows a detail back to the goal.](map.svg)
 
-Load [SKILL.md](SKILL.md) in a compatible assistant or paste the instructions into a chat. Try “Fly free. What would change if a story were told by the person who left first?” Follow up with “Go deeper.” A request to conclude ends the mode.
+[Compare two answers](GUIDE.md#one-question-two-answers) · [Try it in a chat](GUIDE.md#quickstart) · [Offline walkthrough](walkthrough.html) · [Source manifest](walkthrough.json)
+
+## When does that help?
+
+A repair shop asks how to fix more items per hour. A faster queue might help. But what if one slow repair teaches a visitor to fix the next three at home? A team that counts only work done in the shop might cut the very activity that helps people most.
+
+If clearing today’s queue really is the goal, a direct scheduling question is enough. Use this skill when you’re still open to changing what counts as success.
+
+## Try it in a conversation
+
+Load [SKILL.md](SKILL.md) in a compatible assistant or paste its instructions into a chat. Ask “Fly free. How can our repair shop fix more items per hour?” Then ask “How would we measure that?” See whether the assistant answers the question and uncovers another possibility on its own.
 
 The Markdown file carries the behavior. The walkthrough displays the instructions offline. It runs no agent. Outcomes depend on the model and retained context. This package contains no integrations, persistent memory or independent permission to act.
 
