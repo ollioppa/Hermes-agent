@@ -1,64 +1,81 @@
-# Free Flight 2.0.0
+# Free Flight 3.0.0
 
 ## Reader and decision
 
-For a newcomer whose first proposal has become the default, and for returning
-users of Open Exploration. A normal follow-up can keep refining that proposal,
-leaving it to the user to reopen the question. The standing invitation in
-[SKILL.md](SKILL.md) keeps both the starting point and the goal optional, even
-after a deep dive. A participant may stay. A team shares context without a
-coordinator assigning the alternatives. This permits an unanticipated angle
-without promising a breakthrough or imposing a topic switch. A settled task
-usually needs only an ordinary request.
+For a newcomer whose first proposal has become the default and for returning
+users of Open Exploration. Hand two assistants the same proposed solution
+and both can spend the conversation improving it. The user must reopen the
+question. Free Flight hands each explorer the underlying aim instead. The
+questions and cases they choose can become visible in their answers and in
+a separate conversation afterwards. A settled task usually needs a direct
+request. The invitation continues through detours. Keeping a question is
+allowed. Independent starts cannot guarantee diverse results.
 
-Preserve that distinction before examples in both the English GitHub
-[Quickstart](README.md#quickstart) and [offline guide](walkthrough.html).
-Each path needs the benefit, a small graphic, a first action and a way to
-recognize participation. Check at 1366 × 768 and phone width. The German
-invitations remain usable. Explain updates and capability limits in setup.
+The English GitHub [Quickstart](README.md#quickstart) and the self-contained
+[walkthrough](walkthrough.html) both need this reason before any example,
+a small map, immediate action and recognizable participation. Preserve direct
+access to setup, the two German triggers, no-topic use, continuing an existing
+team, the option to stop, and migration. Check the two openings separately at
+1366 × 768 and phone width. The diagram is illustrative. A question need never
+be articulated. The guide must not turn a comparison into normal overhead.
 
 ## Decisions and sources
 
-The maintainer's PARALLAX experiments informed the invitation and chance
-interface. They are exploratory observations, not comparative evidence of
-creativity. PARALLAX is the research history. Open Exploration and Free
-Flight now share one entry. The former forced change of perspective and the
-obligation to demonstrate an outcome were retired together. The original aim
-remains available to the coordinator. It is never a condition for ending a turn.
+The maintainer's PARALLAX trials compared different question wording, a bare
+aim, different backgrounds, separately drawn encounters and a matched pair.
+Several replies repeated a search procedure when the request asked for one.
+In an aim-only trial the participants described situations instead. Similar
+examples occurred even in separate conversations. These observations informed
+the handoff. They cannot establish that a specific word caused an answer or
+that any condition improves creativity. No personal inputs or transcripts ship.
 
-The skill file owns conversational behavior. The optional [chance tool](scripts/chance.py)
-owns the draws. The host chooses real delivery opportunities. One opportunity
-can pass silently. Repeated calls to manufacture a hit would defeat that design.
-No model can be inferred to have used a line from textual resemblance alone.
-No automatic reading of chat archives or private data. The optional sources
-are intentionally finite and can bias what appears.
+- [SKILL.md](SKILL.md) owns the invitation, routing, context boundaries,
+  continuity and review. Only the host sees the comparison plan. A solo
+  assistant cannot unsee a conversation. A fresh worker may still share
+  instructions and tools. Learners can compare access, delivery and visible
+  replies without assuming knowledge of internal reasoning.
+- [chance.py](scripts/chance.py) chooses independent events and positions
+  by operating-system randomness. It neither contacts agents nor reads user
+  files. One optional opportunity can pass silently. Repeated draws to obtain
+  a desired outcome would defeat that design. The sources are finite.
+- A and B compare normal and free use. C deliberately repeats one explorer's
+  chance event so its assigned background can vary. A repeated event is a
+  design choice. It does not duplicate the original agent's internal state.
+  No automatic reading of archives. No default controls or recurring tasks.
+- Free Flight remains the only installation. Earlier Open Exploration links
+  route here. Existing local copies need a manual update.
+
+## Host references
 
 - [ChatGPT skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-- [Codex discovery](https://developers.openai.com/codex/skills/)
-- [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills)
-- [Hermes delegation](https://hermesagent.com/docs/user-guide/features/delegation)
+- [Codex skill discovery](https://developers.openai.com/codex/skills/) and [subagents](https://developers.openai.com/codex/subagents/)
+- [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills) and [delegation](https://hermesagent.com/docs/user-guide/features/delegation)
 
 ## What was checked
 
-- A reader saw each opening without examples. Both conveyed how the first
-  proposal can become a default and how continued permission to revisit
-  the question changes the next turn. The Quickstart now says “with or
-  without a topic”. The guide clarifies that a new team starts with two
-  and an existing team keeps its members. The chair example illustrates
-  why assigning layouts up front would preselect the answer.
-- The standalone HTML, migration link and a local rendering of the Markdown
-  were checked at 1366 × 768 and 375 × 812. The embedded instructions match
-  the runtime file. Check the README and HTML together after changes.
-- In one private field exercise, two independently started agents first
-  worked through a detailed case. Both then received the same context and
-  invitation. Both followed a later date into similar imaginary settings.
-  No outcomes or roles were assigned. This shows that overlap can occur.
-  No personal inputs or transcripts are shipped.
-- The [generator tests](../tests/test_free_flight.py) cover seven sources,
-  seeded draws, silent and visible encounters, delay bounds, and invalid
-  options. A reader also checked trigger, continuity, missing delegation and
-  stop cases against the text. That checks interpretation only.
-- Both documented local copy paths and their refusal to overwrite existing
-  installs were exercised. Native Hermes and standalone Codex selection,
-  automatic routing, long-session retention and mid-turn message delivery
-  remain dependent on the host. A tool call cannot add those capabilities.
+- Two coordinators read the instructions without the design discussion. In
+  one run a proposed newsletter stayed out of both handoffs. The explorers
+  independently built their stories around a reason to meet again. The
+  questions were free to differ and their answers still overlapped.
+- A second run used six invented workshop details. Two explorers each got
+  two disjoint entries. A and B received no background or draw. C received
+  all six and the same color and planned delay as its counterpart. Five fresh
+  conversations were run in batches. All five original replies preceded
+  private follow-ups with the same participants. One person described the
+  invitation as an impulse despite receiving no draw. This is why the host
+  checks actual delivery before interpreting a retrospective answer.
+- The agents confirmed receipt before their answers. The test did not
+  measure exact message latency or prove that shared tools were inaccessible.
+  A separate text-only exercise covered unavailable agents and Python, a
+  continuation and a stop. A single assistant cannot erase visible history.
+- New readers tried each opening separately. Their questions prompted
+  clearer task indicators, update steps and an explanation of what C receives.
+  Fresh readers then identified the independent tasks and matched event.
+  Browser checks covered the old entry, navigation, embedded instructions
+  and rendered Markdown at 375 and 1366 pixels.
+- [Seven automated tests](../tests/test_free_flight.py) cover old and new
+  command forms, independent events, matched silence and hits, record
+  selection and errors. The installed Codex CLI discovered the skill in
+  an isolated test profile. The Hermes layout and helper ran locally.
+  Delegation was exercised in the available agent host. No native Hermes
+  session or separate ChatGPT upload interface was tested.

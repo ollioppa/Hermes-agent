@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="510" height="114" viewBox="0 0 510 114" role="img" aria-label="The same open question can go to one assistant or independently to DAEDALUS and ICARUS.">
-<rect width="510" height="114" rx="14" fill="#122842"/>
-<g fill="none" stroke="#ffca70" stroke-width="2.5"><path d="M149 57 H170 Q184 57 184 40 V29 H204 M170 57 Q184 57 184 76 V86 H204 M280 86 H310 Q322 86 322 71 V65 H347 M310 86 Q322 86 322 98 H347"/></g>
-<g fill="white" font-family="system-ui,sans-serif" font-size="19"><text x="17" y="63">One question</text><text x="215" y="35">Solo · one assistant</text><text x="215" y="92">Team</text><text x="359" y="71">DAEDALUS</text><text x="359" y="104">ICARUS</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="126" viewBox="0 0 510 126" role="img" aria-labelledby="name">
+<title id="name">One aim reaches two independent explorers. Each chooses a question. The host asks about the replies afterwards.</title>
+<rect width="510" height="126" rx="14" fill="#122842"/>
+<g fill="none" stroke="#ffca70" stroke-width="2.5" stroke-linecap="round">
+<path d="M92 63H110Q123 63 123 49V40Q123 26 137 26H156M110 63Q123 63 123 77V86Q123 100 137 100H156"/>
+<path d="M325 26H340Q354 26 354 40V86Q354 100 340 100H325M354 63H378M369 55l9 8-9 8"/>
+</g>
+<g fill="#fff" font-family="system-ui,sans-serif" text-anchor="middle" font-size="20" font-weight="600">
+<text x="49" y="58">One</text><text x="49" y="81">aim</text>
+<text x="240" y="25">DAEDALUS</text><text x="240" y="96">ICARUS</text>
+<text x="439" y="58">Host asks</text><text x="439" y="81">each</text>
+<g fill="#c6e8fa" font-size="17" font-weight="400"><text x="240" y="46">Own question</text><text x="240" y="117">Own question</text></g></g></svg>

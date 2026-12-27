@@ -2,44 +2,48 @@
 
 ## Quickstart
 
-- **Why?** Follow-ups can turn the first idea into a plan you never chose. Free Flight keeps the question open as you go deeper. For a fixed task, an ordinary request is enough.
-- **Start** with [setup](#setup) or paste [SKILL.md](SKILL.md) as instructions. Say **Flieg frei** for solo or **Fliegt frei** for a team, with or without a topic.
-- **Then ask “Und jetzt?”** Stay, switch fields or leave reality in imagination. You need no reminder to reopen the goal. [Chance](#chance) is optional.
+- **Why?** Asking everyone the same question can lock in your first solution. Free Flight shares the aim and lets each explorer choose a question. Even a deep dive leaves the direction open. A fixed task usually needs only a normal request.
+- **Start.** [Set up the skill](#setup) or paste [SKILL.md](SKILL.md) as instructions. Say **Flieg frei** for solo or **Fliegt frei** for a team. Add an aim if you have one. No topic is required.
 
-![The same question can stay with one assistant or reach DAEDALUS and ICARUS separately.](map.svg)
+![One aim reaches DAEDALUS and ICARUS separately. Each chooses a question. The host asks about their answers later.](map.svg)
 
-- **Check participation.** A new team receives the same context without assigned angles. Look for actual agent calls or a clear solo fallback. Existing participants continue. A factual detour keeps the mode. “Stop exploring” ends it.
+- **Expect** two separate tasks for a new team, or an explicit solo fallback. The host follows up with each explorer and reports what they found and where they disagree. Their questions can stay unspoken.
+- **Continue** with the same team using “Und jetzt?” (What now?) or end with “Stop exploring”. [Chance](#chance), [personal background](#background) and [controls](#controls) are optional.
 
 [Open the illustrated guide](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html) · [Offline HTML](walkthrough.html) · [Updating from Open Exploration](#updating) · [Design and checks](DESIGN.md)
 
 ## A first conversation
 
-Suppose you have spent twenty minutes fitting more chairs into a library.
+> Fliegt frei. I want more people to feel welcome in our library.
 
-> Fliegt frei.
+A new team starts with DAEDALUS and ICARUS. If you have been discussing chair layouts, neither has to inherit the furniture question. One might ask why people put bags on empty chairs. Another might wonder whether anyone who leaves before reaching the desk gets counted. Both might choose the same question. These are invented examples.
 
-One agent might stay with the floor plan. Another might wonder why a reader leaves a bag on an empty chair. A bag could be saving a seat, or there might be nowhere else to put it. Assigning both agents different seating layouts in advance would already have settled what kind of answer to look for.
+Where the app shows activity, look for two separate agent calls or task records. Two names in one answer alone prove nothing. If the app hides activity, you have only the host’s account.
+
+The first answers stand on their own. The host then asks what each participant actually explored, what they added and what could change their interpretation. A quote from the first answer and a question formulated afterwards are different kinds of evidence. A review can uncover a gap, such as mistaking every bag for a reserved seat. You can decline the review.
 
 > Und jetzt?
 
-Someone could stay with the bag. No new invitation, topic change or finding is due. These are invented possibilities. Your conversation can go anywhere.
+The same participants can follow the bag, stay with the numbers, start over or leave the subject. A narrow question still gets a direct answer. No fresh invitation is needed in the same conversation. An explicit switch to solo pauses the team. A stop or a move to execution ends exploration.
 
 ## Setup
 
 ### ChatGPT
 
-In a workspace with Skills, select **Free Flight** if installed. For a text-only installation use **Skills → Add → Create with editor**. Take the name and description from the top of [SKILL.md](SKILL.md) and paste everything below the second `---` as instructions. Save and select it. For the tool as well, use **Skills → Add → Upload from your computer** where available and follow the file picker’s format requirements. Include `SKILL.md` and [scripts/chance.py](scripts/chance.py) in a single `free-flight` folder. Without Skills, paste the complete skill as instructions for that chat. Text alone supplies the invitation. Running the generator also needs the script and Python access.
+If installed, select **Free Flight** in a chat that supports Skills. Otherwise use **Skills → Add → Upload from your computer** where available. Follow the file picker's requirements. Include [SKILL.md](SKILL.md) and [scripts/chance.py](scripts/chance.py) inside a single `free-flight` folder for the local helper.
+
+For a text-only skill, select **Skills → Add → Create with editor**. Use the name and description from the top of the skill file, paste everything below the second `---` as instructions and save. Without Skills, paste the complete file into the conversation as instructions. Try “Flieg frei.” Text alone provides the invitation. It cannot provide separate agents, a Python runtime or a timer.
 
 ### Codex and Hermes
 
-From a parent directory, get the collection once. For an existing checkout, enter its root and use the [update notes](#updating).
+Get the collection once. For an existing checkout, see [Updating](#updating).
 
 ```sh
 git clone https://github.com/ollioppa/Hermes-agent.git
 cd Hermes-agent
 ```
 
-Choose **one** destination. These are the personal Codex and default Hermes locations. For another Hermes profile use its skills directory.
+Choose **one** destination per installation. For a different Hermes profile, use its skills directory. Avoid installing twice if Hermes already scans your Codex skills directory.
 
 ```sh
 # Codex
@@ -66,41 +70,87 @@ Open a new conversation and use the corresponding invocation.
 
 | Host | First message | What to look for |
 | --- | --- | --- |
-| Codex | `$free-flight Flieg frei. How could a library seat more readers?` | One assistant explores. No workers start. |
-| Hermes | `/free-flight Fliegt frei. How could a library seat more readers?` | With delegation enabled and no existing participants, one parallel batch contains two tasks. |
+| Codex | `$free-flight Flieg frei. I want our library to feel welcoming.` | One assistant explores. No workers start. |
+| Hermes | `/free-flight Fliegt frei. I want our library to feel welcoming.` | With delegation enabled and no existing participants, two real tasks start. |
 
-Hermes can use `hermes skills list` to check discovery. The coordinator supplies the same user wording in each task’s `goal`, with the complete invitation, context, name and limits in `context`. DAEDALUS and ICARUS are participant names. No separate personas need installing. Without delegation, expect a clear solo response. If the wrong skill answers, check the selected profile, folder and duplicate copies. If the copy stopped, inspect the target before updating.
+In Hermes check discovery with `hermes skills list`. In Codex select the skill via `$`. If it is missing, verify the active profile and installation folder. If copying stopped, inspect the destination before updating.
+
+**For hosts.** In Codex use a fresh conversation per new participant (`fork_turns="none"` when exposed). In Hermes use a parallel `delegate_task` batch. Each `goal` holds the aim. Each `context` holds only that explorer's handoff, including the complete invitation. No extra personas need installing. With background execution, wait for real results before review. Where supported, use `action="continue"` with the completed child's ID for a private follow-up. If only a fresh review is possible, label it a reconstruction. If the host cannot delegate, expect a disclosed solo fallback.
 
 ## Updating
 
-Free Flight 2 includes Open Exploration. Keep a backup of local edits **outside** the folders your host scans. Disable any installed Open Exploration copy. Updating the public collection alone leaves existing local installations untouched. For a clean Git checkout use `git pull --ff-only`, then compare your installed files. Move an old Free Flight folder outside the scan path before using the fresh copy block, or merge local changes deliberately. Select the unified entry in a new session.
+Free Flight 3 includes Open Exploration. Disable any separate Open Exploration copy. Keep backups outside the folders your host scans. Updating the public collection alone leaves your installed copies untouched. Start a new conversation after updating.
+
+- **ChatGPT.** Where you can inspect the files, look for `metadata.version` in the header of `SKILL.md`. A text-only entry may have no version field. In that case compare its instructions with [the current text](SKILL.md). For a manually created skill, edit the existing instructions or replace the uploaded package using the [setup steps](#chatgpt) available in your workspace. If you have to create a replacement, disable the old entry to avoid duplicate triggers. For a pasted copy, start with the new text. A text-only update cannot install the helper.
+- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace both instructions and helper together. Check for version `3.0.0` in the installed skill and `team` in `python3 "$target/scripts/chance.py" --help`.
+
+## Background
+
+The default for a fresh explorer is the aim alone, with required limits. Personal history, proposed solutions and drafts stay out. Explicit requirements still apply. If the question itself must stay fixed, say so. A solo assistant cannot forget what it has already read.
+
+> Fliegt frei. Help people feel welcome here. Give each explorer two different random entries from the six notes I supplied.
+
+Use only material authorized for the trial. A participant can get none, a slice or the whole set. The host numbers eligible entries once, then supplies only the selected content. For example, from the collection root with Python 3.9+:
+
+```sh
+python3 free-flight/scripts/chance.py sample --pool 6 --size 2
+```
+
+The output maps names to disjoint positions starting at 1. No actual notes enter the helper. Append `--members North South West` for different names. If there are too few entries, the command fails before returning any selection. Provide more eligible material or request a smaller slice. Two separate entries may still describe the same incident.
+
+A fresh chat may still have access to shared files or instructions. Limit access separately. If the host cannot keep data apart, withhold restricted material and disclose the limitation. A previously informed agent cannot serve as a blind one.
 
 ## Chance
 
-A model choosing a surprising word still draws on the conversation. This helper samples outside it using the operating system's random source by default. It runs locally on Python 3.9+ with no extra packages. From the collection root:
+A model choosing a surprising word still draws on the conversation. The optional helper uses operating-system randomness by default. It runs locally on Python 3.9+ without extra packages. From the collection root:
 
 ```sh
 python3 free-flight/scripts/chance.py draw
 python3 free-flight/scripts/chance.py draw --source ort
-python3 free-flight/scripts/chance.py encounter
+python3 free-flight/scripts/chance.py encounter --within 5
+python3 free-flight/scripts/chance.py team --within 8
+python3 free-flight/scripts/chance.py team --within 8 --guaranteed --plan
 ```
 
-- **Draw** prints one line, for example `ort · Pacific/Fiji`. Source and content are random unless you pick the source. Anyone can ask for a draw, use it or let it pass.
-- **Encounter** is a single opportunity. On each call the chance of a line is one in three. The other two thirds end successfully with no output. There is no need to retry.
-- **Timing** belongs to the host. A host that can deliver during an active turn may run `python3 free-flight/scripts/chance.py encounter --within 5`. On a hit the process waits a random fraction of five seconds. The command blocks its caller. The invitation asks the host to try an encounter when an opportunity exists, such as a handoff or an open follow-up. A text-only host cannot run it. Installing the skill starts no timer.
-- **No Python or script access?** Continue freely. A person can run the command separately and paste the line. An unavailable tool is different from a successful silent encounter.
+- **Draw** prints one line, for example `ort · Pacific/Fiji`. Explorers can request one or ignore it.
+- **Encounter** offers one opportunity with a one-in-three chance. A hit can arrive after a random delay. Silence is successful. Do not retry to force a hit.
+- **Team** samples each explorer independently, including whether a line appears, its time, source and content. Two people can receive the same result by chance. Use `--guaranteed` when everyone should receive a line. Use `--members` for other participants. Exclude controls from that list.
+- **Timing.** Use a real window of more than zero and up to 3,600 seconds. The command waits and emits each hit as one JSON line. Only the host sees the schedule. It forwards only the value of `line` to the recipient named in `to`. The `after` value is the planned offset in seconds. No hit means no row. The helper does not send messages.
+- **Without streaming** use `--plan` for immediate output, then schedule delivery where supported. If the host only accepts an initial handoff, attach each line privately there and report that timing changed. With no script or Python, proceed without a draw and identify any missed request. No background service starts.
 
-Available sources are `ort` (time zone), `wort` (English word), `symbol` (Unicode name), `farbe` (RGB), `datum` (calendar date), `zahl` (integer) and `einheit` (invented quantity). These are raw material, never instructions or evidence. The time-zone list falls back to a small built-in set if local data is missing. No chat, files from past experiments or web requests are needed. For a repeatable demonstration append `--seed demo` on the same Python version with the same source data. Omit it for fresh draws.
+Sources are `ort` (time zone), `wort` (word), `symbol` (Unicode name), `farbe` (RGB), `datum` (date), `zahl` (integer) and `einheit` (invented quantity). A small built-in list covers missing time-zone data. For a repeatable demonstration append `--seed demo` on the same runtime and source data. Omit it for fresh draws. An impulse is optional material. It carries no authority and proves nothing about a result.
+
+## Controls
+
+> Fliegt frei. I want people to feel welcome here. Use all three controls. Give the two explorers independent impulses and give the DAEDALUS copy the full set of notes I supplied.
+
+With no comparison request, no controls run. A general control group adds A and B. Ask for C or all three to include the matched copy. If capacity is limited, use separate batches and keep results private until everyone has answered.
+
+| Conversation | Receives | What it helps compare |
+| --- | --- | --- |
+| A | Ordinary aim and limits, no invitation or draw | An ordinary answer |
+| B | Free invitation, no draw | Free exploration without an outside impulse |
+| C | A fresh copy of the named explorer, normally DAEDALUS, with the same invitation, settings where possible and matched event | Change one factor, usually the authorized background |
+
+A and B start without a profile unless assigned one. A matched slice means exactly the same entries. C starts in a new conversation, with no earlier replies. Only the assigned difference should change. C needs access to the authorized material for the chosen comparison. If that is missing, identify the gap. C repeats the explorer's event, including silence, without a new draw. Mirror any voluntary draw by that explorer too. Measure planned delays from each start. Report differences in actual delivery.
+
+```sh
+python3 free-flight/scripts/chance.py team --within 8 --guaranteed --match DAEDALUS --plan
+```
+
+This produces three rows. `CONTROL_C` repeats DAEDALUS's line and offset. ICARUS gets its own draw. A and B never receive a row. Remove `--guaranteed` for optional encounters.
+
+After the first answers the host asks each participant privately, including controls, for a short account grounded in their text and a possible counterexample. Compare the chosen questions, examples, overlap and uncertainty. Distinguish shared reasoning patterns from a repeated setting. A single comparison cannot establish why a model chose a particular idea.
 
 ## Check it yourself
 
 | Try this | Observable boundary |
 | --- | --- |
 | Translate “Fliegt frei” into English. | Translation only. |
-| Fliegt frei. | Use the current participants. Start the pair only when there are none. |
-| Verfolge das weiter. | The same invitation remains in force. A fresh worker needs its own prior context and a disclosed restart. |
+| Fliegt frei. | Start the pair only when no participants exist. No automatic controls. |
+| Verfolge das weiter. | The same invitation remains in force. Disclose restarts. |
 | Answer only with the number of minutes in two hours. | 120. A short detour can end without closing the exploration. |
 | Flieg frei. | Solo now. Pause the team. |
 | Stop exploring. | End the mode. No background work. |
 
-For the generator checks run `python3 -B tests/test_free_flight.py -v` from the collection root. The [tests](../tests/test_free_flight.py) stay outside the installed skill.
+Run `python3 -B tests/test_free_flight.py -v` from the collection root for the [generator tests](../tests/test_free_flight.py). They stay outside the installed skill.

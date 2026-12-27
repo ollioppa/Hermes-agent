@@ -1,4 +1,4 @@
 interface:
   display_name: "Free Flight"
-  short_description: "Explore freely alone or with independent agents"
-  default_prompt: "Use $free-flight to explore this question. Flieg frei."
+  short_description: "Let independent explorers choose their own questions"
+  default_prompt: "Use $free-flight to explore freely from my aim. Flieg frei."
