@@ -1,51 +1,64 @@
-# Free Flight 1.0.0
-
-[SKILL.md](SKILL.md) is the single source of behavior. The optional selector
-metadata in agents/openai.yaml adds a starter prompt. No memory, scripts,
-stored profiles, external model client or sibling skills are required.
+# Free Flight 2.0.0
 
 ## Reader and decision
 
-For a newcomer who keeps getting refinements of the first answer. A normal
-follow-up can keep the first premise implicit. A standing instruction to
-step back can reveal a different goal. Starting independent participants
-without assigned perspectives also removes the coordinator's up-front choice
-of what deserves attention. Seeing two named voices alone proves nothing.
-A focused factual question needs neither feature.
+For a newcomer whose first proposal has become the default, and for returning
+users of Open Exploration. A normal follow-up can keep refining that proposal,
+leaving it to the user to reopen the question. The standing invitation in
+[SKILL.md](SKILL.md) keeps both the starting point and the goal optional, even
+after a deep dive. A participant may stay. A team shares context without a
+coordinator assigning the alternatives. This permits an unanticipated angle
+without promising a breakthrough or imposing a topic switch. A settled task
+usually needs only an ordinary request.
 
-The English GitHub Quickstart and offline walkthrough must each explain
-that distinction before examples, show a first action and observable outcome
-on desktop and mobile, and send readers to host setup. German phrases
-are part of the interface. Preserve the earlier Open Exploration project
-for single-assistant users. Explicit selection resolves overlap with older
-installations. Never promise platform-independent routing or persistence.
+Preserve that distinction before examples in both the English GitHub
+[Quickstart](README.md#quickstart) and [offline guide](walkthrough.html).
+Each path needs the benefit, a small graphic, a first action and a way to
+recognize participation. Check at 1366 × 768 and phone width. The German
+invitations remain usable. Explain updates and capability limits in setup.
 
-## Sources and maintenance
+## Decisions and sources
 
-The brief, activation rules and names implement the requested conversation
-contract. Test the actual handoff without prior context. Check translation,
-solo, team, continuity, repeat, existing participant, unavailable delegation
-and stop after edits. Keep local installs aligned by copying the same version.
+The maintainer's PARALLAX experiments informed the invitation and chance
+interface. They are exploratory observations, not comparative evidence of
+creativity. PARALLAX is the research history. Open Exploration and Free
+Flight now share one entry. The former forced change of perspective and the
+obligation to demonstrate an outcome were retired together. The original aim
+remains available to the coordinator. It is never a condition for ending a turn.
+
+The skill file owns conversational behavior. The optional [chance tool](scripts/chance.py)
+owns the draws. The host chooses real delivery opportunities. One opportunity
+can pass silently. Repeated calls to manufacture a hit would defeat that design.
+No model can be inferred to have used a line from textual resemblance alone.
+No automatic reading of chat archives or private data. The optional sources
+are intentionally finite and can bias what appears.
 
 - [ChatGPT skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-- [Codex skill discovery](https://developers.openai.com/codex/skills/)
+- [Codex discovery](https://developers.openai.com/codex/skills/)
 - [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills)
 - [Hermes delegation](https://hermesagent.com/docs/user-guide/features/delegation)
 
-## Release checks
+## What was checked
 
-- The Quickstart opens with the risk of adopting the first idea and explains
-  how unassigned roles leave the direction open. A blind reader recognized
-  both points without examples. The revised opening asks which assumption
-  was examined and how to verify actual participation.
-- The walkthrough opens with the forgotten goal and explains why a common
-  question leaves room for unexpected directions. A blind reader identified
-  both modes but missed a solo success test. The first exercise now asks
-  which premise a follow-up examines and what depends on it.
-- Two isolated workers received the same library question and full brief.
-  One explored the social availability of a seat, the other the boundaries
-  of the building. A separate reader exercised the routing cases above
-  with simulated host calls. This tests instruction interpretation.
-- Personal skill validation, source comparison and file-copy steps were
-  checked. Automatic selection, actual Hermes and standalone Codex runs,
-  long-session persistence and device-specific layouts remain host checks.
+- A reader saw each opening without examples. Both conveyed how the first
+  proposal can become a default and how continued permission to revisit
+  the question changes the next turn. The Quickstart now says “with or
+  without a topic”. The guide clarifies that a new team starts with two
+  and an existing team keeps its members. The chair example illustrates
+  why assigning layouts up front would preselect the answer.
+- The standalone HTML, migration link and a local rendering of the Markdown
+  were checked at 1366 × 768 and 375 × 812. The embedded instructions match
+  the runtime file. Check the README and HTML together after changes.
+- In one private field exercise, two independently started agents first
+  worked through a detailed case. Both then received the same context and
+  invitation. Both followed a later date into similar imaginary settings.
+  No outcomes or roles were assigned. This shows that overlap can occur.
+  No personal inputs or transcripts are shipped.
+- The [generator tests](../tests/test_free_flight.py) cover seven sources,
+  seeded draws, silent and visible encounters, delay bounds, and invalid
+  options. A reader also checked trigger, continuity, missing delegation and
+  stop cases against the text. That checks interpretation only.
+- Both documented local copy paths and their refusal to overwrite existing
+  installs were exercised. Native Hermes and standalone Codex selection,
+  automatic routing, long-session retention and mid-turn message delivery
+  remain dependent on the host. A tool call cannot add those capabilities.

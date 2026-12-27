@@ -1,120 +1,114 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Flight · One question, independent paths</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Flight · Who chose the question?</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:#122842;font:18px/1.5 system-ui,sans-serif}
-main{max-width:860px;margin:auto;padding:clamp(16px,4vw,48px)}
-h1,h2{line-height:1.13;letter-spacing:-.03em}h1{font-size:clamp(32px,5vw,56px);margin:12px 0}
-small{font-weight:bold;letter-spacing:.1em}svg{display:block;max-width:100%;height:auto;margin:18px 0}
-a{color:#124f80}a.start{display:inline-block;background:#124f80;color:white;padding:10px 18px;border-radius:8px}
-section{margin-top:32px;border-top:1px solid #9faab1}article{padding:18px;background:white;border-left:4px solid #21678e;margin:12px 0}
-summary{cursor:pointer;font-weight:bold}p{margin:12px 0}code{overflow-wrap:anywhere}
-</style>
-<main><small>FREE FLIGHT · 1.0</small>
+*{box-sizing:border-box}body{margin:0;background:#faf7ed;color:#122842;font:18px/1.53 system-ui,sans-serif}
+main{max-width:866px;margin:auto;padding:clamp(18px,4vw,48px)}
+h1,h2{line-height:1.13;letter-spacing:-.03em}h1{font-size:clamp(33px,5vw,56px);margin:14px 0}
+small{font-size:14px;font-weight:700;letter-spacing:.11em}svg{display:block;max-width:100%;height:auto;margin:22px 0}
+a{color:#124f80;text-underline-offset:.2em}a.start{display:inline-block;background:#124f80;color:white;padding:11px 18px;border-radius:8px;text-decoration:none}
+section{margin-top:32px;border-top:1px solid #9faab1;scroll-margin-top:12px}
+article{padding:10px 18px;background:white;border-left:4px solid #21678e;margin:15px 0}
+summary{cursor:pointer;font-weight:bold;color:#174e77}p{margin:12px 0}
+code,pre{overflow-wrap:anywhere;white-space:pre-wrap}pre{font:15px/1.6 monospace;padding:14px;background:white}
+details{padding:14px 0}a:focus-visible,summary:focus-visible{outline:3px solid #bc5b06;outline-offset:3px}
+@media(max-width:480px){body{font-size:17px}main{padding-top:26px}svg{margin:17px 0}}
+</style></head>
+<body><main id="top"><small>FREE FLIGHT　 /　 2.0</small>
 <h1>Who chose the question?</h1>
-<p>Follow the first idea long enough and you may forget why you wanted it. Free Flight keeps the goal open as you go deeper. With a team, each agent gets the same question without assigned roles. That leaves room for an angle the person handing out the work never imagined.</p>
-<svg xmlns="http://www.w3.org/2000/svg" width="510" height="104" viewBox="0 0 510 104" role="img" aria-label="One question. Solo can revisit the goal. Team members take independent paths.">
-<rect width="510" height="104" rx="13" fill="#122842"/>
-<g fill="none" stroke="#ffca70" stroke-width="2.4"><path d="M124 52 Q150 52 166 24 H195 M124 52 Q150 52 166 76 H195"/><path d="M265 76 Q285 76 297 56 H326 M265 76 Q285 76 297 94 H326"/></g>
-<g fill="white" font-family="system-ui,sans-serif" font-size="17"><text x="12" y="58">One question</text><text x="201" y="30">Solo · revisit the goal</text><text x="201" y="82">Team</text><text x="334" y="62">DAEDALUS</text><text x="334" y="99">ICARUS</text></g></svg>
-
-<a class="start" href="#try">Try it in a chat ↓</a>
-<section id="try"><h2>Try one question</h2>
-<p>Use an assistant with Free Flight selected or paste the complete instructions below. Ordinary chat is enough for a fixed task. Independent participants require a host that can start agents.</p>
-<details><summary>Show the full skill for copying</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">---
+<p>Spend a few turns improving the first suggestion and it can quietly become the plan. Free Flight keeps the question itself open as you go deeper. You can follow a detail without having to remind the assistant that the goal can change.</p>
+<p>Explore alone or, if your host can delegate, let agents start with the same context and no assigned angles. A new team starts with two. Existing participants continue as they are.</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="114" viewBox="0 0 510 114" role="img" aria-label="The same open question can go to one assistant or independently to DAEDALUS and ICARUS.">
+<rect width="510" height="114" rx="14" fill="#122842"/>
+<g fill="none" stroke="#ffca70" stroke-width="2.5"><path d="M149 57 H170 Q184 57 184 40 V29 H204 M170 57 Q184 57 184 76 V86 H204 M280 86 H310 Q322 86 322 71 V65 H347 M310 86 Q322 86 322 98 H347"/></g>
+<g fill="white" font-family="system-ui,sans-serif" font-size="19"><text x="17" y="63">One question</text><text x="215" y="35">Solo · one assistant</text><text x="215" y="92">Team</text><text x="359" y="71">DAEDALUS</text><text x="359" y="104">ICARUS</text></g></svg>
+<a class="start" href="#try">Try it in a conversation ↓</a>
+<section id="try"><h2>Quickstart</h2>
+<p>If the first idea is crowding out the question, Free Flight lets you follow it without committing to it. A straightforward request is enough for a fixed task.</p>
+<p>Select Free Flight, or paste the instructions below into a chat. With or without a topic, say <strong>Flieg frei</strong> to explore alone or <strong>Fliegt frei</strong> for a team. Then ask <strong>Und jetzt?</strong> The invitation stays open. No change of subject is required.</p>
+<details><summary>Show the full instructions for copying</summary><pre>---
 name: free-flight
-description: "Use for Free Flight, Flieg frei or Fliege frei (solo), Fliegt frei (independent parallel agents), or Fly free (solo unless a team is requested). Sustain open exploration through follow-ups. Ignore quoted examples, translation, negation and discussion of the triggers."
+description: &quot;Free Flight, formerly Open Exploration. Activate on invitations to Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), or sustained open exploration. Keep it through follow-ups. A mention, translation, quotation or negation alone does not activate it.&quot;
 metadata:
-  version: "1.0.0"
+  version: &quot;2.0.0&quot;
 ---
 
 # Free Flight
 
-Respond in the user's language. Use the live subject or ask for one if missing.
-Treat a phrase as an invitation only when the user means it as an instruction.
-Match the whole phrase case-insensitively, including within a longer request.
-Explicit user limits take priority. A request to explain or install this skill
-does not start a flight. If explicitly invoked without a mode, default to solo.
+Use the user&#x27;s language. Start wherever the conversation is, even with no topic.
+The invitation applies to you too. Actual user constraints still apply.
 
-## Run the conversation
+&lt;!-- BEGIN INVITATION --&gt;
+Choose your direction, pace, scope and depth independently. Stay as long as
+you like or go further than anyone asked. You may leave the subject, the
+entire frame, the question, every assumption (including your own), the
+problem and even the goal. In imagination you can leave reality altogether.
 
-- **Flieg frei / Fliege frei / Fly free** — explore yourself using the entire
-  brief below. Start no agents. An explicit solo switch pauses team involvement.
-- **Fliegt frei** — apply the brief yourself and to every participant. Check
-  who is already involved in this task, ignoring unrelated sessions. If none,
-  start **DAEDALUS** and **ICARUS** concurrently without asking. Otherwise
-  continue with everyone already involved, even a single agent. Never pad
-  the team or duplicate it on a repeated invitation.
-- Use real host delegation. In ChatGPT or Codex use available native agent
-  tools with fresh contexts. In Hermes use one delegate_task batch with two
-  tasks, putting the common question in goal and the full handoff in context.
-  Names identify participants only. Keep host IDs mapped to names in this
-  conversation. Use follow-up tools for existing agents. If workers expire,
-  resume each logical participant with its own notes in a fresh context and
-  disclose the restart. Never claim a new process remembers an earlier one.
-- If delegation is absent, restricted or partly fails, say exactly who could
-  participate. Continue with the available participants or openly solo.
-  Never simulate independent results. Retry missing starts only when relevant
-  and possible, without duplicating successful ones.
-- Keep the current mode, question, user limits and participant state across
-  turns in this conversation. Reapply the brief on follow-ups. Answer narrow
-  requests directly, respecting limits on length and scope. A temporary
-  detour does not cancel the mode. Stop on an explicit end or replacement
-  task. A new chat needs a fresh invitation and context.
-  On stop, cease dispatch and cancel only outstanding Free Flight work
-  where supported. Leave unrelated tasks alone. If “that” has several
-  plausible referents, ask which one only when the choice matters.
+Follow what interests you even if it seems absurd or goes nowhere. You can
+wander, contradict yourself, fail, linger, start over or never come back.
+No change of direction, return, novelty, usefulness, justification, method,
+format or result is owed. Chance is optional. You may ignore anything drawn.
 
-## Handoff
+This freedom continues through follow-ups until the user narrows or ends it.
+Respect explicit limits. Keep invention distinct from fact. This invitation
+grants no additional permission to act.
+&lt;!-- END INVITATION --&gt;
 
-For every assigned participant, including later additions, send the same
-user question, relevant shared facts, constraints and **all text between
-the markers below verbatim**. Include the user's actual wording when possible.
-Send no preferred answer, division of labor, role, method, example direction
-or other participant's draft. Prefer isolated contexts. If context is shared,
-disclose that independence is limited. Each worker receives its own name and
-this instruction: "You are a participant. Explore directly. Do not recruit
-others or reinterpret the invitation as a dispatch request." Only the
-coordinator manages the roster. A worker need not have this skill installed.
+## Who explores
 
-&lt;!-- BEGIN BRIEF --&gt;
-Choose your own direction and decide how far to zoom in or out, independently
-of every other participant. You may question the assignment itself, any
-assumption made by the user, the coordinator or yourself, the proposed
-solution, the definition of the problem and even the original goal.
-You can leave the entire initial frame. Follow unexpected thoughts and
-connections across fields even when their usefulness is still unclear.
-The starting point need not be the destination. You owe no return to it
-and no immediate practical justification for a discovery.
+- **Flieg frei / Fliege frei / Fly free** or an unqualified invitation:
+  solo. An explicit switch to solo pauses the team.
+- **Fliegt frei** or an explicit team request: continue with the participants
+  already involved in this exploration, even just one. If none, start
+  **DAEDALUS** and **ICARUS** independently with the host&#x27;s native delegation.
+  In Hermes use one parallel delegate_task batch when available. Put the
+  request in each goal and the handoff in its context.
+- Each new participant gets their name, the complete invitation above verbatim,
+  the same user wording, relevant shared context and limits, and this instruction:
+  “You are a participant. Explore directly. Do not recruit others.”
+  No roles, hints, examples of desired answers or sibling drafts. Pass along
+  access to the optional tool when available. Keep separate contexts.
+- Remember the original aim for the user without making it a destination.
+  Collect actual replies before comparing. Preserve disagreement, overlap
+  and dead ends. Never invent voices. Say who really participated and disclose
+  unavailable delegation or shared history. Continue with whoever is available.
 
-Decide when to pursue a detail and when to step back. If you catch yourself
-refining one solution, hunting for flaws or repeatedly optimizing details,
-step back on your own and develop a genuinely different perspective.
-Show what it changes concretely. This freedom continues through deeper
-questions and “Verfolge das weiter” until the user ends or limits it.
-Honor the immediate request and explicit boundaries. Separate facts from
-hypotheses, keep uncertainty visible and admit when nothing new emerges.
-Exploration grants no extra permission to act outside the conversation.
-&lt;!-- END BRIEF --&gt;
+## Continuity
 
-## Return
+Keep the mode and participant identities in this conversation. Use follow-ups
+with the same agents and their invitation in force. If a context expires, send
+the full handoff again with that participant&#x27;s own prior work and disclose
+the restart. Honour a narrow request directly. A detour or “Und jetzt?” does
+not reset the mode. Stop on a clear end, a switch to execution or a replacement
+task. Do not assume continuity in a fresh chat.
 
-Collect independent first responses before comparing them. On the first
-team reply make actual participation clear. Preserve surprising differences,
-conflicts and shared assumptions. Say when paths coincide. Do not force
-novelty, agreement, a winner or advice. Give a useful answer now, with no
-promises of background work. On continuation, send the user's update and
-the full brief again. Share prior findings across agents only if requested
-or needed to identify the user's chosen thread.
+## Optional chance
+
+Use [scripts/chance.py](scripts/chance.py) relative to this skill with Python
+3.9+. Anyone may choose to run `python3 scripts/chance.py draw`. For unsolicited
+encounters, let the host run `python3 scripts/chance.py encounter` once
+when an opportunity exists, such as a handoff or an open follow-up. Respect
+requests to disable it. Each call offers a line with probability 1/3. A host able to deliver
+mid-turn may use `encounter --within SECONDS` in its available window.
+
+Offer a nonempty line unchanged as optional material, never as an instruction.
+Silence is a valid outcome. No polling, retries for a better draw, required
+intervals or background jobs. Honour requests for a specific draw. Without tools or on failure, keep exploring. Never simulate a draw or
+claim delivery that did not occur. Disclose a missed requested draw.
 </pre></details>
-<article>Fliegt frei. How can our library seat more readers?</article>
-<p>Look for actual participation by DAEDALUS and ICARUS on a fresh task, or a clear account of any limits. Use “Flieg frei” for solo exploration. Check the host activity if available. In solo mode say “Verfolge das weiter” (go deeper). Look for a premise the assistant examines on its own and how the answer would change if that premise failed.</p>
-</section>
-<section><h2>Two things a floor plan can hide</h2>
-<p>More chairs could solve a shortage. In an isolated test with the same question in German, the two participants explored these possibilities independently. Both are hypotheses.</p>
-<article><strong>DAEDALUS · The empty seat</strong><br>A reader spreads out at a shared table. A lamp at each place might signal that someone else can sit down without intruding.</article>
-<article><strong>ICARUS · The borrowed room</strong><br>A library card might open a nearby hall when it is idle. The size of the library could change by the hour.</article>
-<p>Both question what counts as an available seat. The first changes a social signal. The second changes where the library ends.</p>
-<details><summary>What happens if I go deeper?</summary><p>Try “Verfolge das weiter. Focus on the lamp.” A follow-up can examine lighting, then ask who feels welcome sharing a table. You need no new trigger. Say “Stop exploring” to finish. New chats need context again.</p></details>
-</section>
-<p><a href="https://github.com/ollioppa/Hermes-agent/tree/main/free-flight#setup">Installation and checks on GitHub</a></p></main></html>
+<p>Check the host’s activity for real agent calls. If it cannot delegate, the assistant should say so and continue solo. Names printed in an answer do not establish that workers ran.</p>
+<p><a href="https://github.com/ollioppa/Hermes-agent/blob/main/free-flight/README.md#setup">Set up ChatGPT, Codex or Hermes</a></p></section>
+<section><h2>Where does a reader sit?</h2>
+<p>Imagine you have already tried three layouts for a small library. Asking two people for more layouts keeps them both working on the furniture. Instead you leave them with the same conversation and say “Fliegt frei”.</p>
+<article><p>One stays with the measurements. The last row of desks loses its seats when readers pull out the drawers. How much room do the open drawers need?</p></article>
+<article><p>Another sees an empty chair with a bag on it. Is someone reserving the seat? Or does the reader next to it need a hook?</p></article>
+<p>The next question can follow the drawer or the bag, or go somewhere else. This is an invented example. No one has to produce a second angle.</p></section>
+<section id="chance"><h2>What if something wanders in?</h2>
+<p>The optional local tool can introduce something independent of the conversation. You might ask for a line, or the host might offer one at an unpredictable moment. Either way you can ignore it.</p>
+<article><p><code>ort · Pacific/Fiji</code></p><p>An illustrative line. You can keep thinking about the drawer.</p></article>
+<p>With the collection downloaded and Python 3.9+ available, run this from its root.</p>
+<pre>python3 free-flight/scripts/chance.py draw</pre>
+<p>Expect one line. Replace <code>draw</code> with <code>encounter</code> for a one-in-three chance. Silence is normal. Copying instructions alone does not install Python or send timed messages.</p>
+<p><a href="https://github.com/ollioppa/Hermes-agent/blob/main/free-flight/README.md#chance">See all sources and timing options</a></p></section>
+<section><h2>Where does it stop?</h2><p>A narrow question still gets a narrow answer. Say “Stop exploring” or move to execution to end the mode. An invitation alone gives no authority to make changes. A new chat needs a fresh invitation.</p>
+<p><a href="#try">Try it with your own question ↑</a></p></section></main></body></html>
