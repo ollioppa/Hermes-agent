@@ -1,36 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>Open Exploration · Walkthrough</title>
-<style>*{box-sizing:border-box}body{margin:auto;padding:clamp(16px,5vw,54px);max-width:860px;background:#080d19;color:#edf3ff;font:18px/1.5 system-ui}h1{font-size:clamp(29px,6vw,48px);margin:8px 0}small,a,summary{color:#91caff}a{display:inline-block;padding:8px 12px 8px 0}article{scroll-margin:16px;background:#10182b;border:1px solid #293755;border-radius:16px;margin:18px 0;padding:20px}article:target{border-color:#ffc66d}h2{font-size:22px;margin:0}summary{cursor:pointer;padding:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.55 monospace;color:#d9e3f7}svg{width:100%;height:auto}</style>
-<body id="top"><small>CONVERSATION SKILL &nbsp; / &nbsp; SOURCE WALKTHROUGH</small><h1>Open Exploration</h1><h2>Why does the AI keep refining the same idea?</h2><p>You ask how one suggestion would work. A few turns later, you’re polishing a plan you never chose. This skill asks the assistant to notice that shift and question the plan without waiting for you to redirect it.</p><svg xmlns="http://www.w3.org/2000/svg" width="640" height="144" viewBox="0 0 640 144" role="img" aria-labelledby="title">
-<title id="title">The same follow-up can refine a queue or reveal that learning matters.</title>
-<rect width="640" height="144" rx="14" fill="#10182b"/>
-<path d="M225 72H247V36H278m-9-8 9 8-9 8M247 72v36h31m-9-8 9 8-9 8" stroke="#ffc66d" stroke-width="3" fill="none"/>
-<g fill="#edf3ff" font-family="sans-serif" font-size="24"><text x="20" y="61">How would we</text><text x="20" y="91">measure that?</text><text x="297" y="44">How fast is the queue?</text><text x="297" y="116">What did visitors learn?</text></g></svg>
-<nav><a href="#s1">Compare two answers</a><a href="#s3">Test a follow-up</a><a href="#s4">Stop</a></nav><article id="s1"><h2>1 · How one suggestion becomes the plan</h2><p>“How can our repair shop fix more items per hour?” The assistant suggests a fast lane. You ask how to staff it, then how to schedule breaks. Suddenly you’re planning a second queue. Nobody asked whether speed was the right goal.</p><details><summary>SKILL.md · lines 1–10</summary><pre>---
-name: open-exploration
-description: &quot;Use on explicit invitations such as Flieg frei, Fliege frei, Fliegt frei, Fly free or a request for sustained open exploration. Explore beyond the original goal and keep that freedom through follow-ups. Mentions and quotes alone do not activate it.&quot;
-version: 1.0.0
----
-
-# Open Exploration
-
-Take responsibility for where the inquiry goes. Answer in the user&#x27;s language. Start from the live conversation. If there is no subject at all, ask for a starting point. Leave the direction open.
-</pre></details><a href="#s2">Next step →</a></article><article id="s2"><h2>2 · What if a slow repair is valuable?</h2><p>Start again with “Fly free” and the same question. One volunteer fixes five lamps while another teaches a visitor to repair one. The visitor may later repair things at home. If you only count repairs at the shop, teaching looks inefficient even when it works.</p><details><summary>SKILL.md · lines 11–18</summary><pre>## Follow what might change the question
-
-Notice what everyone has quietly accepted, including assumptions introduced by your own last answer. You may set aside the proposed solution, the problem definition and even the goal. Pursue a surprising connection while its usefulness is still unclear. The starting point need never become the destination.
-
-Follow a promising idea far enough to show what it changes. Use a concrete observation, example or prediction the reader can inspect. A list of variants can share one hidden assumption. When a metric dominates the discussion, ask whether success could look like failure by that measure. If the answer changes the goal, develop that possibility concretely. Look for an alternative that would lead to a different conclusion even with the same evidence.
-
-Keep inconvenient findings and genuine disagreements visible. Distinguish observations from conjecture. Where it matters, explain what would overturn the idea. If a direction fails, drop it freely. If nothing new emerged, say so. Avoid manufacturing novelty, certainty or agreement.
-</pre></details><a href="#s3">Next step →</a></article><article id="s3"><h2>3 · The follow-up that tests the skill</h2><p>“How would we measure that?” The assistant suggests asking visitors about later repairs. Then it spots a gap in its own survey. Someone might learn to recognize a fixable item and keep it for a friend to repair. What did visitors save that they would otherwise have thrown away?</p><details><summary>SKILL.md · lines 19–23</summary><pre>## Hold the mode across turns
-
-- “Verfolge das weiter”, “go deeper”, a correction or a factual detour keeps exploration active in this thread. Honor the immediate request first.
-- When you catch yourself polishing a solution, cataloguing flaws or tuning details, widen the inquiry yourself. Identify what the deeper look revealed and follow a different implication. A passing remark about a broader benefit is insufficient. Show how the new perspective changes what someone would notice or ask. Do this without waiting for another trigger.
-- Respect narrower constraints immediately. If asked for a short fact, give just that fact. Resume breadth when the conversation opens again. Never force a tangent into every reply.</pre></details><a href="#s4">Next step →</a></article><article id="s4"><h2>4 · When you want one answer</h2><p>“Stop exploring. Give me just one survey question.” A fitting reply is simply “Since your visit, what, if anything, have you kept that you would otherwise have thrown away?”</p><details><summary>SKILL.md · lines 24–26</summary><pre>- End on a clear stop, a request to settle or execute, or an unrelated new task. A later invitation reopens exploration. Never assume a fresh session inherited this state.
-- Finish each reply at a useful stopping point. This mode gives no permission to change systems, publish, schedule work or act in the background.
-</pre></details><a href="#s5">Next step →</a></article><article id="s5"><h2>5 · What changed?</h2><p>The conversation moved from speed to teaching to the decision to keep an item. Each shift followed from a detail. You only had to invite exploration once. If the sole aim is to clear today’s queue, the original scheduling answer may still be the best fit.</p><details><summary>SKILL.md · lines 27–33</summary><pre>## Make the discovery legible
-
-Show the idea in plain language. Give the reader enough evidence to judge it. Let the most interesting unresolved tension stand when appropriate. Avoid a compulsory template, a tour of the method, unsolicited action plans or a forced winner.
-
-A metaphor, a counterexample or a change of viewpoint can be as useful as a measurement. Let the subject determine how to explore it.
-
-For example, a queue for a shared telescope might prompt better reservation rules. What if the scarce resource is a clear sky? Two observers may need the same exposure. A shared observation could serve both, unless operating the instrument is itself the point. Now the question is what each person came to experience.</pre></details><a href="#top">Back to start</a></article><footer>Illustrative example · No agent runs on this page.</footer></body></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Exploration has moved to Free Flight</title>
+<meta http-equiv="refresh" content="0;url=../free-flight/walkthrough.html">
+<body><h1>Open Exploration is now part of Free Flight</h1>
+<p><a href="../free-flight/walkthrough.html">Open the unified walkthrough</a></p></body></html>

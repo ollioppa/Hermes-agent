@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="510" height="104" viewBox="0 0 510 104" role="img" aria-label="One question. Solo can revisit the goal. Team members take independent paths.">
-<rect width="510" height="104" rx="13" fill="#122842"/>
-<g fill="none" stroke="#ffca70" stroke-width="2.4"><path d="M124 52 Q150 52 166 24 H195 M124 52 Q150 52 166 76 H195"/><path d="M265 76 Q285 76 297 56 H326 M265 76 Q285 76 297 94 H326"/></g>
-<g fill="white" font-family="system-ui,sans-serif" font-size="17"><text x="12" y="58">One question</text><text x="201" y="30">Solo · revisit the goal</text><text x="201" y="82">Team</text><text x="334" y="62">DAEDALUS</text><text x="334" y="99">ICARUS</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="114" viewBox="0 0 510 114" role="img" aria-label="The same open question can go to one assistant or independently to DAEDALUS and ICARUS.">
+<rect width="510" height="114" rx="14" fill="#122842"/>
+<g fill="none" stroke="#ffca70" stroke-width="2.5"><path d="M149 57 H170 Q184 57 184 40 V29 H204 M170 57 Q184 57 184 76 V86 H204 M280 86 H310 Q322 86 322 71 V65 H347 M310 86 Q322 86 322 98 H347"/></g>
+<g fill="white" font-family="system-ui,sans-serif" font-size="19"><text x="17" y="63">One question</text><text x="215" y="35">Solo · one assistant</text><text x="215" y="92">Team</text><text x="359" y="71">DAEDALUS</text><text x="359" y="104">ICARUS</text></g></svg>

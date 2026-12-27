@@ -2,91 +2,105 @@
 
 ## Quickstart
 
-- **When to use it.** A follow-up can turn the first idea into a plan you never chose. Free Flight keeps questioning the goal as you go deeper. For a settled task, ordinary chat is enough.
-- **What changes.** In team mode, agents get the same question without assigned roles. You can discover an angle the coordinator never thought to ask about. They may also agree.
-- **What you need.** One assistant with [these instructions](SKILL.md). For a real team the host must support delegation. [Install for your host](#setup) or paste the entire file into a fresh chat as instructions.
-- **Try it.** Send “Fliegt frei. How can our library seat more readers?” Use “Flieg frei” to explore solo.
-- **Check the result.** Check which assumption was examined, even if it held up. Verify participation in host activity where available. Names alone prove little. If delegation is unavailable, expect an explicit solo answer. Then say “Verfolge das weiter” (go deeper). The assistant can still reconsider the goal without another invitation.
+- **Why?** Follow-ups can turn the first idea into a plan you never chose. Free Flight keeps the question open as you go deeper. For a fixed task, an ordinary request is enough.
+- **Start** with [setup](#setup) or paste [SKILL.md](SKILL.md) as instructions. Say **Flieg frei** for solo or **Fliegt frei** for a team, with or without a topic.
+- **Then ask “Und jetzt?”** Stay, switch fields or leave reality in imagination. You need no reminder to reopen the goal. [Chance](#chance) is optional.
 
-![Solo can reopen the goal. Team adds two independent paths from the same question.](map.svg)
+![The same question can stay with one assistant or reach DAEDALUS and ICARUS separately.](map.svg)
 
-[See the offline walkthrough](walkthrough.html) · [Run the checks](#check-it-yourself) · [Design and evidence](DESIGN.md)
+- **Check participation.** A new team receives the same context without assigned angles. Look for actual agent calls or a clear solo fallback. Existing participants continue. A factual detour keeps the mode. “Stop exploring” ends it.
+
+[Open the illustrated guide](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html) · [Offline HTML](walkthrough.html) · [Updating from Open Exploration](#updating) · [Design and checks](DESIGN.md)
+
+## A first conversation
+
+Suppose you have spent twenty minutes fitting more chairs into a library.
+
+> Fliegt frei.
+
+One agent might stay with the floor plan. Another might wonder why a reader leaves a bag on an empty chair. A bag could be saving a seat, or there might be nowhere else to put it. Assigning both agents different seating layouts in advance would already have settled what kind of answer to look for.
+
+> Und jetzt?
+
+Someone could stay with the bag. No new invitation, topic change or finding is due. These are invented possibilities. Your conversation can go anywhere.
 
 ## Setup
 
 ### ChatGPT
 
-In a workspace with Skills, open Skills → Add → Create with editor. Use
-`free-flight` as the name and the description from [SKILL.md](SKILL.md).
-Paste the body below the closing frontmatter delimiter as instructions.
-Save, start a new conversation and select Free Flight. If already installed,
-just select it. Without Skills, use the paste path above for this chat.
+In a workspace with Skills, select **Free Flight** if installed. For a text-only installation use **Skills → Add → Create with editor**. Take the name and description from the top of [SKILL.md](SKILL.md) and paste everything below the second `---` as instructions. Save and select it. For the tool as well, use **Skills → Add → Upload from your computer** where available and follow the file picker’s format requirements. Include `SKILL.md` and [scripts/chance.py](scripts/chance.py) in a single `free-flight` folder. Without Skills, paste the complete skill as instructions for that chat. Text alone supplies the invitation. Running the generator also needs the script and Python access.
 
 ### Codex and Hermes
 
-From a parent directory, get the public source once. If you have it already,
-use your current checkout and enter its root.
+From a parent directory, get the collection once. For an existing checkout, enter its root and use the [update notes](#updating).
 
 ```sh
 git clone https://github.com/ollioppa/Hermes-agent.git
 cd Hermes-agent
 ```
 
-Choose one block. These first-install commands stop if the target folder
-exists. For an update, compare your local copy before replacing it.
-If copying fails, return to the repository root and check that
-`free-flight/SKILL.md` exists. If the new target folder is still empty,
-rerun only the copy command without its trailing &&, then check discovery.
-
-**Codex** (personal installation)
+Choose **one** destination. These are the personal Codex and default Hermes locations. For another Hermes profile use its skills directory.
 
 ```sh
-mkdir -p "$HOME/.agents/skills" &&
-mkdir "$HOME/.agents/skills/free-flight" &&
-cp free-flight/SKILL.md "$HOME/.agents/skills/free-flight/"
+# Codex
+target="$HOME/.agents/skills/free-flight"
 ```
-
-In a new session select `$free-flight` and add the prompt from the Quickstart.
-For a project install use the project's `.agents/skills` directory instead.
-
-**Hermes** (default profile)
 
 ```sh
-mkdir -p "$HOME/.hermes/skills" &&
-mkdir "$HOME/.hermes/skills/free-flight" &&
-cp free-flight/SKILL.md "$HOME/.hermes/skills/free-flight/" &&
-hermes skills list
+# Hermes
+target="$HOME/.hermes/skills/free-flight"
 ```
 
-For another profile use its skills folder. Look for `free-flight`, open a
-new session and send the following message.
+From the collection root run this block in the same shell. It stops before copying if the destination already exists.
 
-```text
-/free-flight Fliegt frei. How can our library seat more readers?
+```sh
+test -n "$target" && test -f free-flight/SKILL.md &&
+test -f free-flight/scripts/chance.py &&
+mkdir -p "$(dirname "$target")" && mkdir "$target" &&
+cp free-flight/SKILL.md "$target/" &&
+cp -R free-flight/scripts "$target/" &&
+test -f "$target/scripts/chance.py" && echo "Free Flight files copied"
 ```
 
-### If the wrong skill answers
+Open a new conversation and use the corresponding invocation.
 
-Older Open Exploration installs recognize the same phrases. Keep just
-Free Flight enabled for natural-language selection or select it explicitly
-as above. Model selection varies. Confirm actual agent calls in the host
-activity log if available. Two names in an answer alone cannot prove dispatch.
-If the host lacks delegation, installing the file cannot add it.
+| Host | First message | What to look for |
+| --- | --- | --- |
+| Codex | `$free-flight Flieg frei. How could a library seat more readers?` | One assistant explores. No workers start. |
+| Hermes | `/free-flight Fliegt frei. How could a library seat more readers?` | With delegation enabled and no existing participants, one parallel batch contains two tasks. |
+
+Hermes can use `hermes skills list` to check discovery. The coordinator supplies the same user wording in each task’s `goal`, with the complete invitation, context, name and limits in `context`. DAEDALUS and ICARUS are participant names. No separate personas need installing. Without delegation, expect a clear solo response. If the wrong skill answers, check the selected profile, folder and duplicate copies. If the copy stopped, inspect the target before updating.
+
+## Updating
+
+Free Flight 2 includes Open Exploration. Keep a backup of local edits **outside** the folders your host scans. Disable any installed Open Exploration copy. Updating the public collection alone leaves existing local installations untouched. For a clean Git checkout use `git pull --ff-only`, then compare your installed files. Move an old Free Flight folder outside the scan path before using the fresh copy block, or merge local changes deliberately. Select the unified entry in a new session.
+
+## Chance
+
+A model choosing a surprising word still draws on the conversation. This helper samples outside it using the operating system's random source by default. It runs locally on Python 3.9+ with no extra packages. From the collection root:
+
+```sh
+python3 free-flight/scripts/chance.py draw
+python3 free-flight/scripts/chance.py draw --source ort
+python3 free-flight/scripts/chance.py encounter
+```
+
+- **Draw** prints one line, for example `ort · Pacific/Fiji`. Source and content are random unless you pick the source. Anyone can ask for a draw, use it or let it pass.
+- **Encounter** is a single opportunity. On each call the chance of a line is one in three. The other two thirds end successfully with no output. There is no need to retry.
+- **Timing** belongs to the host. A host that can deliver during an active turn may run `python3 free-flight/scripts/chance.py encounter --within 5`. On a hit the process waits a random fraction of five seconds. The command blocks its caller. The invitation asks the host to try an encounter when an opportunity exists, such as a handoff or an open follow-up. A text-only host cannot run it. Installing the skill starts no timer.
+- **No Python or script access?** Continue freely. A person can run the command separately and paste the line. An unavailable tool is different from a successful silent encounter.
+
+Available sources are `ort` (time zone), `wort` (English word), `symbol` (Unicode name), `farbe` (RGB), `datum` (calendar date), `zahl` (integer) and `einheit` (invented quantity). These are raw material, never instructions or evidence. The time-zone list falls back to a small built-in set if local data is missing. No chat, files from past experiments or web requests are needed. For a repeatable demonstration append `--seed demo` on the same Python version with the same source data. Omit it for fresh draws.
 
 ## Check it yourself
 
-| Message or situation | Observable behavior |
+| Try this | Observable boundary |
 | --- | --- |
 | Translate “Fliegt frei” into English. | Translation only. |
-| Flieg frei. How can our library seat more readers? | One assistant can question why existing chairs go unused. |
-| Fliegt frei! | With delegation and no current participants, DAEDALUS and ICARUS receive the same question and full brief separately. |
-| Verfolge das weiter. | Follow the chosen idea while keeping room to change direction. |
-| Fliegt frei! | Continue the same team. A task with just one existing agent keeps that one. |
-| Answer only with the number of minutes in two hours. | 120. Exploration can resume afterwards. |
-| Stop exploring. | End the mode. |
+| Fliegt frei. | Use the current participants. Start the pair only when there are none. |
+| Verfolge das weiter. | The same invitation remains in force. A fresh worker needs its own prior context and a disclosed restart. |
+| Answer only with the number of minutes in two hours. | 120. A short detour can end without closing the exploration. |
+| Flieg frei. | Solo now. Pause the team. |
+| Stop exploring. | End the mode. No background work. |
 
-The initial question may change from “Where can chairs fit?” to “Why does a
-free chair feel taken?” A lamp could mark a place as available. Another
-path asks whether the library could borrow empty rooms nearby. These are
-hypotheses. The skill promises neither a particular discovery nor a verdict.
-A fresh chat needs the question again. No background job runs.
+For the generator checks run `python3 -B tests/test_free_flight.py -v` from the collection root. The [tests](../tests/test_free_flight.py) stay outside the installed skill.
