@@ -1,8 +1,8 @@
 # AI-assisted work you can inspect, verify, and resume
 
-Seven practical projects by **Roland Chotika**, developed with AI assistance. Turn an unclear question into a useful handoff, challenge a consequential decision, or deliver a change with evidence you can return to later.
+Eight practical projects by **Roland Chotika**, developed with AI assistance. Turn an unclear question into a useful handoff, challenge a consequential decision, or deliver a change with evidence you can return to later.
 
-![Open Exploration questions the goal. Two areas: clarify, challenge and deliver work; collect market data and research opportunities. Documentation Guide helps explain either.](docs/project-map.svg)
+![Free Flight adds independent agents. Open Exploration questions the goal. Two areas: clarify, challenge and deliver work; collect market data and research opportunities. Documentation Guide helps explain either.](docs/project-map.svg)
 
 **[Open the visual project guide](https://ollioppa.github.io/Hermes-agent/)** — examples and interactive walkthroughs, directly in your browser.
 
@@ -12,6 +12,7 @@ Seven practical projects by **Roland Chotika**, developed with AI assistance. Tu
 
 ### “Why does the AI keep refining the same idea?”
 
+- **[Free Flight](free-flight/README.md#quickstart)** keeps the goal open across follow-ups. Say “Flieg frei” for solo exploration or “Fliegt frei” to give independent agents the same starting point without choosing their roles. [Compare the two paths](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html).
 - **[Open Exploration](open-exploration/GUIDE.md#quickstart)** helps when a follow-up turns one suggestion into the whole plan. The assistant looks for assumptions it can challenge without waiting for you to redirect it. [Compare two answers to the same question](https://ollioppa.github.io/Hermes-agent/open-exploration/walkthrough.html).
 
 ### “I need to decide what to build—and finish it properly.”
@@ -50,6 +51,7 @@ Choose one project; there is no shared installer or Python environment. Agent wo
 
 Each project includes a self-contained walkthrough with a map, reading paths and the source behind its claims. Open it directly below—no download or account required. You can also download the HTML from the repository for offline use. No project code runs when you open it.
 
+- [Free Flight walkthrough](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html)
 - [Open Exploration walkthrough](https://ollioppa.github.io/Hermes-agent/open-exploration/walkthrough.html)
 - [Discovery walkthrough](https://ollioppa.github.io/Hermes-agent/project-discovery/walkthrough.html)
 - [Council walkthrough](https://ollioppa.github.io/Hermes-agent/decision-council/walkthrough.html)
@@ -58,7 +60,7 @@ Each project includes a self-contained walkthrough with a map, reading paths and
 - [Radar walkthrough](https://ollioppa.github.io/Hermes-agent/opportunity-radar/walkthrough.html)
 - [Documentation method walkthrough](https://ollioppa.github.io/Hermes-agent/documentation-guide/walkthrough.html)
 
-The walkthroughs describe a pinned source snapshot, not a recorded live run. Their shared navigation currently uses German labels; the new user guides are English. The manifests beside the HTML retain the source references for technical inspection.
+Free Flight embeds its skill text directly. The seven earlier walkthroughs describe a pinned source snapshot, not a recorded live run. Their shared navigation currently uses German labels; the new user guides are English. The manifests beside the HTML retain the source references for technical inspection.
 
 <details>
 <summary><strong>Verification, provenance and limits</strong></summary>
@@ -70,7 +72,8 @@ The walkthroughs describe a pinned source snapshot, not a recorded live run. The
 - **Documentation Guide:** method preservation reviewed; example commands executed; local links and packaged entry files checked.
 - **Open Exploration** includes a portable instruction file, illustrative dialogue and an offline walkthrough. The walkthrough was checked against the source text. Live Hermes behavior remains unverified.
 - **Workflow projects:** local nominal checks saved a Discovery report, completed the Council coordinator using explicitly synthetic role responses, and completed a small text change with Delivery verification. These do not establish live model execution or universal host compatibility.
-- **Walkthroughs:** all seven passed recorded desktop and mobile browser checks. This establishes tested navigation and layout behavior, not independent reader comprehension.
+- **Free Flight** was tested with two isolated participants and independent reader checks. Host dispatch edge cases were simulated. See [the test scope](free-flight/DESIGN.md).
+- **Earlier walkthroughs:** all seven passed recorded desktop and mobile browser checks. This establishes tested navigation and layout behavior, not independent reader comprehension.
 
 These are scoped checks, not guarantees of investment performance, live-provider availability or mail delivery. Synthetic examples are not market observations. Historical macro inputs omitted from Market Data Collector must be supplied lawfully for its optional full macro workflow. Project-specific limitations remain in the component documentation.
 
