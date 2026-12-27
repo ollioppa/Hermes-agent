@@ -1,9 +1,11 @@
-"""One optional encounter. Standard library only, no network or saved state."""
+"""Local draws, independent team events and private sampling by position. Standard library only, no network or saved state."""
 
 import argparse
 import datetime
+import json
 import math
 import random
+import sys
 import time
 import unicodedata
 import zoneinfo
@@ -76,24 +78,110 @@ def run(args, rng, sleep=time.sleep):
     return f"{source} · {value(source, rng)}"
 
 
-def main():
+DEFAULT_NAMES = ("DAEDALUS", "ICARUS")
+COPY_NAME = "CONTROL_C"
+
+
+def partition(names, pool, size, rng):
+    """Sample disjoint one-based positions without seeing the underlying records."""
+    positions = rng.sample(range(1, pool + 1), len(names) * size)
+    return {name: positions[i * size:(i + 1) * size] for i, name in enumerate(names)}
+
+
+def events(args, rng):
+    """Plan a separate opportunity for each explorer, then clone only a requested match."""
+    hits = []
+    for name in args.members:
+        if not args.guaranteed and rng.randrange(3):
+            continue
+        after = rng.random() * args.within
+        source = rng.choice(SOURCES)
+        event = {"to": name, "after": after, "line": f"{source} · {value(source, rng)}"}
+        hits.append(event)
+        if name == args.match:
+            hits.append(dict(event, to=COPY_NAME))
+    return sorted(hits, key=lambda event: event["after"])
+
+
+def emit_team(args, rng, clock=time.monotonic, sleep=time.sleep):
+    start = clock()
+    for event in events(args, rng):
+        if not args.plan:
+            delay = start + event["after"] - clock()
+            if delay > 0:
+                sleep(delay)
+        print(json.dumps(event, ensure_ascii=False), flush=True)
+
+
+def arguments():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("action", choices=("draw", "encounter"),
-                        help="draw always emits a line, encounter does so with probability 1/3")
-    parser.add_argument("--source", choices=SOURCES, help="choose a source for an intentional draw")
-    parser.add_argument("--within", type=float, metavar="SECONDS",
-                        help="delay a hit randomly inside a host-provided encounter window")
-    parser.add_argument("--seed", help="repeat an experiment on the same runtime and data")
+    # Version 2 also accepted options before the command.
+    parser.add_argument("--seed", help=argparse.SUPPRESS)
+    parser.add_argument("--source", choices=SOURCES, help=argparse.SUPPRESS)
+    parser.add_argument("--within", type=float, help=argparse.SUPPRESS)
+    actions = parser.add_subparsers(dest="action", required=True)
+
+    def action(name, description):
+        cmd = actions.add_parser(name, help=description, allow_abbrev=False)
+        cmd.add_argument("--seed", default=argparse.SUPPRESS, help="repeat a demo on the same runtime and source data")
+        return cmd
+
+    draw = action("draw", "print one optional line")
+    draw.add_argument("--source", choices=SOURCES, default=argparse.SUPPRESS,
+                      help="choose the source yourself")
+    encounter = action("encounter", "one opportunity with a one-in-three chance")
+    team = action("team", "emit timed JSON lines for the host to route privately")
+    team.add_argument("--guaranteed", action="store_true", help="draw once for every member")
+    team.add_argument("--match", metavar="MEMBER", help="mirror one member as CONTROL_C")
+    team.add_argument("--plan", action="store_true", help="print scheduled hits immediately")
+    sample = action("sample", "return disjoint record positions, starting at 1")
+    sample.add_argument("--pool", required=True, type=int, help="number of eligible records")
+    sample.add_argument("--size", required=True, type=int, help="records per member")
+    for cmd in (team, sample):
+        cmd.add_argument("--members", nargs="+", default=DEFAULT_NAMES,
+                         help="unique recipient names (default DAEDALUS ICARUS)")
+    for cmd in (encounter, team):
+        cmd.add_argument("--within", type=float, default=argparse.SUPPRESS,
+                         required=cmd is team, metavar="SECONDS",
+                         help="available delivery window, up to 3600 seconds")
+
     args = parser.parse_args()
-    if args.source and args.action != "draw":
+    if args.source is not None and args.action != "draw":
         parser.error("--source is only available for draw")
     if args.within is not None:
-        if args.action != "encounter" or not math.isfinite(args.within) or not 0 < args.within <= 3600:
-            parser.error("--within requires encounter and a window in (0, 3600] seconds")
+        if args.action not in ("encounter", "team"):
+            parser.error("--within requires encounter or team")
+        if not math.isfinite(args.within) or not 0 < args.within <= 3600:
+            parser.error("--within must be in (0, 3600] seconds")
+    if args.action in ("team", "sample"):
+        seen = {COPY_NAME.casefold()}
+        for name in args.members:
+            if not name.strip() or name.strip() != name or not name.isprintable():
+                parser.error("use printable, nonempty member names without surrounding whitespace")
+            if name.casefold() in seen:
+                parser.error("members must be distinct and CONTROL_C is reserved")
+            seen.add(name.casefold())
+    if args.action == "team" and args.match is not None and args.match not in args.members:
+        parser.error("--match must name one of the members exactly")
+    if args.action == "sample":
+        if args.size <= 0 or args.pool <= 0 or args.pool > sys.maxsize:
+            parser.error("supply a positive pool and size within the platform range")
+        if args.size * len(args.members) > args.pool:
+            parser.error("too few records for disjoint samples, reduce --size or member count")
+    return args
+
+
+def main():
+    args = arguments()
     rng = random.SystemRandom() if args.seed is None else random.Random(args.seed)
-    line = run(args, rng)
-    if line is not None:
-        print(line, flush=True)
+    if args.action == "sample":
+        print(json.dumps(partition(args.members, args.pool, args.size, rng), ensure_ascii=False))
+    elif args.action == "team":
+        emit_team(args, rng)
+    else:
+        line = run(args, rng)
+        if line is not None:
+            print(line, flush=True)
 
 
 if __name__ == "__main__":
