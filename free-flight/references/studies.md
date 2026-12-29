@@ -2,6 +2,15 @@
 
 Run from the skill folder. Use a private working directory outside the skill, with a different SQLite file per study. Do not copy personal records or histories into the skill. The database and history export contain the full pool, including material withheld from participants. Do not give explorers the database, its location or a way to request arbitrary runs. The coordinator routes only the current run's records. In a shared workspace use narrowly scoped packets. This CLI is not a security sandbox.
 
+## Sharing results
+
+Keep the ledger private. Its answer and review entries do not replace the
+visible contributions. After the run, present only authorized user-facing
+messages and replies in their original order, with corrections next to each
+affected claim. Keep the assignment table separate. Never pass a database,
+history export or withheld pool to the optional reader. A reader's selection
+does not authorize sharing another participant's material with a control.
+
 ## Prepare records
 
 Use a JSON array with one object per eligible fact. Required nonempty string fields are id (unique), domain (work or private), topic (one primary label), text. Include period, source IDs, qualifications and corrections with the same record. Preserve historical dates separately from the time of drawing. Check source and privacy scope, remove superseded claims and keep an exclusion tally. One ID does not guarantee one distinct event. Keep the same snapshot and taxonomy across conditions.

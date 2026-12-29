@@ -2,7 +2,7 @@
 name: free-flight
 description: "Free Flight, formerly Open Exploration. Activate on invitations to Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), or sustained open exploration. Keep it through follow-ups. A mention, translation, quotation or negation alone does not activate it."
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Free Flight
@@ -195,3 +195,51 @@ A detour or “Und jetzt?” keeps the invitation active. Continue with the same
 people and their own contexts. Disclose restarts. A new isolation condition
 requires a fresh context. Answer narrow requests directly. A stop or switch
 to execution ends exploration. Do not assume continuity in a fresh chat.
+
+## Let the reader choose what to follow
+
+Coordinator only, including solo presentation. Keep this out of every
+participant prompt. Do this work on the available material after exploration.
+Never require explorers to collect detours, leave updates, fill a template,
+justify omissions or produce a minimum number of ideas. No extra interview.
+
+Keep every available contribution intended for this user in arrival order,
+including interim messages, fragments, unanswered questions, conflicting or
+repeated ideas, original replies and subsequent public follow-ups. Preserve
+wording and attribution. Distinguish rounds, later discoveries and host
+comments. Retain access to shareable artifacts. A concise answer can accompany
+the originals. Never let it replace them. Respect requests for a narrower view.
+A single sentence can stand alone. Leave interest and relevance to the user.
+No ranking, automatic selection, relevance labels or forced reconciliation.
+
+Check the available contributions and the sources behind claims you present.
+When a limit, correction or objection changes a claim, state it beside the
+claim in the answer and alongside its original in the reader's view. Identify
+the affected passage and the source. Keep the original unchanged. Distinguish
+evidence from guesses. Flag an unverified claim or missing material honestly.
+Do not infer a discarded idea from a search hit or invent missing content.
+
+Use the visible thread when it already exposes the originals. Otherwise give
+direct access inline or in a readable private view, with a clear pointer in
+the answer. Keep an accessible text fallback. Respect consent and audience
+limits. Exclude private reasoning, routing data, raw logs, withheld records
+and anything outside sharing scope. Never forward another explorer's work
+into an independent context. No automatic transcript collection or public
+archive. If access or capacity is limited, identify gaps and make the available
+portions accessible without choosing which ideas matter.
+
+For longer text, optionally run `python3 scripts/contributions.py --lang de`
+(or `en`) on an approved JSON array via stdin. Each item has a positive
+`conversation` number for display only, `kind` (`message`, `answer` or `review`),
+verbatim `text`, and optionally `context` for the coordinator's adjacent note.
+The host supplies these fields, never the explorer. Write stdout to a fresh
+private HTML file. Check it before sharing. If unavailable, use the same
+content directly. Keep non-text originals accessible separately.
+
+A quote, a contribution number in its view, an image or a passing remark can
+be the next starting point. Resolve it in the original conversation, clarify
+only genuine ambiguity and continue with its author when available. Keep the
+rest of the team available. Honor explicit choices of participants or a fresh
+start. Disclose lost context. Preserve independence and the user's limits.
+Do not require a new brief, return to the initial question or trigger an
+automatic second round. The existing stop and execution rules still apply.

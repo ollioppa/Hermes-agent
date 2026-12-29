@@ -1,5 +1,6 @@
 """Run from the repository root with python3 -B tests/test_free_flight.py."""
 import argparse
+import hashlib
 import json
 import random
 import subprocess
@@ -26,6 +27,9 @@ class TestChance(unittest.TestCase):
         result = cli("handoff")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "You are a participant. Explore directly. Do not recruit others.\n\n" + invitation + "\n")
+        # Freeze the complete participant-facing opening of release 3.2.0.
+        self.assertEqual(hashlib.sha256(result.stdout.encode()).hexdigest(),
+                         "d82bea23edca3fbf03f356f39f02aeb116430776a8ac5b77ffefd5ad21ff60fd")
         self.assertIn("Whether there is a question at all", " ".join(invitation.split()))
         self.assertIn("No change of direction", invitation)
         self.assertNotRegex(result.stdout.lower(), r"icarus|daedalus|interview|control_c|ignore the following line")
@@ -133,6 +137,49 @@ class TestChance(unittest.TestCase):
             result = cli(*args)
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse(result.stdout)
+
+
+class TestContributions(unittest.TestCase):
+    def render(self, data, *args):
+        return subprocess.run([sys.executable, "-B", str(SCRIPT.with_name("contributions.py")), *args],
+                              input=data, capture_output=True, text=True, encoding="utf-8")
+
+    def test_order_and_context(self):
+        aside = dict(conversation=2, kind="message", text="  fragment\n… & <script>  ")
+        answer = dict(conversation=1, kind="answer", text="claim", context="Only at close range.")
+        review = dict(conversation=2, kind="review", text="later")
+        page = self.render(json.dumps([aside, answer, aside, review]), "--lang", "de")
+        self.assertEqual(page.returncode, 0, page.stderr)
+        self.assertEqual(page.stdout.count("  fragment\n… &amp; &lt;script&gt;  "), 2)
+        self.assertNotIn("<script>", page.stdout)
+        self.assertEqual(page.stdout.count("<article "), 4)
+        section = page.stdout.split("<article ")[2].split("</article>")[0]
+        self.assertIn("Only at close range.", section)
+        self.assertIn("claim", section)
+        self.assertIn("Gespräch 1", section)
+        self.assertIn('href="#2"', section)
+        self.assertLess(page.stdout.rindex("fragment\n"), page.stdout.index(">later<"))
+
+    def test_single_fragment(self):
+        page = self.render('[{"conversation":1,"kind":"message","text":"What if?"}]')
+        self.assertEqual(page.returncode, 0, page.stderr)
+        self.assertIn("What if?", page.stdout)
+        self.assertIn('id="1"', page.stdout)
+
+    def test_reject_invalid_or_internal_rows_atomically(self):
+        row = dict(conversation=1, kind="answer", text="ok")
+        for bad in (dict(rank=2), dict(kind="private"), dict(conversation=True), dict(text=" "),
+                    dict(context=[]), dict(text="\x00"), dict(internal_id="secret")):
+            page = self.render(json.dumps([row, {**row, **bad}]))
+            self.assertNotEqual(page.returncode, 0)
+            self.assertIn("Invalid input", page.stderr)
+            self.assertEqual(page.stdout, "")
+            self.assertNotIn("secret", page.stderr)
+        for data in ("[]", "{}", "bad", '[{"conversation":1,"kind":"answer","text":"a","text":"b"}]'):
+            page = self.render(data)
+            self.assertNotEqual(page.returncode, 0)
+            self.assertIn("Invalid input", page.stderr)
+            self.assertEqual(page.stdout, "")
 
 
 if __name__ == "__main__":

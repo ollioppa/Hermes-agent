@@ -1,4 +1,4 @@
-# Free Flight 3.2.0
+# Free Flight 3.3.0
 
 ## Reader and decision
 
@@ -53,7 +53,50 @@ also set a rule, pursue an interest, stop, or leave no result.
   and the host's interpretation. A snapshot with no reply can miss activity.
   Continue the same participants unless the user requests fresh ones.
 
-## Evidence behind this release
+## Reader choice in 3.3.0
+
+The user decides what deserves another look. [SKILL.md](SKILL.md) owns the
+coordinator instructions, including the no-tool path. Five decisions govern
+the presentation. They add no assignment to the explorer.
+
+1. Keep the 3.2.0 participant opening byte-for-byte, including its initial
+   line and line breaks. Never pass presentation rules to an explorer.
+   No activity quotas, new roles, new interviews or logging obligations.
+2. Keep every available contribution intended for this user in arrival order.
+   A later answer cannot supersede a message. Preserve fragments, duplicates,
+   opposing accounts, artifacts and subsequent clarifications. A short
+   overview can point to originals. The thread itself can serve this purpose.
+   Honor a narrower user request. Identify missing or inaccessible material.
+3. Put a correction or caveat beside the claim it changes. Check the source
+   when a claim rests on it. Quote the original faithfully and add a separate
+   attributed note. Keep the qualification in any summary of that claim too.
+4. Never score, preselect, demote or rank ideas for interest. A passing
+   remark is enough. An unexpressed idea cannot be recovered by inference.
+   Distinguish later discoveries from earlier observations and avoid claims
+   of completeness beyond the available, authorized material.
+5. The reader can reopen any passage, even from a previous round. Resolve a
+   quote, image or view-specific number using the coordinator's private
+   association with the original author. Preserve other contexts and control
+   boundaries. Clarify only ambiguity. Disclose unavailable context and
+   distinguish a fresh continuation. Never start another round on its own.
+
+A previous comparison showed why these cases differ. A remark disappeared
+from a final answer although it was already available. A measurement detail
+changed the scope of a claim. A new question first appeared on returning to
+the remark. Keeping the record helps with the first, source checking helps
+with the second, and only the reader can choose to pursue the third.
+
+[contributions.py](scripts/contributions.py) renders only explicitly supplied
+text after the flight. Its list order supplies local anchors. It does not read
+the study database, contact agents or infer significance. Validate the entire
+input before emitting HTML. Escape text, reject duplicate or unknown fields,
+keep host notes distinct, and render without scripts, network or storage.
+The coordinator controls consent, provenance and access, checks every note
+and preserves non-text attachments. Text fields are not a privacy filter.
+Use [the inline alternative](README.md#choose-what-to-follow) on limited hosts.
+Native message retention and resuming conversations depend on the host.
+
+## Evidence behind the 3.2.0 invitation
 
 Two exploratory series compared three invitation variants with two inputs
 each. The repeat removed participant labels and descriptive paths together.
@@ -106,7 +149,9 @@ that any condition improves creativity. No personal inputs or transcripts ship.
 Run `python3 -B tests/test_free_flight.py -v` from the collection root.
 The suite checks the participant opening, CLI compatibility, silent and
 matched events, delivery formatting, separate samples, private study access
-and invalid inputs. Verify the copied opening in each installed host, the
+and invalid inputs. It also checks the fixed opening digest, unranked
+ordering, escaped fragments, duplicates, note placement and rejection of
+invalid contributions. Verify the copied opening in each installed host, the
 embedded instructions and the narrow and desktop versions of both guides.
 Check actual session boundaries before calling a deployment isolated.
 A local helper test alone cannot establish delegation or hidden context.

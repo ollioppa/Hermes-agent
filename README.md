@@ -12,7 +12,7 @@ Seven practical projects by **Roland Chotika**, developed with AI assistance. Tu
 
 ### “Why does the AI keep refining the same idea?”
 
-- **[Free Flight](free-flight/README.md#quickstart)** includes Open Exploration. Hand everyone the same proposed solution and they may spend the whole conversation improving it. Share the aim with **Fliegt frei** and let two unnamed explorers choose their own direction, with or without a question. Ask what held up afterwards. Use **Flieg frei** for solo exploration. [Try optional comparisons](free-flight/README.md#controls) or [open the walkthrough](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html).
+- **[Free Flight](free-flight/README.md#quickstart)** includes Open Exploration. Hand everyone the same proposed solution and they may spend the whole conversation improving it. Share the aim with **Fliegt frei** and let two unnamed explorers choose their own direction, with or without a question. [Pick up any remark](free-flight/README.md#choose-what-to-follow), including one that never made the final answer. Use **Flieg frei** for solo exploration. [Try optional comparisons](free-flight/README.md#controls) or [open the walkthrough](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html).
 
 ### “I need to decide what to build—and finish it properly.”
 
