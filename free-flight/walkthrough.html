@@ -15,7 +15,7 @@ details{padding:14px 0}a:focus-visible,summary:focus-visible{outline:3px solid #
 @media(max-width:480px){body{font-size:17px}main{padding-top:26px}svg{margin:17px 0}}
 </style></head>
 
-<body><main id="top"><small>FREE FLIGHT　 /　 3.2.0</small>
+<body><main id="top"><small>FREE FLIGHT　 /　 3.3.0</small>
 <h1>Who chose the question?</h1>
 <p>Give two assistants a question about improving your first idea and both can miss a better starting point. Free Flight shares the aim. Each explorer can follow an interest without having a question. Even after a long detour, the first idea is still optional.</p>
 <svg xmlns="http://www.w3.org/2000/svg" width="510" height="126" viewBox="0 0 510 126" role="img" aria-labelledby="name">
@@ -43,7 +43,7 @@ details{padding:14px 0}a:focus-visible,summary:focus-visible{outline:3px solid #
 name: free-flight
 description: &quot;Free Flight, formerly Open Exploration. Activate on invitations to Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), or sustained open exploration. Keep it through follow-ups. A mention, translation, quotation or negation alone does not activate it.&quot;
 metadata:
-  version: &quot;3.2.0&quot;
+  version: &quot;3.3.0&quot;
 ---
 
 # Free Flight
@@ -236,6 +236,54 @@ A detour or “Und jetzt?” keeps the invitation active. Continue with the same
 people and their own contexts. Disclose restarts. A new isolation condition
 requires a fresh context. Answer narrow requests directly. A stop or switch
 to execution ends exploration. Do not assume continuity in a fresh chat.
+
+## Let the reader choose what to follow
+
+Coordinator only, including solo presentation. Keep this out of every
+participant prompt. Do this work on the available material after exploration.
+Never require explorers to collect detours, leave updates, fill a template,
+justify omissions or produce a minimum number of ideas. No extra interview.
+
+Keep every available contribution intended for this user in arrival order,
+including interim messages, fragments, unanswered questions, conflicting or
+repeated ideas, original replies and subsequent public follow-ups. Preserve
+wording and attribution. Distinguish rounds, later discoveries and host
+comments. Retain access to shareable artifacts. A concise answer can accompany
+the originals. Never let it replace them. Respect requests for a narrower view.
+A single sentence can stand alone. Leave interest and relevance to the user.
+No ranking, automatic selection, relevance labels or forced reconciliation.
+
+Check the available contributions and the sources behind claims you present.
+When a limit, correction or objection changes a claim, state it beside the
+claim in the answer and alongside its original in the reader&#x27;s view. Identify
+the affected passage and the source. Keep the original unchanged. Distinguish
+evidence from guesses. Flag an unverified claim or missing material honestly.
+Do not infer a discarded idea from a search hit or invent missing content.
+
+Use the visible thread when it already exposes the originals. Otherwise give
+direct access inline or in a readable private view, with a clear pointer in
+the answer. Keep an accessible text fallback. Respect consent and audience
+limits. Exclude private reasoning, routing data, raw logs, withheld records
+and anything outside sharing scope. Never forward another explorer&#x27;s work
+into an independent context. No automatic transcript collection or public
+archive. If access or capacity is limited, identify gaps and make the available
+portions accessible without choosing which ideas matter.
+
+For longer text, optionally run `python3 scripts/contributions.py --lang de`
+(or `en`) on an approved JSON array via stdin. Each item has a positive
+`conversation` number for display only, `kind` (`message`, `answer` or `review`),
+verbatim `text`, and optionally `context` for the coordinator&#x27;s adjacent note.
+The host supplies these fields, never the explorer. Write stdout to a fresh
+private HTML file. Check it before sharing. If unavailable, use the same
+content directly. Keep non-text originals accessible separately.
+
+A quote, a contribution number in its view, an image or a passing remark can
+be the next starting point. Resolve it in the original conversation, clarify
+only genuine ambiguity and continue with its author when available. Keep the
+rest of the team available. Honor explicit choices of participants or a fresh
+start. Disclose lost context. Preserve independence and the user&#x27;s limits.
+Do not require a new brief, return to the initial question or trigger an
+automatic second round. The existing stop and execution rules still apply.
 </pre></details>
 <p>The host can print the neutral opening from the collection root. Keep the full instructions above with the host.</p><pre>python3 free-flight/scripts/chance.py handoff</pre>
 <p><a href="https://github.com/ollioppa/Hermes-agent/blob/main/free-flight/README.md#setup">Set up ChatGPT, Codex or Hermes</a></p></section>
@@ -244,6 +292,11 @@ to execution ends exploration. Do not assume continuity in a fresh chat.
 <article><p><strong>A possible first answer.</strong> Why does a reader put a bag on the empty seat next to them? Perhaps there is nowhere else to put it.</p></article>
 <article><p><strong>Another possibility.</strong> Does anyone count the people who walk in, stop and leave before they reach the desk?</p></article>
 <p>The host keeps both replies intact. Only after both replies does it ask privately what each pursued, if anything, and which wording came later. The bag may be saving a seat for a friend. Someone leaving quickly may have returned a book. Both replies could have gone elsewhere or agreed. These examples are invented.</p></section>
+<section id="choose"><h2>Which line would you follow?</h2>
+<article><p>Some people only come in to use the return slot.</p></article>
+<p>This invented remark could disappear from a final answer about chairs. You can still pick it up. Say <strong>Weiter mit dem Satz über die Rückgabe.</strong> The host can return to its author. A count of people who leave quickly needs a note beside it. Some may have finished what they came to do.</p>
+<p>The host keeps shareable messages, answers and later comments in order. A quote or number can take you back to one of them. Nothing needs a score. A summary leaves access to the originals. The host points out missing context. Explorers have no extra reporting duties.</p>
+<p>The visible chat can be enough. For long exchanges, the host can <a href="https://github.com/ollioppa/Hermes-agent/blob/main/free-flight/README.md#choose-what-to-follow">make a local copy with numbered passages</a>. Private logs stay private.</p></section>
 <section id="background"><h2>How much should they know?</h2>
 <p>A fresh explorer normally starts with the aim and real limits. You can give each a full authorized background, different random pieces, or nothing more. A new conversation can still share tools or files. If the host cannot separate access, keep private material out.</p>
 <p>For six eligible notes, try this from the collection root using Python 3.9 or later. Only the number of records enters the command.</p>

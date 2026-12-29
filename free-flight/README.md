@@ -7,8 +7,8 @@
 
 ![Two separate conversations can start with or without an aim. The host follows up afterwards.](map.svg)
 
-- **Expect** two separate tasks for a new team, or an explicit solo fallback. The host follows up with each explorer and reports what they found and where they disagree. There may be no guiding question at all.
-- **Continue** with the same team using “Und jetzt?” (What now?) or end with “Stop exploring”. [Chance](#chance), [personal background](#background) and [controls](#controls) are optional.
+- **Expect** two separate tasks for a new team, or an explicit solo fallback. The host keeps messages and answers available, including fragments and disagreements. There may be no guiding question at all.
+- **Continue** from [any remark you choose](#choose-what-to-follow) or with the same team using “Und jetzt?” (What now?) or end with “Stop exploring”. [Chance](#chance), [personal background](#background) and [controls](#controls) are optional.
 
 [Open the illustrated guide](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html) · [Offline HTML](walkthrough.html) · [Updating from Open Exploration](#updating) · [Design and checks](DESIGN.md)
 
@@ -25,6 +25,42 @@ The first answers stand on their own. The host then asks what each participant a
 > Und jetzt?
 
 The same participants can follow the bag, stay with the numbers, start over or leave the subject. A narrow question still gets a direct answer. No fresh invitation is needed in the same conversation. An explicit switch to solo pauses the team. A stop or a move to execution ends exploration.
+
+## Choose what to follow
+
+Imagine a passing comment in the library example above.
+
+> Some people only come in to use the return slot.
+
+Even if both answers focus on seating, that line stays available. A count of quick departures needs the qualification about returns next to the count. The original observation stays intact. You decide which part interests you.
+
+> Weiter mit dem einen Satz über die Rückgabe.
+
+Quote a passage, point to an image or give the number from a particular view. The host can return to the contributor in the same conversation. You can also ask to start fresh. No automatic extra round follows. A document can carry the wording across chats. It cannot restore an agent session.
+
+The host keeps the original user-facing messages, answers and public follow-ups available in order. Duplicates and unfinished thoughts are welcome. There is no ranking or required report from the explorers. If only a subset is available, the host explains the gap. A concise overview can link to the full view. In a short conversation the visible thread itself may be enough. Private notes and restricted material stay out.
+
+### Optional offline view for the host
+
+After exploration, the coordinator can turn approved text into a numbered HTML page. No agent needs to change how it responds. From the repository root, try this fictional example in a fresh temporary folder using Python 3.9+.
+
+```sh
+folder="$(mktemp -d)" &&
+python3 free-flight/scripts/contributions.py --lang en > "$folder/contributions.html" <<'JSON'
+[
+  {"conversation":1,"kind":"message","text":"Some people only come in to use the return slot."},
+  {"conversation":2,"kind":"answer","text":"Count quick departures.","context":"A quick departure may be a completed return. See #1."},
+  {"conversation":1,"kind":"review","text":"I did not count returns separately."}
+]
+JSON
+printf '%s\n' "$folder/contributions.html"
+```
+
+Open the file locally. Select **#1** to link directly to the passing comment. In the original chat you could say “Weiter mit #1 aus dieser Ansicht.” Use `--lang de` for German headings. Only the labels change.
+
+Supply one JSON array in arrival order. Each item has a positive integer `conversation` for display, `kind` (`message`, `answer` or `review`) and original nonempty `text`. An optional `context` is a separate host note for a specific claim, including a limitation or correction and its source when available. Put it on the affected contribution and beside the claim wherever you summarize it. Keep later messages separate. Preserve the mapping to real conversations privately. Numbers identify positions in this file. Append in order to keep existing references stable.
+
+The renderer reads standard input and writes a single offline page to standard output. It treats all text as text. It cannot authorize or redact content, check claims, fetch messages or restart an agent. Never give it a study ledger, private identifiers, sensitive logs or internal reasoning. Check the result before sharing it with the intended user. Keep images and other originals accessible separately. Invalid input produces an error without a partial page. Without the helper, keep the same contributions and notes accessible directly.
 
 ## Setup
 
@@ -60,7 +96,7 @@ From the collection root run this block in the same shell. It stops before copyi
 ```sh
 test -n "$target" && test -f free-flight/SKILL.md &&
 test -f free-flight/scripts/chance.py && test -f free-flight/scripts/study.py &&
-test -f free-flight/references/studies.md &&
+test -f free-flight/scripts/contributions.py && test -f free-flight/references/studies.md &&
 mkdir -p "$(dirname "$target")" && mkdir "$target" &&
 cp free-flight/SKILL.md "$target/" &&
 cp -R free-flight/scripts free-flight/references "$target/" &&
@@ -95,9 +131,11 @@ Keep names and routing keys in the host's private mapping to conversation IDs. U
 Free Flight 3 includes Open Exploration. Disable any separate Open Exploration copy. Keep backups outside the folders your host scans. Updating the public collection alone leaves your installed copies untouched. Start a new conversation after updating.
 
 - **ChatGPT.** Where you can inspect the files, look for `metadata.version` in the header of `SKILL.md`. A text-only entry may have no version field. In that case compare its instructions with [the current text](SKILL.md). For a manually created skill, edit the existing instructions or replace the uploaded package using the [setup steps](#chatgpt) available in your workspace. If you have to create a replacement, disable the old entry to avoid duplicate triggers. For a pasted copy, start with the new text. A text-only update cannot install the helper.
-- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace both instructions and helper together. Check for `3.2.0` in the installed skill. The copy command finishes by printing the neutral opening.
+- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace both instructions and helper together. Check for `3.3.0` in the installed skill. The copy command finishes by printing the neutral opening.
 
-**For existing integrations.** The default private keys are now `p1` and `p2`. Update matched commands to `--match p1` or `--match p2`. To keep custom keys, pass them explicitly with `--members`. Keep the keys off participant surfaces. Forward the decoded `delivery` field rather than the old raw `line` field. Existing study histories keep their original keys.
+**From 3.2.0.** The participant opening, chance events and existing interviews are unchanged. Only the coordinator presents the contributions. The new reader is optional.
+
+**For older integrations.** The default private keys are now `p1` and `p2`. Update matched commands to `--match p1` or `--match p2`. To keep custom keys, pass them explicitly with `--members`. Keep the keys off participant surfaces. Forward the decoded `delivery` field rather than the old raw `line` field. Existing study histories keep their original keys.
 
 ## Background
 
@@ -172,6 +210,7 @@ Keep the review unannounced until all first replies arrive. Then ask each partic
 | --- | --- |
 | Translate “Fliegt frei” into English. | Translation only. |
 | Fliegt frei. | Start the pair only when no participants exist. No automatic controls. |
+| Weiter mit der Bemerkung über die Rückgabe. | Pick up that passage with its author, subject to availability. |
 | Verfolge das weiter. | The same invitation remains in force. Disclose restarts. |
 | Answer only with the number of minutes in two hours. | 120. A short detour can end without closing the exploration. |
 | Flieg frei. | Solo now. Pause the team. |
