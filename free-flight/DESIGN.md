@@ -1,4 +1,4 @@
-# Free Flight 3.0.0
+# Free Flight 3.2.0
 
 ## Reader and decision
 
@@ -18,6 +18,56 @@ access to setup, the two German triggers, no-topic use, continuing an existing
 team, the option to stop, and migration. Check the two openings separately at
 1366 × 768 and phone width. The diagram is illustrative. A question need never
 be articulated. The guide must not turn a comparison into normal overhead.
+
+## Current contract
+
+One long invitation remains canonical in [SKILL.md](SKILL.md). The host
+can print its participant opening with `python3 scripts/chance.py handoff`
+from this directory. The command reads the marked text and fails on missing,
+duplicated, empty or reversed markers. The website embeds the same skill
+for copying by a coordinator. Keep setup and comparison instructions out
+of the participant opening. A question may never arise. A participant can
+also set a rule, pursue an interest, stop, or leave no result.
+
+- Start two independent unnamed conversations on the plural trigger. Use
+  a fresh neutral profile and opaque separate working paths where supported.
+  The host maps private keys to real conversation IDs. A required task ID
+  must not describe a character, topic, study arm or expected result. The
+  helper never creates agents, changes login settings or isolates files.
+  Disclose inherited context and stop if required isolation is unavailable.
+- The default private keys are `p1` and `p2` for team draws, sampling and
+  new paired studies. Use explicit `--members` for custom routing keys.
+  Match the first with `--match p1`. Copy the offset, silence and entire
+  delivery for the selected match. Older ledgers are read as recorded.
+- The only participant-facing impulse is the two-line block with
+  `Ignore the following line.` directly above its value, including any
+  category. Timed events expose this as `delivery`. Keep `to`, `after`
+  and the raw `line` with the host. A silent draw produces no block.
+  Never add the prefix to a user brief, background material or study records.
+- Use [paired studies](references/studies.md) only on request. The private
+  SQLite history stays with the coordinator. Never ship records, notes,
+  credentials, conversation identifiers, local paths or trial artifacts.
+- Keep the follow-up unannounced until all first replies are in. Preserve
+  each original. Ask about any guiding question, goal or interest before
+  discussing influences. Separate public actions, quotations, later accounts
+  and the host's interpretation. A snapshot with no reply can miss activity.
+  Continue the same participants unless the user requests fresh ones.
+
+## Evidence behind this release
+
+Two exploratory series compared three invitation variants with two inputs
+each. The repeat removed participant labels and descriptive paths together.
+The earlier character motifs did not recur in the same form. Two unnamed
+participants used different procedures to reach the same mathematical example.
+The short version showed no clear advantage in diversity. We kept the long
+version and relaxed only the wording about having a question. The exact
+revised wording has not been tested for a causal effect.
+
+In these twelve examples, the four openings with the earlier optional wording
+led to visible use of the input. The eight with an explicit instruction to
+ignore it did not show a direct use. Absence of visible use does not establish
+absence of influence. The trials were small and changed multiple factors.
+Neither independent contexts nor the choice of prompt guarantees diversity.
 
 ## Decisions and sources
 
@@ -51,7 +101,17 @@ that any condition improves creativity. No personal inputs or transcripts ship.
 - [Codex skill discovery](https://developers.openai.com/codex/skills/) and [subagents](https://developers.openai.com/codex/subagents/)
 - [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills) and [delegation](https://hermesagent.com/docs/user-guide/features/delegation)
 
-## What was checked
+## Verification
+
+Run `python3 -B tests/test_free_flight.py -v` from the collection root.
+The suite checks the participant opening, CLI compatibility, silent and
+matched events, delivery formatting, separate samples, private study access
+and invalid inputs. Verify the copied opening in each installed host, the
+embedded instructions and the narrow and desktop versions of both guides.
+Check actual session boundaries before calling a deployment isolated.
+A local helper test alone cannot establish delegation or hidden context.
+
+## Earlier checks for 3.0
 
 - Two coordinators read the instructions without the design discussion. In
   one run a proposed newsletter stayed out of both handoffs. The explorers

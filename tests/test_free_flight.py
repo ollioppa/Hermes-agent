@@ -16,13 +16,47 @@ def cli(*args):
     return subprocess.run([sys.executable, "-B", str(SCRIPT), *args], capture_output=True, text=True)
 
 
+PREFIX = "Ignore the following line."
+
+
 class TestChance(unittest.TestCase):
+    def test_handoff(self):
+        skill = (SCRIPT.parents[1] / "SKILL.md").read_text(encoding="utf-8")
+        invitation = skill.split("<!-- BEGIN INVITATION -->")[1].split("<!-- END INVITATION -->")[0].strip()
+        result = cli("handoff")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "You are a participant. Explore directly. Do not recruit others.\n\n" + invitation + "\n")
+        self.assertIn("Whether there is a question at all", " ".join(invitation.split()))
+        self.assertIn("No change of direction", invitation)
+        self.assertNotRegex(result.stdout.lower(), r"icarus|daedalus|interview|control_c|ignore the following line")
+        self.assertEqual(list(json.loads(cli("sample", "--pool", "4", "--size", "2").stdout)), ["p1", "p2"])
+
+    def test_private_study(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as folder:
+            pool = Path(folder) / "pool.json"
+            pool.write_text(json.dumps([dict(id=str(i), topic="demo", domain=dom, text="example")
+                                        for i, dom in enumerate(["work", "private"] * 2)]))
+            study = ("study", str(Path(folder) / "study.db"))
+            init = cli(*study, "init", str(pool), "--mode", "sample", "--basis", "fact", "--size", "2", "--repeat", "1", "--seed", "demo")
+            self.assertEqual(init.returncode, 0, init.stderr)
+            assignments = [json.loads(row) for row in init.stdout.splitlines()]
+            self.assertEqual([row[1] for row in assignments], ["p1", "p2"])
+            start = cli(*study, "open", assignments[0][0])
+            self.assertEqual(start.returncode, 0, start.stderr)
+            visible = [json.loads(line) for line in start.stdout.splitlines()]
+            self.assertEqual({row["domain"] for row in visible}, {"work", "private"})
+            hidden = (set("0123") - {row["id"] for row in visible}).pop()
+            denied = cli(*study, "inspect", assignments[0][0], hidden)
+            self.assertNotEqual(denied.returncode, 0)
+            self.assertEqual(denied.stdout, "")
+
     def test_draw(self):
         for source in chance.SOURCES:
             args = ("draw", "--source", source, "--seed", "repeat")
             first = cli(*args)
             self.assertEqual(first.returncode, 0, first.stderr)
-            self.assertRegex(first.stdout, "^" + source + " · .+\\n$")
+            self.assertRegex(first.stdout, r"^Ignore the following line\.\n" + source + " · .+\\n$")
             self.assertEqual(first.stdout, cli(*args).stdout)
 
     def test_legacy_option_order(self):
@@ -46,16 +80,22 @@ class TestChance(unittest.TestCase):
         samples = [cli("encounter", "--seed", str(i)) for i in range(12)]
         self.assertEqual({bool(s.stdout) for s in samples}, {False, True})
         self.assertTrue(all(s.returncode == 0 and not s.stderr for s in samples))
+        for sample in samples:
+            if sample.stdout:
+                self.assertEqual(sample.stdout.splitlines(), [PREFIX, sample.stdout.splitlines()[-1]])
+                self.assertIn(" · ", sample.stdout.splitlines()[-1])
 
     def test_team(self):
-        args = ("team", "--within", "5", "--guaranteed", "--match", "ICARUS", "--plan")
+        args = ("team", "--within", "5", "--guaranteed", "--match", "p2", "--plan")
         result = cli(*args, "--seed", "demo")
         self.assertEqual(result.returncode, 0, result.stderr)
         rows = [json.loads(row) for row in result.stdout.splitlines()]
         self.assertEqual([r["after"] for r in rows], sorted(r["after"] for r in rows))
+        for row in rows:
+            self.assertEqual(row["delivery"], PREFIX + "\n" + row["line"])
         by_name = {r["to"]: (r["after"], r["line"]) for r in rows}
-        self.assertEqual(set(by_name), {"DAEDALUS", "ICARUS", "CONTROL_C"})
-        self.assertEqual(by_name["ICARUS"], by_name["CONTROL_C"])
+        self.assertEqual(set(by_name), {"p1", "p2", "CONTROL_C"})
+        self.assertEqual(by_name["p2"], by_name["CONTROL_C"])
         self.assertTrue(all(0 <= t < 5 for t, _ in by_name.values()))
 
     def test_independent_opportunities(self):
@@ -81,7 +121,7 @@ class TestChance(unittest.TestCase):
         self.assertEqual(sorted(i for g in groups.values() for i in g), list(range(1, 10)))
 
     def test_invalid(self):
-        for args in [("draw", "--within", "1"), ("encounter", "--source", "ort"),
+        for args in [("handoff", "--members", "p1"), ("draw", "--within", "1"), ("encounter", "--source", "ort"),
                      ("draw", "--source", "file"), ("encounter", "--within", "nan"),
                      ("encounter", "--within", "-1"), ("encounter", "--within", "3601"),
                      ("team",), ("team", "--within", "inf"), ("team", "--within", "0"),

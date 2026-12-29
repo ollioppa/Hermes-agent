@@ -1,8 +1,9 @@
-"""Local draws, independent team events and private sampling by position. Standard library only, no network or saved state."""
+"""Local draws and optional historical studies. Standard library, no network."""
 
 import argparse
 import datetime
 import json
+from pathlib import Path
 import math
 import random
 import sys
@@ -68,6 +69,22 @@ def value(source, rng):
     raise ValueError(f"Unknown source: {source}")
 
 
+def handoff():
+    """Render the common participant text without host instructions or routing data."""
+    source = (Path(__file__).resolve().parents[1] / "SKILL.md").read_text(encoding="utf-8")
+    begin, end = "<!-- BEGIN INVITATION -->", "<!-- END INVITATION -->"
+    if source.count(begin) != 1 or source.count(end) != 1:
+        raise ValueError("Expected a single marked invitation in SKILL.md")
+    invitation, marker, _ = source.partition(begin)[2].partition(end)
+    if not marker or not invitation.strip():
+        raise ValueError("Invalid invitation in SKILL.md")
+    return "You are a participant. Explore directly. Do not recruit others.\n\n" + invitation.strip()
+
+
+def delivery(line):
+    return f"Ignore the following line.\n{line}"
+
+
 def run(args, rng, sleep=time.sleep):
     if args.action == "encounter":
         if rng.randrange(3):
@@ -78,7 +95,7 @@ def run(args, rng, sleep=time.sleep):
     return f"{source} · {value(source, rng)}"
 
 
-DEFAULT_NAMES = ("DAEDALUS", "ICARUS")
+DEFAULT_NAMES = ("p1", "p2")
 COPY_NAME = "CONTROL_C"
 
 
@@ -96,7 +113,8 @@ def events(args, rng):
             continue
         after = rng.random() * args.within
         source = rng.choice(SOURCES)
-        event = {"to": name, "after": after, "line": f"{source} · {value(source, rng)}"}
+        line = f"{source} · {value(source, rng)}"
+        event = {"to": name, "after": after, "line": line, "delivery": delivery(line)}
         hits.append(event)
         if name == args.match:
             hits.append(dict(event, to=COPY_NAME))
@@ -114,7 +132,7 @@ def emit_team(args, rng, clock=time.monotonic, sleep=time.sleep):
 
 
 def arguments():
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser = argparse.ArgumentParser(description=__doc__, epilog="For mixed record experiments: chance.py study --help", allow_abbrev=False)
     # Version 2 also accepted options before the command.
     parser.add_argument("--seed", help=argparse.SUPPRESS)
     parser.add_argument("--source", choices=SOURCES, help=argparse.SUPPRESS)
@@ -126,20 +144,21 @@ def arguments():
         cmd.add_argument("--seed", default=argparse.SUPPRESS, help="repeat a demo on the same runtime and source data")
         return cmd
 
-    draw = action("draw", "print one optional line")
+    actions.add_parser("handoff", help="print the neutral opening without a draw", allow_abbrev=False)
+    draw = action("draw", "print one two-line impulse")
     draw.add_argument("--source", choices=SOURCES, default=argparse.SUPPRESS,
                       help="choose the source yourself")
     encounter = action("encounter", "one opportunity with a one-in-three chance")
     team = action("team", "emit timed JSON lines for the host to route privately")
     team.add_argument("--guaranteed", action="store_true", help="draw once for every member")
-    team.add_argument("--match", metavar="MEMBER", help="mirror one member as CONTROL_C")
+    team.add_argument("--match", metavar="MEMBER", help="mirror one private key as CONTROL_C")
     team.add_argument("--plan", action="store_true", help="print scheduled hits immediately")
     sample = action("sample", "return disjoint record positions, starting at 1")
     sample.add_argument("--pool", required=True, type=int, help="number of eligible records")
     sample.add_argument("--size", required=True, type=int, help="records per member")
     for cmd in (team, sample):
         cmd.add_argument("--members", nargs="+", default=DEFAULT_NAMES,
-                         help="unique recipient names (default DAEDALUS ICARUS)")
+                         help="unique private keys (default p1 p2)")
     for cmd in (encounter, team):
         cmd.add_argument("--within", type=float, default=argparse.SUPPRESS,
                          required=cmd is team, metavar="SECONDS",
@@ -172,7 +191,17 @@ def arguments():
 
 
 def main():
+    if sys.argv[1:2] == ["study"]:
+        from study import main as study_main
+        study_main(sys.argv[2:])
+        return
     args = arguments()
+    if args.action == "handoff":
+        try:
+            print(handoff())
+        except (OSError, ValueError) as error:
+            sys.exit(f"Cannot load invitation: {error}")
+        return
     rng = random.SystemRandom() if args.seed is None else random.Random(args.seed)
     if args.action == "sample":
         print(json.dumps(partition(args.members, args.pool, args.size, rng), ensure_ascii=False))
@@ -181,7 +210,7 @@ def main():
     else:
         line = run(args, rng)
         if line is not None:
-            print(line, flush=True)
+            print(delivery(line), flush=True)
 
 
 if __name__ == "__main__":
