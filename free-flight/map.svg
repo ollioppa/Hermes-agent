@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="510" height="126" viewBox="0 0 510 126" role="img" aria-labelledby="name">
-<title id="name">One aim reaches two independent explorers. Each chooses a question. The host asks about the replies afterwards.</title>
+<title id="name">Two separate conversations can start with or without an aim. The host follows up afterwards.</title>
 <rect width="510" height="126" rx="14" fill="#122842"/>
 <g fill="none" stroke="#ffca70" stroke-width="2.5" stroke-linecap="round">
 <path d="M92 63H110Q123 63 123 49V40Q123 26 137 26H156M110 63Q123 63 123 77V86Q123 100 137 100H156"/>
 <path d="M325 26H340Q354 26 354 40V86Q354 100 340 100H325M354 63H378M369 55l9 8-9 8"/>
 </g>
 <g fill="#fff" font-family="system-ui,sans-serif" text-anchor="middle" font-size="20" font-weight="600">
-<text x="49" y="58">One</text><text x="49" y="81">aim</text>
-<text x="240" y="25">DAEDALUS</text><text x="240" y="96">ICARUS</text>
+<text x="49" y="58" font-size="16">Optional</text><text x="49" y="81">aim</text>
+<text x="240" y="25">Separate</text><text x="240" y="96">Separate</text>
 <text x="439" y="58">Host asks</text><text x="439" y="81">each</text>
-<g fill="#c6e8fa" font-size="17" font-weight="400"><text x="240" y="46">Own question</text><text x="240" y="117">Own question</text></g></g></svg>
+<g fill="#c6e8fa" font-size="17" font-weight="400"><text x="240" y="46">conversation</text><text x="240" y="117">conversation</text></g></g></svg>

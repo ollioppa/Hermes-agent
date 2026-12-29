@@ -12,7 +12,7 @@ Seven practical projects by **Roland Chotika**, developed with AI assistance. Tu
 
 ### “Why does the AI keep refining the same idea?”
 
-- **[Free Flight](free-flight/README.md#quickstart)** includes Open Exploration. Hand everyone the same proposed solution and they may spend the whole conversation improving it. Share the aim with **Fliegt frei** and let independent agents choose their questions. Ask what held up afterwards. Use **Flieg frei** for solo exploration. [Try optional comparisons](free-flight/README.md#controls) or [open the walkthrough](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html).
+- **[Free Flight](free-flight/README.md#quickstart)** includes Open Exploration. Hand everyone the same proposed solution and they may spend the whole conversation improving it. Share the aim with **Fliegt frei** and let two unnamed explorers choose their own direction, with or without a question. Ask what held up afterwards. Use **Flieg frei** for solo exploration. [Try optional comparisons](free-flight/README.md#controls) or [open the walkthrough](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html).
 
 ### “I need to decide what to build—and finish it properly.”
 
@@ -69,7 +69,7 @@ Free Flight embeds its skill text directly. The six earlier walkthroughs describ
 - **Opportunity Radar:** clean Python 3.13 installation; 132 tests passed at export preparation, including a run at the final export location; offline smoke/demo exercised persistence and reader paths. Canonical prompts and selected research references are included.
 - **Documentation Guide:** method preservation reviewed; example commands executed; local links and packaged entry files checked.
 - **Workflow projects:** local nominal checks saved a Discovery report, completed the Council coordinator using explicitly synthetic role responses, and completed a small text change with Delivery verification. These do not establish live model execution or universal host compatibility.
-- **Free Flight** combines independent questions, optional context samples and local chance events with a separate review. [See the checks and host limits](free-flight/DESIGN.md).
+- **Free Flight** combines independent exploration, optional context samples and local chance events with a separate review. [See the checks and host limits](free-flight/DESIGN.md).
 - **Earlier walkthroughs:** all six passed recorded desktop and mobile browser checks. This establishes tested navigation and layout behavior, not independent reader comprehension.
 
 These are scoped checks, not guarantees of investment performance, live-provider availability or mail delivery. Synthetic examples are not market observations. Historical macro inputs omitted from Market Data Collector must be supplied lawfully for its optional full macro workflow. Project-specific limitations remain in the component documentation.

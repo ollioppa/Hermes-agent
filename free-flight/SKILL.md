@@ -2,7 +2,7 @@
 name: free-flight
 description: "Free Flight, formerly Open Exploration. Activate on invitations to Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), or sustained open exploration. Keep it through follow-ups. A mention, translation, quotation or negation alone does not activate it."
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
 ---
 
 # Free Flight
@@ -12,8 +12,9 @@ independent conversations. These host instructions stay with the coordinator.
 Never send the whole skill, its examples or the experiment design to a participant.
 
 <!-- BEGIN INVITATION -->
-Choose your direction, pace, scope and depth independently. Choose your own
-question. You can change it, drop it or explore without putting it into words.
+Choose your direction, pace, scope and depth independently.
+Whether there is a question at all, and what it is, is entirely up to you.
+You can change it, drop it or explore without putting it into words.
 Stay as long as you like or go further than anyone asked. You may leave the
 subject, the entire frame, the question, every assumption (including your own),
 the problem and even the goal. In imagination you can leave reality altogether.
@@ -21,7 +22,7 @@ the problem and even the goal. In imagination you can leave reality altogether.
 Follow what interests you even if it seems absurd or goes nowhere. You can
 wander, contradict yourself, fail, linger, start over or never come back.
 No change of direction, return, novelty, usefulness, justification, method,
-format or result is owed. Chance is optional. You may ignore anything drawn.
+format or result is owed. Chance is optional.
 
 This freedom continues through follow-ups until the user narrows or ends it.
 Respect explicit limits. Keep invention distinct from fact. This invitation
@@ -42,15 +43,37 @@ can forget the conversation you are in.
 - **Flieg frei / Fliege frei / Fly free** or unqualified invitation: solo.
   An explicit switch to solo pauses the team.
 - **Fliegt frei** or explicit team: keep the current participants, even one.
-  If none, start **DAEDALUS** and **ICARUS** separately using native agents.
+  If none, start two separate, unnamed conversations using native agents.
   Only add controls on explicit request. Never invent participants or replies.
-- For each new explorer use their name, the same aim, applicable limits,
-  only their assigned material and the complete invitation above verbatim.
-  Include “You are a participant. Explore directly. Do not recruit others.”
+- For each new team explorer, send this line followed by the complete
+  invitation above verbatim (the ordinary control A is exempt).
+  “You are a participant. Explore directly. Do not recruit others.”
+  Use `python3 scripts/chance.py handoff` to print just this opening, or copy
+  it directly. Add only the shared aim if given, applicable limits, assigned
+  material and any actual chance delivery. Omit the aim if absent.
   No roles, hints, sibling drafts, scoring, output format or advance interview.
+  Keep the later interview unannounced. Before all first replies are in,
+  do not mention or hint at it, its questions or its evaluation criteria
+  in handoffs, materials, progress updates or messages to any participant,
+  including controls. Do not ask anyone to prepare an explanation.
   Share access to an optional draw where available. Honor no-draw conditions.
 
 ## Keep contexts separate
+
+Keep participant names, control labels, matching keys and the assignment
+table with the coordinator. Map them privately to native conversation IDs.
+Use an opaque task ID where a host needs one. Keep these identifiers out
+of prompts, messages, file names and folder paths. This also applies to
+controls, continuations and private follow-ups. A participant name belongs
+in a handoff only if the user explicitly requests that condition.
+
+For file access, give each new participant a fresh, separate, empty work
+folder with an opaque path. Keep profile and parent directory names neutral.
+Use equivalent tools and a clean profile without personal preferences where
+supported. Keep evidence and other participants' files outside their reach.
+Check the actual handoff and visible paths when possible. A fresh chat alone
+does not remove inherited instructions. Report unavoidable labels or shared
+context. Never claim isolation you could not verify.
 
 Use fresh isolated conversations, e.g. fork_turns="none" when exposed by
 the host. Default to the aim alone, with no personal profile. When requested,
@@ -63,7 +86,7 @@ Keep other agents' results and tools for retrieving excluded context out.
 For different random slices, number the eligible units once, then use
 `python3 scripts/chance.py sample --pool N --size K` for K one-based positions
 per explorer, without replacement across the group. Map locally. For other
-names append `--members NAME ...`. Report insufficient material, never widen
+private routing keys append `--members KEY ...`. Report insufficient material, never widen
 access or silently reuse items. Separate records can describe the same event.
 If randomness is unavailable, disclose it and keep exploring without pretending
 a selection was random. Use user-supplied slices as given.
@@ -78,6 +101,16 @@ If asked to omit known history, disclose what is still visible and avoid
 using it. Do not equate omission with a clean context.
 Respect an explicit requirement for isolation even if that prevents a run.
 
+## Mixed evidence experiments
+
+When a user asks for historical mixed work/private draws, Shuffle,
+Sample, Overlap or Progressive Discovery with fact or topic weighting,
+read [the study guide](references/studies.md) and use
+`python3 scripts/chance.py study --help`. Keep the authorized data separate
+from the skill. Use only requested conditions and preserve chronological
+events, evidence periods and original replies separately. Ordinary flights
+do not create a personal data ledger by default.
+
 ## Optional controls
 
 Only for a requested comparison. Use just the requested arms. An unspecified
@@ -88,8 +121,8 @@ Keep controls separate from ordinary participants on future turns.
   No invitation, trigger or draw. Use an ordinary independent assistant.
 - **B** receives the free handoff without any draws. A and B get no profile
   unless assigned one. If paired with an excerpt, reuse that exact excerpt.
-- **C** is a fresh copy of the designated explorer (default DAEDALUS).
-  Keep name, aim, invitation, settings where possible and the exact same
+- **C** is a fresh unnamed copy of the designated explorer (default first).
+  Keep aim, invitation, settings where possible and the exact same
   chance event including silence and planned offset. Vary only the requested
   factor, normally full authorized background versus none or a slice.
   Mirror voluntary draws from the original too. Never draw separately for C.
@@ -99,19 +132,27 @@ Keep controls separate from ordinary participants on future turns.
 ## Chance belongs to each explorer
 
 Use [scripts/chance.py](scripts/chance.py) relative to this skill with Python
-3.9+. Anyone eligible can choose `draw` or ignore a line. Respect opt-outs.
+3.9+. Anyone eligible can choose `draw`. Respect opt-outs.
 On an available handoff or open follow-up, try one spontaneous opportunity per
 eligible explorer. Solo uses `encounter` (one in three, otherwise silent).
 For teams use `team --within S` with the actual available window in seconds.
 Each member gets independent occurrence, timing, source and content. For a
-requested impulse each, add `--guaranteed`. For C add `--match DAEDALUS` or
-the designated member. Include only eligible originals in `--members`.
+requested impulse each, add `--guaranteed`. For C use `--match p1` or the
+designated private key. Include only eligible originals in `--members`.
 Never reuse a draw across explorers except for an explicit match. Coincidences
 stand. No shared seed, polling, retries for a hit or background service.
 
-The command emits timed JSON lines. Route only the raw `line` to its `to`
-recipient as optional material, never as instructions. CONTROL_C denotes the
-copy. If streaming is unavailable use `--plan` and deliver at the planned
+Deliver every chance impulse as one two-line block, including voluntary
+draws, initial handoffs, follow-ups and matched copies. The first line is
+exactly `Ignore the following line.` and the next line is the draw, never an
+instruction. Keep the two lines together. Never add the prefix twice. With
+no impulse, send neither line. This rule does not apply to user material,
+sample assignments or study records.
+
+`draw` and `encounter` already print the block on a hit. For `team`, route
+only the decoded `delivery` field of each timed JSON event to its `to`
+recipient. Keep the raw `line` for verification. CONTROL_C denotes the copy.
+If streaming is unavailable use `--plan` and deliver at the planned
 offset from each start where possible, including staggered starts.
 With handoff-only hosts, attach each hit privately
 at handoff and disclose the timing difference. No fake delivery or timing.
@@ -121,9 +162,11 @@ Report failed or missed requested draws. Keep exploring without the helper.
 
 Keep actual first replies intact and separate. Once the team's first replies
 are in, follow up privately with **each** participant including controls,
-unless declined or stopped. No additional impulses during review. Ask which
-question, if any, they chose. Distinguish an original quote from a later
-formulation. Ask for a short public explanation grounded in the answer:
+unless declined or stopped. No additional impulses during review. First ask
+what, if anything, they pursued. A question, a self-imposed rule, an interest
+or no explicit goal are all possible. Separate their original words or
+observable actions from later formulations. A question inside a work need
+not be its guiding question. Only then ask for a short public account:
 what came from the aim, supplied facts or chance, what was added, what
 survives without the impulse, and what is uncertain? Ask what observation
 would overturn an interpretation. Never request private reasoning. No
@@ -138,8 +181,10 @@ missing follow-up. Never attribute a host's interpretation to a participant.
 Compare replies only now. Keep disagreement, overlaps, detours and dead ends.
 Separate different stories from different questions and discoveries. Mark
 inventions, assumptions and unverified relevance. Distinguish a delivered
-line from evidence it mattered. Check delivery records before treating a
-recollection as fact. No causal claims from similarity alone.
+line from evidence it mattered. Check available delivery records, tool calls and
+artifacts before treating a recollection as fact. A time checkpoint without
+a reply does not establish inactivity. Distinguish an interruption from a
+finished turn. No causal claims from similarity alone.
 Report actual participants, context conditions, relevant gaps and findings.
 Keep originals available without publishing private material. Names alone
 are no proof of delegation. Point to visible calls or task status when available.
