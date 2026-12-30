@@ -6,6 +6,7 @@ import json
 import random
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -38,6 +39,53 @@ class TestFlightDefaults(unittest.TestCase):
         opening = guide.index("<pre>---") + len("<pre>")
         embedded = html.unescape(guide[opening:guide.index("</pre>", opening)])
         self.assertEqual(embedded, (root / "SKILL.md").read_text(encoding="utf-8"))
+
+
+class TestOptionalMethod(unittest.TestCase):
+    def test_explicit_opt_in(self):
+        skill = (SCRIPT.parents[1] / "SKILL.md").read_text(encoding="utf-8")
+        row, = [line for line in skill.splitlines() if line.startswith("| Nicht glätten")]
+        self.assertEqual(row.split("|")[-2].strip(), "Aus")
+        self.assertIn("**mit Nicht glätten** selects Phase 2", skill)
+        self.assertIn("Never add a return", skill)
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        (self.root / "references").mkdir()
+        self.entry = self.root / "SKILL.md"
+        self.entry.write_text("---\nname: nicht-glaetten\n---\nTest", encoding="utf-8")
+        for name in ("BEFUND-PROTOKOLL", "FINANZ-MAKRO", "PROGNOSE-AUDIT", "REGRESSION"):
+            (self.root / "references" / (name + ".md")).write_text(name, encoding="utf-8")
+
+    def test_only_selected_event_gets_separate_context(self):
+        from nicht_glaetten import items
+        for phase, selected in enumerate((None, "start", "first-return", "audit")):
+            for event in ("start", "first-return", "later-return", "interview", "audit"):
+                with self.subTest(phase=phase, event=event):
+                    if event != selected:
+                        self.assertEqual(items(phase, event, None), [])
+                        continue
+                    message, = items(phase, event, self.root)
+                    self.assertEqual((message["type"], message["role"]), ("message", "user"))
+                    block, = message["content"]
+                    self.assertEqual(block["type"], "input_text")
+                    self.assertIn("BEFUND-PROTOKOLL", block["text"])
+
+    def test_invalid_dependency_yields_no_partial_output(self):
+        helper = SCRIPT.with_name("nicht_glaetten.py")
+        for bad in ("---\nname: other\n---\nTest", " ", None):
+            if bad is None:
+                self.entry.unlink()
+            else:
+                self.entry.write_text(bad, encoding="utf-8")
+            result = subprocess.run([sys.executable, "-B", str(helper), "--phase", "1",
+                                     "--at", "start", "--root", str(self.root)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("error:", result.stderr)
+            self.assertEqual(result.stdout, "")
 
 
 class TestChance(unittest.TestCase):

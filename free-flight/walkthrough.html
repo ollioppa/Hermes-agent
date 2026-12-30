@@ -15,7 +15,7 @@ details{padding:14px 0}#settings details{border-bottom:1px solid #d5dad9}#settin
 @media(max-width:480px){body{font-size:17px}main{padding-top:26px}svg{margin:17px 0}}
 </style></head>
 
-<body><main id="top"><small>FREE FLIGHT　 /　 3.4.1</small>
+<body><main id="top"><small>FREE FLIGHT　 /　 3.5.0</small>
 <h1>Who chose the question?</h1>
 <p>Ask two people where to put more chairs and you may get two seating plans. Ask what makes a library welcoming and someone may notice the visitors who turn around at the door.</p>
 <p>Say <strong>Flieg frei</strong> for one isolated Codex CLI explorer or <strong>Fliegt frei</strong> for two independent explorers. Add <a href="#settings"><strong>mit Auswahl</strong></a> to choose the settings.</p>
@@ -40,14 +40,14 @@ details{padding:14px 0}#settings details{border-bottom:1px solid #d5dad9}#settin
 <p>On a new solo or team flight the host returns each explorer’s own last answer to them <strong>up to five times</strong> after their first turn. Each can stop earlier. Follow-ups continue in the same sessions without renewing the limit.</p>
 <details><summary>Show the full instructions for copying</summary><pre>---
 name: free-flight
-description: &quot;Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations.&quot;
+description: "Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
 metadata:
-  version: &quot;3.4.1&quot;
+  version: "3.5.0"
 ---
 
 # Free Flight
 
-Use the user&#x27;s language. Keep everything outside the invitation with the host.
+Use the user's language. Keep everything outside the invitation with the host.
 Never give explorers the whole skill, setup, examples or evaluation plan.
 
 &lt;!-- BEGIN INVITATION --&gt;
@@ -82,11 +82,12 @@ grants no additional permission to act.
   Accept free text, wait for the answer and honor cancellation.
   Skip a completed menu. While choices are pending, do not draw or launch.
 
-| Setting | Offer in the user&#x27;s language | Direct default |
+| Setting | Offer in the user's language | Direct default |
 | --- | --- | --- |
 | Freedom | Open · fixed aim, free path · own limits | Open |
 | Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | Up to 5 each |
 | Model | Host default · currently selectable models for this route | Host default |
+| Nicht glätten · solo and team | Aus · Phase 1 ab Erstantwort · Phase 2 ab erster Rückgabe · Phase 3 separate Prüfung nach Interview | Aus |
 
 Apply explicit choices first. “Standard” uses the remaining direct defaults.
 Zero skips only the returns. It keeps the isolated start.
@@ -101,10 +102,24 @@ Keep the aim in view. Pass only a short underlying aim, if any, plus actual
 requirements and assigned material. Omit suggested solutions, previous work
 and your preferred direction unless required. No topic is needed for open use.
 For a fixed aim, ask only if the aim is missing. Keep any required question
-verbatim and add this overriding limit in the user&#x27;s language.
+verbatim and add this overriding limit in the user's language.
 
 &gt; “Dieses Anliegen bleibt auch bei Folgebeiträgen verbindlich. Der Weg ist frei.
 &gt; Du darfst jederzeit ohne Ergebnis aufhören.”
+
+### Optional method
+
+Offer the fourth setting with **mit Auswahl**. Keep **Aus** first. A direct
+**mit Nicht glätten** selects Phase 2, unless the user specifies the timing.
+Accept equivalent wording and `nicht glaetten`. A topic, a phase number
+alone or a quoted phrase does not opt in. Keep this setting per flight.
+Leave ordinary flights unchanged, including isolated market questions.
+
+For an opt-in follow [Nicht glätten](references/nicht-glaetten.md) before
+launch. Phase 2 needs at least one return. Omit it for a known zero. Resolve
+an explicit conflict before starting. Never add a return. Phase 3 includes
+the interview unless declined, then one separate check by the same author.
+Keep method instructions out of the invitation and every verbatim return.
 
 ## Separate conversations
 
@@ -118,7 +133,7 @@ alone cannot guarantee isolation. Never claim more separation than verified.
 For CLI use a separate writable `CODEX_HOME` per explorer, authorized
 authentication, a neutral home, no project docs or memories and only
 necessary tools. Verify an empty thread and resume by exact ID. For teams,
-isolated native delegation can also work (e.g. `fork_turns=&quot;none&quot;`).
+isolated native delegation can also work (e.g. `fork_turns="none"`).
 In Hermes use `delegate_task` with the aim as goal and remaining handoff in
 context, then continue the same child by ID. Batch within capacity.
 If the route, isolation, model or exact returns are unavailable, explain and
@@ -130,7 +145,8 @@ or copy them directly. Append only the brief above and actual impulses.
 
 &gt; You are a participant. Explore directly. Do not recruit others.
 
-No added roles, scores, formatting rules, round counts or interview hints,
+Apart from the separately selected method at its agreed time, give no
+added roles, scores, formatting rules, round counts or interview hints,
 including progress updates visible to participants. Keep reviews unannounced
 until all exploration replies are in. Never ask for private reasoning.
 
@@ -143,7 +159,7 @@ precede completion. Never demand novelty, revision, defense or a conclusion.
 - **Self-returns** run automatically after a new start, one at a time,
   up to the limit per explorer. No further user prompt is needed. Count
   extra turns unless a total was specified. Never refill on follow-up.
-  Use a finite limit. Send only the explorer&#x27;s latest completed answer
+  Use a finite limit. Send only the explorer's latest completed answer
   verbatim as the next user message in its own session. No prefix, question,
   reminder, sibling text, interim update or new impulse. Before each return
   verify session, text and remaining budget. Stop that explorer on refusal,
@@ -161,7 +177,7 @@ precede completion. Never demand novelty, revision, defense or a conclusion.
   fresh context. Disclose lost sessions. Only an explicit request opens a
   focused dialogue or shares material across contexts, within authorized scope.
 - Answer narrow questions directly. Detours keep the invitation active.
-  Stop or switch to execution ends exploration and pending returns or review.
+  A stop or switch to execution ends the flight and cancels pending steps.
   A new chat needs a fresh invitation.
 
 ## Chance and optional comparisons
@@ -193,7 +209,7 @@ material only. B receives the free opening. Neither gets a draw or default
 profile. Add C only for a matched copy or all controls. Start C fresh with
 the same settings, vary only the requested factor and match the original
 event including silence and offset (`--match p1` by default). Mirror voluntary
-draws too. No separate draw for C or reuse of another explorer&#x27;s reply.
+draws too. No separate draw for C or reuse of another explorer's reply.
 
 ## Review and reader access
 
@@ -206,8 +222,10 @@ public account of influences, additions, uncertainties, what survives without
 the impulse and what might change their interpretation. No leading comparisons
 or required answer. Use the same sessions. Label any requested reconstruction.
 
-Compare only afterwards. Check claims against sources, actual deliveries and
-visible actions. Separate initial words, later accounts and host inferences.
+Run any selected Phase 3 checks after review, before comparison. Keep
+each original and its check distinct. Compare only afterwards.
+Check claims against sources, actual deliveries and visible actions.
+Separate initial words, later accounts and host inferences.
 Disclose context limits, missing material and interruptions. Similarity or a
 retrospective account cannot establish cause.
 
@@ -231,6 +249,11 @@ HTML. Each item has a positive integer `conversation`, `kind` (`message`,
 <details><summary>How free is the flight?</summary><p>An open flight can leave the question. A fixed aim keeps it in view even across detours. You can set your own limits. No conclusion is required.</p></details>
 <details><summary>What counts as a round?</summary><p>Each return sends the explorer’s last completed answer back word for word. The default allows up to five per explorer. Choose zero to keep only the isolated first turn, or set your own limit.</p></details>
 <details><summary>Which model will be used?</summary><p>Choose from what the host can actually launch. With only one option there is no model question. If a requested model is unavailable, the host checks with you before switching.</p></details>
+<details><summary>When should “Nicht glätten” apply?</summary>
+<p><strong>Aus</strong> is the default for solo and team flights, even on market topics. The optional method keeps individual findings visible in the conclusion.</p>
+<p><strong>Phase 1</strong> starts before the first answer. <strong>Phase 2</strong> keeps the opening free and supplies the method separately just before the first exact return. It requires at least one return.</p>
+<p><strong>Phase 3</strong> keeps exploration and the interview free. Each author then checks their own contribution separately. You can decline the interview.</p>
+<p>Try <strong>Flieg frei mit Nicht glätten ab Phase 3.</strong> Without a phase, “mit Nicht glätten” selects Phase 2. The method is a separate dependency. The host needs it and a way to insert context without starting a turn. If either is missing, it pauses and explains why.</p></details>
 <p>Answer freely. “Standard” accepts the remaining defaults. Cancel to leave before any flight begins. You can also specify everything up front.</p>
 <article><p><strong>Flieg frei. Festes Ziel, freier Weg. Was macht eine Bibliothek einladend? Bis zu drei Rückgaben, Standardmodell.</strong></p></article>
 <p>That gives one explorer up to four turns including the start. Isolation, model choice and exact returns need host support. If a requirement cannot be met, the host explains and pauses. You can explicitly choose <strong>Flieg frei hier im Chat</strong> to keep the current context without automatic returns.</p></section>
@@ -238,7 +261,7 @@ HTML. Each item has a positive integer `conversation`, `kind` (`message`,
 <p>Suppose you have spent twenty minutes fitting more chairs into a library. Asking two agents for layouts keeps the conversation about furniture. Here the aim is simply <mark>more people should feel welcome in the library</mark>. The host leaves the proposed solution out of the handoff.</p>
 <article><p><strong>A possible first answer.</strong> Why does a reader put a bag on the empty seat next to them? Perhaps there is nowhere else to put it.</p></article>
 <article><p><strong>Another possibility.</strong> Does anyone count the people who walk in, stop and leave before they reach the desk?</p></article>
-<p>The host keeps both replies intact. After exploration it asks each team member privately what they explored and which wording came later. You can decline this review. A solo review is available on request. The bag may be saving a seat for a friend. Someone leaving quickly may have returned a book. Both replies could have gone elsewhere or agreed. These examples are invented.</p></section>
+<p>The host keeps both replies intact. After exploration it asks each team member privately what they explored and which wording came later. You can decline this review. Solo review is available on request and included in Phase 3 unless declined. The bag may be saving a seat for a friend. Someone leaving quickly may have returned a book. Both replies could have gone elsewhere or agreed. These examples are invented.</p></section>
 <section id="choose"><h2>Which line would you follow?</h2>
 <article><p>Some people only come in to use the return slot.</p></article>
 <p>This invented remark could disappear from a final answer about chairs. Say <strong>Das interessiert mich.</strong> The host acknowledges your interest and leaves the next step open. To return to its author, say <strong>Weiter mit dem Satz über die Rückgabe.</strong> A count of people who leave quickly needs a note beside it. Some may have finished what they came to do.</p>

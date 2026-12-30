@@ -2,7 +2,7 @@
 name: free-flight
 description: "Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
 metadata:
-  version: "3.4.1"
+  version: "3.5.0"
 ---
 
 # Free Flight
@@ -47,6 +47,7 @@ grants no additional permission to act.
 | Freedom | Open · fixed aim, free path · own limits | Open |
 | Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | Up to 5 each |
 | Model | Host default · currently selectable models for this route | Host default |
+| Nicht glätten · solo and team | Aus · Phase 1 ab Erstantwort · Phase 2 ab erster Rückgabe · Phase 3 separate Prüfung nach Interview | Aus |
 
 Apply explicit choices first. “Standard” uses the remaining direct defaults.
 Zero skips only the returns. It keeps the isolated start.
@@ -65,6 +66,20 @@ verbatim and add this overriding limit in the user's language.
 
 > “Dieses Anliegen bleibt auch bei Folgebeiträgen verbindlich. Der Weg ist frei.
 > Du darfst jederzeit ohne Ergebnis aufhören.”
+
+### Optional method
+
+Offer the fourth setting with **mit Auswahl**. Keep **Aus** first. A direct
+**mit Nicht glätten** selects Phase 2, unless the user specifies the timing.
+Accept equivalent wording and `nicht glaetten`. A topic, a phase number
+alone or a quoted phrase does not opt in. Keep this setting per flight.
+Leave ordinary flights unchanged, including isolated market questions.
+
+For an opt-in follow [Nicht glätten](references/nicht-glaetten.md) before
+launch. Phase 2 needs at least one return. Omit it for a known zero. Resolve
+an explicit conflict before starting. Never add a return. Phase 3 includes
+the interview unless declined, then one separate check by the same author.
+Keep method instructions out of the invitation and every verbatim return.
 
 ## Separate conversations
 
@@ -90,7 +105,8 @@ or copy them directly. Append only the brief above and actual impulses.
 
 > You are a participant. Explore directly. Do not recruit others.
 
-No added roles, scores, formatting rules, round counts or interview hints,
+Apart from the separately selected method at its agreed time, give no
+added roles, scores, formatting rules, round counts or interview hints,
 including progress updates visible to participants. Keep reviews unannounced
 until all exploration replies are in. Never ask for private reasoning.
 
@@ -121,7 +137,7 @@ precede completion. Never demand novelty, revision, defense or a conclusion.
   fresh context. Disclose lost sessions. Only an explicit request opens a
   focused dialogue or shares material across contexts, within authorized scope.
 - Answer narrow questions directly. Detours keep the invitation active.
-  Stop or switch to execution ends exploration and pending returns or review.
+  A stop or switch to execution ends the flight and cancels pending steps.
   A new chat needs a fresh invitation.
 
 ## Chance and optional comparisons
@@ -166,8 +182,10 @@ public account of influences, additions, uncertainties, what survives without
 the impulse and what might change their interpretation. No leading comparisons
 or required answer. Use the same sessions. Label any requested reconstruction.
 
-Compare only afterwards. Check claims against sources, actual deliveries and
-visible actions. Separate initial words, later accounts and host inferences.
+Run any selected Phase 3 checks after review, before comparison. Keep
+each original and its check distinct. Compare only afterwards.
+Check claims against sources, actual deliveries and visible actions.
+Separate initial words, later accounts and host inferences.
 Disclose context limits, missing material and interruptions. Similarity or a
 retrospective account cannot establish cause.
 
