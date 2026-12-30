@@ -1,0 +1,8 @@
+# Template for a dedicated profile. Render using scripts/flight_guard.py --config.
+delegation:
+  max_spawn_depth: 1
+hooks:
+  pre_tool_call:
+    - command: __GUARD_COMMAND__
+      timeout: 5
+      fail_closed: true

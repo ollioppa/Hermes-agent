@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import html
 import json
+import os
 import random
 import subprocess
 import sys
@@ -99,6 +100,14 @@ class TestOptionalMethod(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             items(3, "audit", self.root, forecast=True)
 
+    def test_external_reference_not_loaded(self):
+        from nicht_glaetten import items
+        path = self.root / "references" / "BEFUND-PROTOKOLL.md"
+        path.unlink()
+        path.symlink_to(self.entry)
+        with self.assertRaises(ValueError):
+            items(1, "start", self.root)
+
     def test_refuse_damaged_core_or_legacy_on_general_topics(self):
         from nicht_glaetten import items
         for body in ("Legacy", "<!-- BEGIN CORE -->", "<!-- BEGIN CORE --><!-- END CORE -->"):
@@ -119,6 +128,60 @@ class TestOptionalMethod(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertIn("error:", result.stderr)
             self.assertEqual(result.stdout, "")
+
+
+class TestFlightSecurity(unittest.TestCase):
+    def test_tool_boundary(self):
+        def hook(body, *args):
+            return subprocess.run([sys.executable, "-I", "-B", str(SCRIPT.with_name("flight_guard.py")), *args],
+                                  input=json.dumps(body), capture_output=True, text=True)
+        msg = {"hook_event_name": "pre_tool_call", "tool_name": "delegate_task",
+               "tool_input": {"action": "continue", "subagent_id": "original", "message": "  same reply\n"}}
+        self.assertEqual(hook(msg).returncode, 2)
+        for data in (msg["tool_input"], {"goal": "open"}, {"tasks": [{"goal": "one"}, {"goal": "two"}]}):
+            ok = hook(dict(msg, tool_input=data), "--coordinator")
+            self.assertEqual((ok.returncode, json.loads(ok.stdout)), (0, {}))
+        for body in ({}, dict(msg, tool_name="terminal"), dict(msg, tool_name="send_message"),
+                     dict(msg, tool_name="unknown"), dict(msg, tool_input={"goal": "one", "agent": "other"}),
+                     dict(msg, tool_input={"tasks": [{"goal": "one", "toolsets": ["file"]}]})):
+            blocked = hook(body, "--coordinator")
+            self.assertEqual((blocked.returncode, json.loads(blocked.stdout)["action"]), (2, "block"))
+        result = hook({"hook_event_name": "PreToolUse", "tool_name": "Bash"}, "--codex")
+        self.assertEqual(json.loads(result.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
+
+    @unittest.skipUnless(os.name == "posix", "private studies require POSIX permissions")
+    def test_private_export_and_visible_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pool, assignments, history = (root / n for n in ("pool.json", "assignments", "history"))
+            pool.write_text(json.dumps([dict(id=str(i), topic="example", domain=d, text="approved",
+                                             source_ids=["A"], coordinator_note="PRIVATE")
+                                        for i, d in enumerate(["work", "private"] * 4)]))
+            study = ("study", str(root / "ledger"))
+            init = ("init", str(pool), "--mode", "progressive", "--basis", "fact", "--start", "2", "--repeat", "1")
+            self.assertEqual(cli(*study, *init, "--out", str(assignments)).returncode, 0)
+            key = json.loads(assignments.read_text().splitlines()[0])[0]
+            started = cli(*study, "open", key)
+            first = json.loads(started.stdout.splitlines()[0])["id"]
+            for result in (started, cli(*study, "inspect", key, first),
+                           cli(*study, "more", key, "--count", "1"), cli(*study, "replay", key)):
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertNotIn("PRIVATE", result.stdout)
+                self.assertEqual(json.loads(result.stdout.splitlines()[0])["source_ids"], ["A"])
+            self.assertNotEqual(cli(*study, "history").returncode, 0)
+            saved = cli(*study, "history", "--out", str(history))
+            self.assertEqual((saved.returncode, saved.stdout), (0, ""))
+            self.assertIn("PRIVATE", history.read_text())
+            for file in (assignments, history, root / "ledger"):
+                self.assertEqual(file.stat().st_mode & 0o777, 0o600)
+            original = history.read_bytes()
+            self.assertNotEqual(cli(*study, "history", "--out", str(history)).returncode, 0)
+            self.assertEqual(original, history.read_bytes())
+            public = root / "shared"
+            public.mkdir()
+            public.chmod(0o755)
+            self.assertNotEqual(cli(*study, "history", "--out", str(public / "h")).returncode, 0)
+            self.assertFalse((public / "h").exists())
 
 
 class TestChance(unittest.TestCase):

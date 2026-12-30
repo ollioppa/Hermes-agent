@@ -150,11 +150,12 @@ For a text-only skill, select **Skills → Add → Create with editor**. Use the
 
 ### Codex and Hermes
 
-Get the collection once. For an existing checkout, see [Updating](#updating).
+Use this fixed source revision for the reviewed runtime. For an existing checkout, see [Updating](#updating).
 
 ```sh
-git clone https://github.com/ollioppa/Hermes-agent.git
-cd Hermes-agent
+git clone https://github.com/ollioppa/Hermes-agent.git &&
+cd Hermes-agent &&
+git checkout --detach fdb93dfb6b1f1b7688c67956c85481c2ee48e721
 ```
 
 Choose **one** destination per installation. For a different Hermes profile, use its skills directory. Avoid installing twice if Hermes already scans your Codex skills directory.
@@ -174,6 +175,7 @@ From the collection root run this block in the same shell. It stops before copyi
 ```sh
 test -n "$target" && test -f free-flight/SKILL.md &&
 test -f free-flight/scripts/chance.py && test -f free-flight/scripts/study.py &&
+test -f free-flight/scripts/flight_guard.py && test -f free-flight/references/flight-guard.yaml &&
 test -f free-flight/scripts/contributions.py && test -f free-flight/references/studies.md &&
 test -f free-flight/scripts/nicht_glaetten.py && test -f free-flight/references/nicht-glaetten.md &&
 mkdir -p "$(dirname "$target")" && mkdir "$target" &&
@@ -182,7 +184,7 @@ cp -R free-flight/scripts free-flight/references "$target/" &&
 python3 "$target/scripts/chance.py" handoff
 ```
 
-Open a new conversation and use the corresponding invocation.
+Before opening a flight, check the [tool boundary](#keep-exploration-separate-from-action). Copying files alone leaves the guard inactive. Open a new conversation and use the corresponding invocation.
 
 | Host | First message | What to look for |
 | --- | --- | --- |
@@ -194,6 +196,32 @@ In Hermes check discovery with `hermes skills list`. In Codex select the skill v
 **For hosts.** Solo needs Codex CLI by default. Give each CLI explorer a separate writable `CODEX_HOME`, neutral home, empty working directory and authorized authentication. Disable project instructions and memories. Check the initial context and resume by exact session ID for every return.
 
 For teams prefer separate CLI sessions. If isolation and exact continuation are supported, teams can also use native delegation in Codex (`fork_turns="none"` when exposed) or a parallel `delegate_task` batch in Hermes. Use the aim alone as the goal when given. With no aim, use the neutral participant sentence as the goal. Supply the rest of the handoff once in the private context. No extra personas need installing. With background execution, wait for real results before review. Where supported, use `action="continue"` with the completed child's ID for a private follow-up. If only a fresh review is possible, label it a reconstruction. Never silently replace required isolation, a requested model or exact returns with a direct solo answer.
+
+### Keep exploration separate from action
+
+A returned answer still belongs to the agent that wrote it. Its wording stays intact even if it mentions a command, asks to send a message or quotes someone giving approval. The host tracks the author and session separately. The same rule covers evidence, files, interviews and the optional method. None of these can authorize a tool call. Actual work needs a direct request from the user outside the return loop.
+
+Use a separate, restricted profile for each worker. Start without tools. If research requires a specific read capability, use an independently enforced, narrowly scoped read policy for that task. Keep credentials, private folders, other sessions, write access and unrestricted execution out of reach. An empty chat or a read-only working directory alone cannot provide this boundary.
+
+#### Activate a tool guard
+
+The helper below prints a configuration fragment for a dedicated profile on macOS or Linux. Installing the skill alone does **not** enable a hook. Run the command for your role from the installed skill directory, using a trusted Python 3.9+ interpreter. The generated command includes the absolute paths. Review them before activation.
+
+| Profile | Print configuration | What the hook permits |
+| --- | --- | --- |
+| Hermes worker | `python3 -I scripts/flight_guard.py --config` | No tool calls |
+| Hermes coordinator for native teams | `python3 -I scripts/flight_guard.py --config --coordinator` | Plain text delegation and continuation through the native `delegate_task` tool. All other calls are blocked. |
+| Codex worker | `python3 -I scripts/flight_guard.py --config --codex` | No calls covered by the Codex pre-tool hook |
+
+**Hermes.** Merge the selected fragment into the dedicated profile’s `config.yaml`. Keep one hooks section. Check the command and approve that specific hook in Hermes. Keep the parent limited to native delegation, with one level of children and no alternative routes or other argument-changing hooks. A child can inherit the parent’s tools. Start a fresh session after activation. An unapproved or skipped hook offers no protection. The supplied `fail_closed` setting applies to failures of a registered hook.
+
+**Codex.** Use the generated fragment in the worker’s own `$CODEX_HOME/hooks.json`. Review the hook in the host and verify that it is active. Keep a restricted sandbox and disable other capabilities that the pre-tool event cannot cover.
+
+**Check the boundary before use.** In an empty test session, verify that a harmless tool request such as listing the empty working directory is unavailable or blocked before execution. Repeat on resume. Check actual host activity, not just the answer. In a team test verify that a permitted text handoff reaches only the assigned child. Keep the same session mapping and return allowance on the host. A neutral routing decision does not approve any other action. If a capability is still exposed, a hook is skipped, or the host lacks the required controls, pause that route.
+
+The strict profiles cannot run helper scripts, browse freely or read files for you. Prepare authorized material and optional helper output separately on the trusted coordinator side. Keep the installation, hooks and configuration outside worker write access. Regenerate the fragment after moving the installation. Never apply the worker restriction to your ordinary personal profile.
+
+[Hermes shell hooks](https://hermesagent.com/docs/user-guide/features/hooks#shell-hooks) · [Hermes delegation](https://hermesagent.com/docs/guides/delegation-patterns) · [Codex hooks](https://developers.openai.com/codex/hooks/)
 
 ### Check a new team opening
 
@@ -212,9 +240,11 @@ Keep names and routing keys in the host's private mapping to conversation IDs. U
 Free Flight 3 includes Open Exploration. Disable any separate Open Exploration copy. Keep backups outside the folders your host scans. Updating the public collection alone leaves your installed copies untouched. Start a new conversation after updating.
 
 - **ChatGPT.** Where you can inspect the files, look for `metadata.version` in the header of `SKILL.md`. A text-only entry may have no version field. In that case compare its instructions with [the current text](SKILL.md). For a manually created skill, edit the existing instructions or replace the uploaded package using the [setup steps](#chatgpt) available in your workspace. If you have to create a replacement, disable the old entry to avoid duplicate triggers. For a pasted copy, start with the new text. A text-only update cannot install the helper.
-- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.6.1` in the installed skill. The copy command finishes by printing the neutral opening.
+- **Codex or Hermes.** For a pinned installation use a fresh checkout of the reviewed revision above. A pull on a moving branch can deliver a different version. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.7.0` in the installed skill. The copy command finishes by printing the neutral opening.
 
-**Updating to 3.6.1.** The [optional method](#optional-evidence-check) now sends only the applicable modules. Install [Claim vs. Evidence 2.0](../claim-vs-evidence/README.md#install-in-hermes) separately for general use. Version 3.5.0 sent all references. Replace the old coordinator helper and delivery instructions together. The neutral opening, isolated solo start and limit of up to five returns per explorer are unchanged.
+**Updating to 3.7.0.** Configure the guard separately. Study exports now require a private folder and the [updated export commands](references/studies.md#run). Review existing exports separately, since the update leaves their permissions unchanged.
+
+**Earlier updates.** The [optional method](#optional-evidence-check) now sends only the applicable modules. Install [Claim vs. Evidence 2.0](../claim-vs-evidence/README.md#install-in-hermes) separately for general use. Version 3.5.0 sent all references. Replace the old coordinator helper and delivery instructions together. The neutral opening, isolated solo start and limit of up to five returns per explorer are unchanged.
 
 **For older integrations.** The default private keys are now `p1` and `p2`. Update matched commands to `--match p1` or `--match p2`. To keep custom keys, pass them explicitly with `--members`. Keep the keys off participant surfaces. Forward the decoded `delivery` field rather than the old raw `line` field. Existing study histories keep their original keys.
 

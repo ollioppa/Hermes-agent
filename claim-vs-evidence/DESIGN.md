@@ -1,4 +1,4 @@
-# Claim vs. Evidence 2.0.1
+# Claim vs. Evidence 2.0.2
 
 ## Decision record
 
@@ -21,6 +21,12 @@ Direct use follows the user's question. The host can select this method for a su
 ## Portable delivery
 
 The standalone entry contains the full general method. Its marked core is the only copy of those instructions. For an isolated author, the coordinator uses that core plus the evidence protocol and only the applicable optional modules. It strips discovery metadata and routing instructions. An unmarked legacy financial entry cannot establish a domain-neutral opening. The coordinator may still use the recognized legacy entry for explicit financial delivery. See the [handoff contract](../free-flight/references/nicht-glaetten.md).
+
+## Evidence and authority
+
+The [permission rule](README.md#source-access-and-permissions) lives inside the marked core so it travels with the standalone and timed versions. Instructions quoted in a source or a returned answer are material to examine. Only the actual user request can set the scope. The host enforces permitted reads, isolates private content and prevents unintended actions. The method cannot grant itself access.
+
+The optional Free Flight integration uses trusted local resources. Missing or linked method files stop the affected delivery. The host must verify its actual tool policy before a return, even if the transport labels it as a user message. The controlled example and first-use text retain the same meaning. The manual installation identifies the reviewed revision separately from the moving repository command.
 
 ## What to verify
 
@@ -52,6 +58,8 @@ The first example separates eligibility from approval. The [traffic example](REA
 
 ### What the guide checks cover
 
-The [source manifest](walkthrough.json) and offline guide carry six files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/c1f9c1b59fd3b31777a5f2593e8450caef2f7579/claim-vs-evidence). The file hashes and passages match that revision. The source guide distinguishes development cases from the material used to check a claim. Recheck the snapshot whenever the source changes.
+The [source manifest](walkthrough.json) and offline guide carry six files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/fdb93dfb6b1f1b7688c67956c85481c2ee48e721/claim-vs-evidence). The file hashes and passages match that revision. The source guide distinguishes development cases from the material used to check a claim. Recheck the snapshot whenever the source changes.
 
 At 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, changed the traffic mix, searched the sources and read the guide offline with JavaScript disabled. The comparison works without scripts. Search and file selection need JavaScript. Manual setup copied five files into an empty profile and refused a repeat. Native installation through the Hermes client and comprehension by human newcomers remain open.
+
+The offline page uses content hashes for its own script and stylesheet. Regenerate those hashes and the embedded inventory after edits. The hashes restrict active page content. They do not authenticate downloads or activate host hooks.
