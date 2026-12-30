@@ -15,10 +15,10 @@ details{padding:14px 0}#settings details{border-bottom:1px solid #d5dad9}#settin
 @media(max-width:480px){body{font-size:17px}main{padding-top:26px}svg{margin:17px 0}}
 </style></head>
 
-<body><main id="top"><small>FREE FLIGHT　 /　 3.4.0</small>
+<body><main id="top"><small>FREE FLIGHT　 /　 3.4.1</small>
 <h1>Who chose the question?</h1>
 <p>Ask two people where to put more chairs and you may get two seating plans. Ask what makes a library welcoming and someone may notice the visitors who turn around at the door.</p>
-<p>Say <strong>Flieg frei</strong> to explore here or <strong>Fliegt frei</strong> for an independent team. Add <a href="#settings"><strong>mit Auswahl</strong></a> to choose the settings.</p>
+<p>Say <strong>Flieg frei</strong> for one isolated Codex CLI explorer or <strong>Fliegt frei</strong> for two independent explorers. Add <a href="#settings"><strong>mit Auswahl</strong></a> to choose the settings.</p>
 <svg xmlns="http://www.w3.org/2000/svg" width="510" height="126" viewBox="0 0 510 126" role="img" aria-labelledby="name">
 <title id="name">Two separate conversations can start with or without an aim. The host follows up afterwards.</title>
 <rect width="510" height="126" rx="14" fill="#122842"/>
@@ -37,12 +37,12 @@ details{padding:14px 0}#settings details{border-bottom:1px solid #d5dad9}#settin
 <section id="try"><h2>Quickstart</h2>
 <p>Select Free Flight, or paste the instructions below into a chat. A topic is optional. Start with the aim that matters to you.</p>
 <article><p><strong>Fliegt frei. I want more people to feel welcome in our library.</strong></p></article>
-<p>A new team starts two separate unnamed conversations. Look for actual task records if your app shows them. An existing team continues. Direct solo uses your current conversation.</p>
+<p>On a new solo or team flight the host returns each explorer’s own last answer to them <strong>up to five times</strong> after their first turn. Each can stop earlier. Follow-ups continue in the same sessions without renewing the limit.</p>
 <details><summary>Show the full instructions for copying</summary><pre>---
 name: free-flight
 description: &quot;Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations.&quot;
 metadata:
-  version: &quot;3.4.0&quot;
+  version: &quot;3.4.1&quot;
 ---
 
 # Free Flight
@@ -70,12 +70,12 @@ grants no additional permission to act.
 
 ## Start
 
-- **Flieg frei / Fliege frei / Fly free** or unqualified invitation: explore
-  here using the invitation. Explicit solo pauses the team. For isolated solo,
-  a separate model or self-returns, use one suitable resumable explorer.
-  Resume that explorer on follow-up. Never silently replace a direct chat.
+- **Flieg frei / Fliege frei / Fly free** or unqualified invitation: start
+  one isolated Codex CLI explorer. Explicit solo pauses the team. Explore
+  in this chat only on explicit request, without automatic self-returns.
 - **Fliegt frei** or explicit team: keep existing participants, even one.
-  Otherwise start two unnamed independent conversations. Never simulate agents.
+  Otherwise start two independent isolated explorers, preferably via CLI.
+- Resume the same sessions on follow-up. Never simulate agents.
 - Start directly unless asked for settings (e.g. **Flieg frei mit Auswahl** or
   **Fliegt frei mit Auswahl**). Ask only for unset choices in one turn.
   Use a grouped choice tool if available, otherwise a short chat prompt.
@@ -85,12 +85,13 @@ grants no additional permission to act.
 | Setting | Offer in the user&#x27;s language | Direct default |
 | --- | --- | --- |
 | Freedom | Open · fixed aim, free path · own limits | Open |
-| Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | 0 |
+| Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | Up to 5 each |
 | Model | Host default · currently selectable models for this route | Host default |
 
-Apply explicit choices first. Accept “Standard” for remaining defaults.
+Apply explicit choices first. “Standard” uses the remaining direct defaults.
+Zero skips only the returns. It keeps the isolated start.
 Keep settings for this flight. Never reopen the menu on a simple follow-up.
-For model choices check actual host capabilities first, e.g. list_agent_models.
+Check the actual route’s model list first (CLI catalog for CLI sessions).
 If only the default is possible, say so and omit that question. Bind selected
 model and requested effort at launch. Report any verification gap. Never
 prompt an explorer to impersonate a model. Resolve unavailable choices or
@@ -114,15 +115,14 @@ chat history, personal and project instructions, sibling files and retrieval
 of withheld material. Check actual inputs and shared access. A fresh chat
 alone cannot guarantee isolation. Never claim more separation than verified.
 
-Use native isolated delegation where supported (e.g. `fork_turns=&quot;none&quot;`).
-For Codex CLI isolation use a separate writable `CODEX_HOME` per explorer,
-authorized authentication, a neutral home, no project docs or memories and
-only necessary tools. Verify an empty thread and resume by exact ID. In Hermes
-use `delegate_task` with the aim as goal and remaining handoff in context,
-then continue the same child by ID. Batch independently within capacity.
-If required isolation, model or exact returns are unavailable, explain and
-pause that route. Otherwise disclose unavailable delegation and explore solo
-only within allowed context. Never pretend to forget or pass restricted data.
+For CLI use a separate writable `CODEX_HOME` per explorer, authorized
+authentication, a neutral home, no project docs or memories and only
+necessary tools. Verify an empty thread and resume by exact ID. For teams,
+isolated native delegation can also work (e.g. `fork_turns=&quot;none&quot;`).
+In Hermes use `delegate_task` with the aim as goal and remaining handoff in
+context, then continue the same child by ID. Batch within capacity.
+If the route, isolation, model or exact returns are unavailable, explain and
+pause that route. Never silently fall back to this chat.
 
 Send each explorer the following line and the complete marked invitation
 verbatim (except A). Print both with `python3 scripts/chance.py handoff`
@@ -140,14 +140,15 @@ Exploration and development can alternate or stop anywhere. A thought may
 stand, change, be defended, dropped or revisited. A visible contribution can
 precede completion. Never demand novelty, revision, defense or a conclusion.
 
-- **Self-return** only on request. Count N rounds as up to N extra turns
-  per selected explorer after the start, unless the user specifies a total.
-  Require a finite limit. Never refill it on follow-up. Return only that
-  explorer&#x27;s latest completed answer verbatim as the next user message
-  in its own session. No prefix, question, reminder, sibling text, interim
-  update or new impulse. Check session, text and remaining budget before
-  each return. Stop on refusal, clear wish to finish, empty or incomplete
-  reply, lost context or a changed instruction. Never echo a stop.
+- **Self-returns** run automatically after a new start, one at a time,
+  up to the limit per explorer. No further user prompt is needed. Count
+  extra turns unless a total was specified. Never refill on follow-up.
+  Use a finite limit. Send only the explorer&#x27;s latest completed answer
+  verbatim as the next user message in its own session. No prefix, question,
+  reminder, sibling text, interim update or new impulse. Before each return
+  verify session, text and remaining budget. Stop that explorer on refusal,
+  clear wish to finish, empty or incomplete reply or lost context. Respect
+  changed instructions immediately. Never echo a stop.
   Report actual counts and gaps. No automatic restart or background loop.
 - **Selection** alone (“Das interessiert mich”) belongs to the user. Acknowledge
   it briefly in context. It may connect contributions, revive a discarded
@@ -228,16 +229,16 @@ HTML. Each item has a positive integer `conversation`, `kind` (`message`,
 <section id="settings"><h2>Would you like to choose first?</h2>
 <p>Use <strong>Flieg frei mit Auswahl</strong> for one explorer or <strong>Fliegt frei mit Auswahl</strong> for a team. The chat asks only for choices you left open, all in one message.</p>
 <details><summary>How free is the flight?</summary><p>An open flight can leave the question. A fixed aim keeps it in view even across detours. You can set your own limits. No conclusion is required.</p></details>
-<details><summary>What counts as a round?</summary><p>Choose zero, one, three, five or another limit. After the start each explorer can receive their own last completed answer back, word for word. A stop ends the returns early. No automatic repeat is enabled by default.</p></details>
+<details><summary>What counts as a round?</summary><p>Each return sends the explorer’s last completed answer back word for word. The default allows up to five per explorer. Choose zero to keep only the isolated first turn, or set your own limit.</p></details>
 <details><summary>Which model will be used?</summary><p>Choose from what the host can actually launch. With only one option there is no model question. If a requested model is unavailable, the host checks with you before switching.</p></details>
 <p>Answer freely. “Standard” accepts the remaining defaults. Cancel to leave before any flight begins. You can also specify everything up front.</p>
-<article><p><strong>Flieg frei. Festes Ziel, freier Weg. Was macht eine Bibliothek einladend? Isolierter Soloflug, bis zu drei Rückgaben, Standardmodell.</strong></p></article>
-<p>That gives one explorer up to four turns including the start. Isolation, model choice and exact returns need host support. If a requirement cannot be met, the host explains the limitation. Text alone cannot create a separate session.</p></section>
+<article><p><strong>Flieg frei. Festes Ziel, freier Weg. Was macht eine Bibliothek einladend? Bis zu drei Rückgaben, Standardmodell.</strong></p></article>
+<p>That gives one explorer up to four turns including the start. Isolation, model choice and exact returns need host support. If a requirement cannot be met, the host explains and pauses. You can explicitly choose <strong>Flieg frei hier im Chat</strong> to keep the current context without automatic returns.</p></section>
 <section><h2>What happens to the first idea?</h2>
 <p>Suppose you have spent twenty minutes fitting more chairs into a library. Asking two agents for layouts keeps the conversation about furniture. Here the aim is simply <mark>more people should feel welcome in the library</mark>. The host leaves the proposed solution out of the handoff.</p>
 <article><p><strong>A possible first answer.</strong> Why does a reader put a bag on the empty seat next to them? Perhaps there is nowhere else to put it.</p></article>
 <article><p><strong>Another possibility.</strong> Does anyone count the people who walk in, stop and leave before they reach the desk?</p></article>
-<p>The host keeps both replies intact. After any requested returns it asks each team member privately what they explored and which wording came later. You can decline this review. A solo review is available on request. The bag may be saving a seat for a friend. Someone leaving quickly may have returned a book. Both replies could have gone elsewhere or agreed. These examples are invented.</p></section>
+<p>The host keeps both replies intact. After exploration it asks each team member privately what they explored and which wording came later. You can decline this review. A solo review is available on request. The bag may be saving a seat for a friend. Someone leaving quickly may have returned a book. Both replies could have gone elsewhere or agreed. These examples are invented.</p></section>
 <section id="choose"><h2>Which line would you follow?</h2>
 <article><p>Some people only come in to use the return slot.</p></article>
 <p>This invented remark could disappear from a final answer about chairs. Say <strong>Das interessiert mich.</strong> The host acknowledges your interest and leaves the next step open. To return to its author, say <strong>Weiter mit dem Satz über die Rückgabe.</strong> A count of people who leave quickly needs a note beside it. Some may have finished what they came to do.</p>
