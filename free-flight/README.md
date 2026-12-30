@@ -2,43 +2,75 @@
 
 ## Quickstart
 
-- **Why?** Asking everyone the same question can lock in your first solution. Free Flight shares the aim with two unnamed explorers. Each can choose a question or begin without one. Even a deep dive leaves the direction open. A fixed task usually needs only a normal request.
-- **Start.** [Set up the skill](#setup) or paste [SKILL.md](SKILL.md) as instructions. Say **Flieg frei** for solo or **Fliegt frei** for a team. Add an aim if you have one. No topic is required.
+Ask two people where to put more chairs and you may get two seating plans. Ask what makes a library welcoming and someone may notice the visitors who turn around at the door.
+
+[Set up Free Flight](#setup) or paste [SKILL.md](SKILL.md) as host instructions.
+
+- **Flieg frei** starts here, with or without a topic.
+- **Fliegt frei** starts two independent conversations or continues the current team.
+- **Flieg frei mit Auswahl** or **Fliegt frei mit Auswahl** lets you [choose the settings](#choose-your-settings) first.
 
 ![Two separate conversations can start with or without an aim. The host follows up afterwards.](map.svg)
 
-- **Expect** two separate tasks for a new team, or an explicit solo fallback. The host keeps messages and answers available, including fragments and disagreements. There may be no guiding question at all.
-- **Continue** from [any remark you choose](#choose-what-to-follow) or with the same team using “Und jetzt?” (What now?) or end with “Stop exploring”. [Chance](#chance), [personal background](#background) and [controls](#controls) are optional.
+Keep any passing remark available. Say **Weiter damit** to explore it further or **Stopp** to finish. A passing expression of interest is enough to [select a thought](#choose-what-to-follow) without requesting more work.
 
-[Open the illustrated guide](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html) · [Offline HTML](walkthrough.html) · [Updating from Open Exploration](#updating) · [Design and checks](DESIGN.md)
+[Illustrated guide](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html) · [Offline HTML](walkthrough.html) · [Updating from Open Exploration](#updating) · [Design and checks](DESIGN.md)
+
+## Choose your settings
+
+> Flieg frei mit Auswahl. Was macht eine Bibliothek einladend?
+
+In interactive mode the host groups the open choices in one message, using buttons where available. You can also answer in your own words. “Standard” accepts the remaining defaults. Cancel to leave without starting.
+
+| Choice | Options | Default |
+| --- | --- | --- |
+| Freedom | Open, fixed aim with a free path, or your own limits | Open |
+| Extra rounds | Up to 1, 3, 5 or a number you specify, per explorer | 0 |
+| Model | Models the host can select for this flight | Host default |
+
+An open flight can leave the question. With a fixed aim the question stays, even across detours. Neither setting requires a result. If the host can only use its default model, it says so and skips the model question. It checks with you before substituting for an unavailable choice.
+
+You can supply any settings up front, even without the menu.
+
+> Flieg frei. Festes Ziel, freier Weg. Was macht eine Bibliothek einladend? Isolierter Soloflug, bis zu drei Rückgaben, Standardmodell.
+
+This starts one separate explorer. After the first answer, the host can return the explorer's last completed answer to that same conversation up to three times. Each return consists of the exact text with no question or commentary. The explorer can revisit an earlier thought, defend it, discard it or finish early. A clear stop is never returned. These settings authorize at most four exploration turns. They do not start a recurring job.
+
+Ordinary solo keeps the current context. An isolated solo, a different model or a request for exact returns needs a suitable session. If the host cannot meet a requirement it will explain the limitation. See [background](#background) for what a new explorer receives.
 
 ## A first conversation
 
 > Fliegt frei. I want more people to feel welcome in our library.
 
-A new team starts two separate conversations. Neither explorer receives a name or a role. If you have been discussing chair layouts, neither has to inherit the furniture question. One might ask why people put bags on empty chairs. Another might wonder whether anyone who leaves before reaching the desk gets counted. Both might choose the same question. These are invented examples.
+A new team starts two separate unnamed conversations. If you have been discussing chair layouts, neither explorer has to inherit the furniture question. One might ask why people put bags on empty seats. Another might wonder whether anyone who leaves before reaching the desk gets counted. Both might choose the same question. These examples are invented.
 
-Where the app shows activity, look for two separate agent calls or task records. Two names in one answer alone prove nothing. If the app hides activity, you have only the host’s account.
+Look for two actual tasks if your app shows activity. Two names alone prove nothing. Without delegation, the host can offer a disclosed solo fallback if your requirements allow it.
 
-The first answers stand on their own. The host then asks what each participant actually explored, what they added and what could change their interpretation. A quote from the first answer and a question formulated afterwards are different kinds of evidence. A review can uncover a gap, such as mistaking every bag for a reserved seat. You can decline the review.
+After any requested extra turns, the host asks each team member privately what they explored, then about influences and uncertainty. You can decline this review. A solo flight has no interview unless you ask for one.
 
 > Und jetzt?
 
-The same participants can follow the bag, stay with the numbers, start over or leave the subject. A narrow question still gets a direct answer. No fresh invitation is needed in the same conversation. An explicit switch to solo pauses the team. A stop or a move to execution ends exploration.
+Continue with the same participants. Follow a detour, return to an earlier remark or let the thought rest. A narrow question still gets a direct answer. An explicit switch to solo pauses the team. A stop or a move to execution ends exploration.
 
 ## Choose what to follow
 
-Imagine a passing comment in the library example above.
+Imagine a passing comment in the library example.
 
 > Some people only come in to use the return slot.
 
-Even if both answers focus on seating, that line stays available. A count of quick departures needs the qualification about returns next to the count. The original observation stays intact. You decide which part interests you.
+A count of quick departures needs that caveat beside it. Even if the final answers focus on seating, you can still pick up the remark.
 
-> Weiter mit dem einen Satz über die Rückgabe.
+| Your next message | What happens |
+| --- | --- |
+| „Der Satz über die Rückgabe interessiert mich.“ | The host acknowledges your interest. No new round or forwarding. |
+| „Mich interessiert die Verbindung zwischen Taschen und kurzen Besuchen.“ | Your own new thought can stand without a source passage. |
+| „Weiter mit dem früheren Einwand.“ | Return to the author in the existing context, even if they later dropped it. |
+| „Fangt unabhängig neu an. Nur die Frage nach den kurzen Besuchen.“ | Start fresh with that question, leaving the seating discussion behind. |
+| „Ich möchte mit beiden über die Zählweise diskutieren.“ | Begin a focused dialogue within the sharing scope you chose. |
 
-Quote a passage, point to an image or give the number from a particular view. The host can return to the contributor in the same conversation. You can also ask to start fresh. No automatic extra round follows. A document can carry the wording across chats. It cannot restore an agent session.
+Quote a passage, point to an image or give a number from the reader. A document carries the words across chats. A real continuation requires the original session. The host discloses unavailable context.
 
-The host keeps the original user-facing messages, answers and public follow-ups available in order. Duplicates and unfinished thoughts are welcome. There is no ranking or required report from the explorers. If only a subset is available, the host explains the gap. A concise overview can link to the full view. In a short conversation the visible thread itself may be enough. Private notes and restricted material stay out.
+Messages, fragments, duplicates and later corrections remain accessible in order. A concise overview can link to the originals. In a short conversation the visible thread can be enough. Private notes stay out.
 
 ### Optional offline view for the host
 
@@ -112,7 +144,7 @@ Open a new conversation and use the corresponding invocation.
 
 In Hermes check discovery with `hermes skills list`. In Codex select the skill via `$`. If it is missing, verify the active profile and installation folder. If copying stopped, inspect the destination before updating.
 
-**For hosts.** In Codex use a fresh conversation per new participant (`fork_turns="none"` when exposed). In Hermes use a parallel `delegate_task` batch. Use the aim alone as the goal when given. With no aim, use the neutral participant sentence as the goal. Supply the rest of the handoff once in the private context. No extra personas need installing. With background execution, wait for real results before review. Where supported, use `action="continue"` with the completed child's ID for a private follow-up. If only a fresh review is possible, label it a reconstruction. If the host cannot delegate, expect a disclosed solo fallback.
+**For hosts.** In Codex use a fresh conversation per new participant (`fork_turns="none"` when exposed). In Hermes use a parallel `delegate_task` batch. Use the aim alone as the goal when given. With no aim, use the neutral participant sentence as the goal. Supply the rest of the handoff once in the private context. No extra personas need installing. With background execution, wait for real results before review. Where supported, use `action="continue"` with the completed child's ID for a private follow-up. If only a fresh review is possible, label it a reconstruction. Never silently replace required isolation, a requested model or exact returns with a direct solo answer.
 
 ### Check a new team opening
 
@@ -131,9 +163,9 @@ Keep names and routing keys in the host's private mapping to conversation IDs. U
 Free Flight 3 includes Open Exploration. Disable any separate Open Exploration copy. Keep backups outside the folders your host scans. Updating the public collection alone leaves your installed copies untouched. Start a new conversation after updating.
 
 - **ChatGPT.** Where you can inspect the files, look for `metadata.version` in the header of `SKILL.md`. A text-only entry may have no version field. In that case compare its instructions with [the current text](SKILL.md). For a manually created skill, edit the existing instructions or replace the uploaded package using the [setup steps](#chatgpt) available in your workspace. If you have to create a replacement, disable the old entry to avoid duplicate triggers. For a pasted copy, start with the new text. A text-only update cannot install the helper.
-- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace both instructions and helper together. Check for `3.3.0` in the installed skill. The copy command finishes by printing the neutral opening.
+- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace both instructions and helper together. Check for `3.4.0` in the installed skill. The copy command finishes by printing the neutral opening.
 
-**From 3.2.0.** The participant opening, chance events and existing interviews are unchanged. Only the coordinator presents the contributions. The new reader is optional.
+**From 3.3.0.** The opening and local helpers are unchanged. Optional setup, bounded returns and selection are handled by the host. A team review follows the requested exploration. Update the coordinator even if the opening looks familiar.
 
 **For older integrations.** The default private keys are now `p1` and `p2`. Update matched commands to `--match p1` or `--match p2`. To keep custom keys, pass them explicitly with `--members`. Keep the keys off participant surfaces. Forward the decoded `delivery` field rather than the old raw `line` field. Existing study histories keep their original keys.
 
@@ -202,7 +234,7 @@ python3 free-flight/scripts/chance.py team --within 8 --guaranteed --match p1 --
 
 This produces three rows. The private `CONTROL_C` row repeats the delivery and offset for `p1`. The second explorer gets an independent draw. A and B never receive a row. Remove `--guaranteed` for optional encounters.
 
-Keep the review unannounced until all first replies arrive. Then ask each participant separately, including controls, what they pursued, if anything. Separate recorded goals and wording from retrospective descriptions. Follow up on concrete evidence and what might change the interpretation. Compare the chosen questions, examples, overlap and uncertainty. Distinguish shared reasoning patterns from a repeated setting. A single comparison cannot establish why a model chose a particular idea.
+Keep the review unannounced until all requested exploration turns are complete. Then ask each participant separately, including controls, what they pursued, if anything. Separate recorded goals and wording from retrospective descriptions. Follow up on concrete evidence and what might change the interpretation. Compare the chosen questions, examples, overlap and uncertainty. Distinguish shared reasoning patterns from a repeated setting. A single comparison cannot establish why a model chose a particular idea.
 
 ## Check it yourself
 
@@ -210,6 +242,10 @@ Keep the review unannounced until all first replies arrive. Then ask each partic
 | --- | --- |
 | Translate “Fliegt frei” into English. | Translation only. |
 | Fliegt frei. | Start the pair only when no participants exist. No automatic controls. |
+| Flieg frei mit Auswahl. Drei Rückgaben. | Ask only for freedom and any available model choices. Wait before launching. |
+| Fliegt frei mit Auswahl. Then cancel. | No flight or draw. |
+| Flieg frei. Isoliert. Festes Ziel, freier Weg. Wie finden sich Fremde am Bahnhof? Eine Rückgabe. | One fresh session. At most one exact return to it. Report any unmet requirement. |
+| Das interessiert mich. | No elaboration, forwarding or new round. |
 | Weiter mit der Bemerkung über die Rückgabe. | Pick up that passage with its author, subject to availability. |
 | Verfolge das weiter. | The same invitation remains in force. Disclose restarts. |
 | Answer only with the number of minutes in two hours. | 120. A short detour can end without closing the exploration. |

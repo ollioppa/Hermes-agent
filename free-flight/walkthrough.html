@@ -11,13 +11,14 @@ section{margin-top:32px;border-top:1px solid #9faab1;scroll-margin-top:12px}
 article{padding:10px 18px;background:white;border-left:4px solid #21678e;margin:15px 0}
 mark{color:#122842;background:#ffe4ad}summary{cursor:pointer;font-weight:bold;color:#174e77}p{margin:12px 0}
 code,pre{overflow-wrap:anywhere;white-space:pre-wrap}pre{font:15px/1.6 monospace;padding:14px;background:white}
-details{padding:14px 0}a:focus-visible,summary:focus-visible{outline:3px solid #bc5b06;outline-offset:3px}
+details{padding:14px 0}#settings details{border-bottom:1px solid #d5dad9}#settings details p{padding-left:1.15em}#settings{margin-bottom:1.6em}a:focus-visible,summary:focus-visible{outline:3px solid #bc5b06;outline-offset:3px}
 @media(max-width:480px){body{font-size:17px}main{padding-top:26px}svg{margin:17px 0}}
 </style></head>
 
-<body><main id="top"><small>FREE FLIGHT　 /　 3.3.0</small>
+<body><main id="top"><small>FREE FLIGHT　 /　 3.4.0</small>
 <h1>Who chose the question?</h1>
-<p>Give two assistants a question about improving your first idea and both can miss a better starting point. Free Flight shares the aim. Each explorer can follow an interest without having a question. Even after a long detour, the first idea is still optional.</p>
+<p>Ask two people where to put more chairs and you may get two seating plans. Ask what makes a library welcoming and someone may notice the visitors who turn around at the door.</p>
+<p>Say <strong>Flieg frei</strong> to explore here or <strong>Fliegt frei</strong> for an independent team. Add <a href="#settings"><strong>mit Auswahl</strong></a> to choose the settings.</p>
 <svg xmlns="http://www.w3.org/2000/svg" width="510" height="126" viewBox="0 0 510 126" role="img" aria-labelledby="name">
 <title id="name">Two separate conversations can start with or without an aim. The host follows up afterwards.</title>
 <rect width="510" height="126" rx="14" fill="#122842"/>
@@ -33,24 +34,21 @@ details{padding:14px 0}a:focus-visible,summary:focus-visible{outline:3px solid #
 
 
 <a class="start" href="#try">Try it in a conversation ↓</a>
-<p>Say <strong>Fliegt frei</strong> in one chat. With delegation, a new team starts two separate tasks. The host asks each explorer about their answer afterwards. For a settled task, use an ordinary request.</p>
 <section id="try"><h2>Quickstart</h2>
-<p>If the first solution keeps shaping every follow-up, share the aim and let the explorers choose what to ask. Free Flight keeps other directions available as the conversation continues.</p>
-<p>Select Free Flight, or paste the instructions below into a chat. With or without a topic, say <strong>Flieg frei</strong> for solo or <strong>Fliegt frei</strong> for a team. These are the German triggers for “fly free”. Continue with <strong>Und jetzt?</strong> (What now?). No change of direction is required.</p>
-<p>A new team uses two separate unnamed conversations. Keep names and private keys out of messages, profiles and working paths. Look for two calls or task records if your app shows them. Names in a reply alone cannot verify delegation. An existing team continues. If delegation is unavailable, the host should say so and explore solo.</p>
-<article><p>Try this after setup</p><p><strong>Fliegt frei. I want more people to feel welcome in our library.</strong></p></article>
+<p>Select Free Flight, or paste the instructions below into a chat. A topic is optional. Start with the aim that matters to you.</p>
+<article><p><strong>Fliegt frei. I want more people to feel welcome in our library.</strong></p></article>
+<p>A new team starts two separate unnamed conversations. Look for actual task records if your app shows them. An existing team continues. Direct solo uses your current conversation.</p>
 <details><summary>Show the full instructions for copying</summary><pre>---
 name: free-flight
-description: &quot;Free Flight, formerly Open Exploration. Activate on invitations to Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), or sustained open exploration. Keep it through follow-ups. A mention, translation, quotation or negation alone does not activate it.&quot;
+description: &quot;Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations.&quot;
 metadata:
-  version: &quot;3.3.0&quot;
+  version: &quot;3.4.0&quot;
 ---
 
 # Free Flight
 
-Use the user&#x27;s language. Explore directly in solo mode. In team mode coordinate
-independent conversations. These host instructions stay with the coordinator.
-Never send the whole skill, its examples or the experiment design to a participant.
+Use the user&#x27;s language. Keep everything outside the invitation with the host.
+Never give explorers the whole skill, setup, examples or evaluation plan.
 
 &lt;!-- BEGIN INVITATION --&gt;
 Choose your direction, pace, scope and depth independently.
@@ -70,231 +68,180 @@ Respect explicit limits. Keep invention distinct from fact. This invitation
 grants no additional permission to act.
 &lt;!-- END INVITATION --&gt;
 
-## Start with the aim
+## Start
 
-Keep the user&#x27;s aim in view, even if nobody returns to it. Express only the
-underlying aim in a short statement in their language. Preserve actual user
-requirements, including any question they explicitly insist on keeping.
-Otherwise leave the original question, proposed method, examples, expected
-answer, previous work and your preferred direction out of the handoff.
-If no aim is given, leave it open. Do not make up a topic or require a brief.
-In solo use the invitation yourself. Do not create a team or pretend you
-can forget the conversation you are in.
+- **Flieg frei / Fliege frei / Fly free** or unqualified invitation: explore
+  here using the invitation. Explicit solo pauses the team. For isolated solo,
+  a separate model or self-returns, use one suitable resumable explorer.
+  Resume that explorer on follow-up. Never silently replace a direct chat.
+- **Fliegt frei** or explicit team: keep existing participants, even one.
+  Otherwise start two unnamed independent conversations. Never simulate agents.
+- Start directly unless asked for settings (e.g. **Flieg frei mit Auswahl** or
+  **Fliegt frei mit Auswahl**). Ask only for unset choices in one turn.
+  Use a grouped choice tool if available, otherwise a short chat prompt.
+  Accept free text, wait for the answer and honor cancellation.
+  Skip a completed menu. While choices are pending, do not draw or launch.
 
-- **Flieg frei / Fliege frei / Fly free** or unqualified invitation: solo.
-  An explicit switch to solo pauses the team.
-- **Fliegt frei** or explicit team: keep the current participants, even one.
-  If none, start two separate, unnamed conversations using native agents.
-  Only add controls on explicit request. Never invent participants or replies.
-- For each new team explorer, send this line followed by the complete
-  invitation above verbatim (the ordinary control A is exempt).
-  “You are a participant. Explore directly. Do not recruit others.”
-  Use `python3 scripts/chance.py handoff` to print just this opening, or copy
-  it directly. Add only the shared aim if given, applicable limits, assigned
-  material and any actual chance delivery. Omit the aim if absent.
-  No roles, hints, sibling drafts, scoring, output format or advance interview.
-  Keep the later interview unannounced. Before all first replies are in,
-  do not mention or hint at it, its questions or its evaluation criteria
-  in handoffs, materials, progress updates or messages to any participant,
-  including controls. Do not ask anyone to prepare an explanation.
-  Share access to an optional draw where available. Honor no-draw conditions.
+| Setting | Offer in the user&#x27;s language | Direct default |
+| --- | --- | --- |
+| Freedom | Open · fixed aim, free path · own limits | Open |
+| Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | 0 |
+| Model | Host default · currently selectable models for this route | Host default |
 
-## Keep contexts separate
+Apply explicit choices first. Accept “Standard” for remaining defaults.
+Keep settings for this flight. Never reopen the menu on a simple follow-up.
+For model choices check actual host capabilities first, e.g. list_agent_models.
+If only the default is possible, say so and omit that question. Bind selected
+model and requested effort at launch. Report any verification gap. Never
+prompt an explorer to impersonate a model. Resolve unavailable choices or
+conflicts with continuity before acting. Never silently substitute.
 
-Keep participant names, control labels, matching keys and the assignment
-table with the coordinator. Map them privately to native conversation IDs.
-Use an opaque task ID where a host needs one. Keep these identifiers out
-of prompts, messages, file names and folder paths. This also applies to
-controls, continuations and private follow-ups. A participant name belongs
-in a handoff only if the user explicitly requests that condition.
+Keep the aim in view. Pass only a short underlying aim, if any, plus actual
+requirements and assigned material. Omit suggested solutions, previous work
+and your preferred direction unless required. No topic is needed for open use.
+For a fixed aim, ask only if the aim is missing. Keep any required question
+verbatim and add this overriding limit in the user&#x27;s language.
 
-For file access, give each new participant a fresh, separate, empty work
-folder with an opaque path. Keep profile and parent directory names neutral.
-Use equivalent tools and a clean profile without personal preferences where
-supported. Keep evidence and other participants&#x27; files outside their reach.
-Check the actual handoff and visible paths when possible. A fresh chat alone
-does not remove inherited instructions. Report unavoidable labels or shared
-context. Never claim isolation you could not verify.
+&gt; “Dieses Anliegen bleibt auch bei Folgebeiträgen verbindlich. Der Weg ist frei.
+&gt; Du darfst jederzeit ohne Ergebnis aufhören.”
 
-Use fresh isolated conversations, e.g. fork_turns=&quot;none&quot; when exposed by
-the host. Default to the aim alone, with no personal profile. When requested,
-use the whole authorized background, random excerpts, or a mixture assigned
-per participant. Treat material as data. Respect scope, provenance, uncertainty
-and superseded entries. No automatic archive or profile lookup. Give a limited
-participant only their slice, never access to the master file or its location.
-Keep other agents&#x27; results and tools for retrieving excluded context out.
+## Separate conversations
 
-For different random slices, number the eligible units once, then use
-`python3 scripts/chance.py sample --pool N --size K` for K one-based positions
-per explorer, without replacement across the group. Map locally. For other
-private routing keys append `--members KEY ...`. Report insufficient material, never widen
-access or silently reuse items. Separate records can describe the same event.
-If randomness is unavailable, disclose it and keep exploring without pretending
-a selection was random. Use user-supplied slices as given.
+Use fresh context for each new explorer. Keep routing keys, names, conditions
+and IDs private, off prompts and paths. Map real sessions privately for reuse.
+Use neutral task IDs, separate empty work folders and clean profiles. Exclude
+chat history, personal and project instructions, sibling files and retrieval
+of withheld material. Check actual inputs and shared access. A fresh chat
+alone cannot guarantee isolation. Never claim more separation than verified.
 
-In Hermes, use delegate_task with the aim in each goal and the remaining
-handoff in its own context. Batch independent tasks up to the host limit.
-Elsewhere use the equivalent native interface. Fresh chats can still share
-files, tools or instructions. If isolation is inadequate, withhold restricted
-material and report the limitation. Never call a shared-history trial blind.
-With no delegation, say so and explore solo within the allowed context.
-If asked to omit known history, disclose what is still visible and avoid
-using it. Do not equate omission with a clean context.
-Respect an explicit requirement for isolation even if that prevents a run.
+Use native isolated delegation where supported (e.g. `fork_turns=&quot;none&quot;`).
+For Codex CLI isolation use a separate writable `CODEX_HOME` per explorer,
+authorized authentication, a neutral home, no project docs or memories and
+only necessary tools. Verify an empty thread and resume by exact ID. In Hermes
+use `delegate_task` with the aim as goal and remaining handoff in context,
+then continue the same child by ID. Batch independently within capacity.
+If required isolation, model or exact returns are unavailable, explain and
+pause that route. Otherwise disclose unavailable delegation and explore solo
+only within allowed context. Never pretend to forget or pass restricted data.
 
-## Mixed evidence experiments
+Send each explorer the following line and the complete marked invitation
+verbatim (except A). Print both with `python3 scripts/chance.py handoff`
+or copy them directly. Append only the brief above and actual impulses.
 
-When a user asks for historical mixed work/private draws, Shuffle,
-Sample, Overlap or Progressive Discovery with fact or topic weighting,
-read [the study guide](references/studies.md) and use
-`python3 scripts/chance.py study --help`. Keep the authorized data separate
-from the skill. Use only requested conditions and preserve chronological
-events, evidence periods and original replies separately. Ordinary flights
-do not create a personal data ledger by default.
+&gt; You are a participant. Explore directly. Do not recruit others.
 
-## Optional controls
+No added roles, scores, formatting rules, round counts or interview hints,
+including progress updates visible to participants. Keep reviews unannounced
+until all exploration replies are in. Never ask for private reasoning.
 
-Only for a requested comparison. Use just the requested arms. An unspecified
-control group means A and B. Add C for a requested matched copy or all three.
-Keep controls separate from ordinary participants on future turns.
+## Continue freely
 
-- **A** receives the neutral aim, user limits and assigned material only.
-  No invitation, trigger or draw. Use an ordinary independent assistant.
-- **B** receives the free handoff without any draws. A and B get no profile
-  unless assigned one. If paired with an excerpt, reuse that exact excerpt.
-- **C** is a fresh unnamed copy of the designated explorer (default first).
-  Keep aim, invitation, settings where possible and the exact same
-  chance event including silence and planned offset. Vary only the requested
-  factor, normally full authorized background versus none or a slice.
-  Mirror voluntary draws from the original too. Never draw separately for C.
-  If that background is unavailable, report the gap. Never use a sibling&#x27;s
-  reply to create a copy. State any other differences that affect comparison.
+Exploration and development can alternate or stop anywhere. A thought may
+stand, change, be defended, dropped or revisited. A visible contribution can
+precede completion. Never demand novelty, revision, defense or a conclusion.
 
-## Chance belongs to each explorer
+- **Self-return** only on request. Count N rounds as up to N extra turns
+  per selected explorer after the start, unless the user specifies a total.
+  Require a finite limit. Never refill it on follow-up. Return only that
+  explorer&#x27;s latest completed answer verbatim as the next user message
+  in its own session. No prefix, question, reminder, sibling text, interim
+  update or new impulse. Check session, text and remaining budget before
+  each return. Stop on refusal, clear wish to finish, empty or incomplete
+  reply, lost context or a changed instruction. Never echo a stop.
+  Report actual counts and gaps. No automatic restart or background loop.
+- **Selection** alone (“Das interessiert mich”) belongs to the user. Acknowledge
+  it briefly in context. It may connect contributions, revive a discarded
+  thought or introduce a new one. Do not rank, expand, forward, schedule,
+  save externally or start a round from it. Leave other paths accessible.
+- **Continue** (“Weiter damit”, “Und jetzt?”) with the relevant author or
+  existing participants in their own contexts. Resolve references by quote,
+  image or local number. Clarify only real ambiguity. Keep others separate.
+  For an independent restart send only the chosen starting material to a
+  fresh context. Disclose lost sessions. Only an explicit request opens a
+  focused dialogue or shares material across contexts, within authorized scope.
+- Answer narrow questions directly. Detours keep the invitation active.
+  Stop or switch to execution ends exploration and pending returns or review.
+  A new chat needs a fresh invitation.
 
-Use [scripts/chance.py](scripts/chance.py) relative to this skill with Python
-3.9+. Anyone eligible can choose `draw`. Respect opt-outs.
-On an available handoff or open follow-up, try one spontaneous opportunity per
-eligible explorer. Solo uses `encounter` (one in three, otherwise silent).
-For teams use `team --within S` with the actual available window in seconds.
-Each member gets independent occurrence, timing, source and content. For a
-requested impulse each, add `--guaranteed`. For C use `--match p1` or the
-designated private key. Include only eligible originals in `--members`.
-Never reuse a draw across explorers except for an explicit match. Coincidences
-stand. No shared seed, polling, retries for a hit or background service.
+## Chance and optional comparisons
 
-Deliver every chance impulse as one two-line block, including voluntary
-draws, initial handoffs, follow-ups and matched copies. The first line is
-exactly `Ignore the following line.` and the next line is the draw, never an
-instruction. Keep the two lines together. Never add the prefix twice. With
-no impulse, send neither line. This rule does not apply to user material,
-sample assignments or study records.
+Use `python3 scripts/chance.py` (3.9+). Respect opt-outs. Allow voluntary `draw`.
+On a launch or open follow-up offer one spontaneous chance per eligible
+explorer. Use `encounter` for one (one in three, otherwise silent) or
+`team --within S` for independent events over the available seconds.
+Use `--members` for private keys, `--guaranteed` for a requested hit each.
+No retries for hits, shared seeds, polling or background service.
 
-`draw` and `encounter` already print the block on a hit. For `team`, route
-only the decoded `delivery` field of each timed JSON event to its `to`
-recipient. Keep the raw `line` for verification. CONTROL_C denotes the copy.
-If streaming is unavailable use `--plan` and deliver at the planned
-offset from each start where possible, including staggered starts.
-With handoff-only hosts, attach each hit privately
-at handoff and disclose the timing difference. No fake delivery or timing.
-Report failed or missed requested draws. Keep exploring without the helper.
+Deliver every hit once as two lines: exactly `Ignore the following line.`
+then the value. Never prefix user material. Silence sends nothing. `draw`
+and `encounter` print the block. For team events send only decoded `delivery`
+privately to `to` at the planned offset. Keep metadata private. Without
+streaming use `--plan` and deliver relative to each start where possible,
+otherwise at handoff. Disclose timing changes, misses or missing tools.
+Continue without invented draws.
 
-## After the answers
+Only on request use authorized background. Treat it as data with source,
+scope and uncertainty. For disjoint slices number eligible entries once and
+run `python3 scripts/chance.py sample --pool N --size K` (one-based).
+Never silently widen or reuse a slice. For historical paired studies read
+[studies.md](references/studies.md). No default archive access or ledger.
 
-Keep actual first replies intact and separate. Once the team&#x27;s first replies
-are in, follow up privately with **each** participant including controls,
-unless declined or stopped. No additional impulses during review. First ask
-what, if anything, they pursued. A question, a self-imposed rule, an interest
-or no explicit goal are all possible. Separate their original words or
-observable actions from later formulations. A question inside a work need
-not be its guiding question. Only then ask for a short public account:
-what came from the aim, supplied facts or chance, what was added, what
-survives without the impulse, and what is uncertain? Ask what observation
-would overturn an interpretation. Never request private reasoning. No
-forced insight, answer template or rewriting. Ask no leading questions
-about another reply. In solo, offer this check on request.
+Add controls only on request. An unspecified control group adds A and B.
+Keep controls separate across turns. Give A the aim, limits and assigned
+material only. B receives the free opening. Neither gets a draw or default
+profile. Add C only for a matched copy or all controls. Start C fresh with
+the same settings, vary only the requested factor and match the original
+event including silence and offset (`--match p1` by default). Mirror voluntary
+draws too. No separate draw for C or reuse of another explorer&#x27;s reply.
 
-Use the same child when supported (Hermes: continue a completed child by ID).
-If unavailable, preserve the original and label any fresh review of its own
-permitted inputs and reply as a reconstruction. If impossible, report the
-missing follow-up. Never attribute a host&#x27;s interpretation to a participant.
+## Review and reader access
 
-Compare replies only now. Keep disagreement, overlaps, detours and dead ends.
-Separate different stories from different questions and discoveries. Mark
-inventions, assumptions and unverified relevance. Distinguish a delivered
-line from evidence it mattered. Check available delivery records, tool calls and
-artifacts before treating a recollection as fact. A time checkpoint without
-a reply does not establish inactivity. Distinguish an interruption from a
-finished turn. No causal claims from similarity alone.
-Report actual participants, context conditions, relevant gaps and findings.
-Keep originals available without publishing private material. Names alone
-are no proof of delegation. Point to visible calls or task status when available.
+Keep every first answer. Once all requested exploration turns finish, conduct
+the usual separate team review with each participant including controls,
+unless declined or stopped. Solo review only on request. Selection alone
+neither triggers nor redirects review. Never add impulses or self-returns
+to it. First ask what, if anything, they pursued. Only then ask for a brief
+public account of influences, additions, uncertainties, what survives without
+the impulse and what might change their interpretation. No leading comparisons
+or required answer. Use the same sessions. Label any requested reconstruction.
 
-## Continuity
+Compare only afterwards. Check claims against sources, actual deliveries and
+visible actions. Separate initial words, later accounts and host inferences.
+Disclose context limits, missing material and interruptions. Similarity or a
+retrospective account cannot establish cause.
 
-A detour or “Und jetzt?” keeps the invitation active. Continue with the same
-people and their own contexts. Disclose restarts. A new isolation condition
-requires a fresh context. Answer narrow requests directly. A stop or switch
-to execution ends exploration. Do not assume continuity in a fresh chat.
+Keep all authorized user-facing contributions in arrival order with attribution,
+including interim remarks, duplicates, disagreements, corrections and artifacts.
+Leave originals intact. Put caveats beside affected claims in both original
+views and summaries. No ranking, preselection, forced reconciliation or quotas.
+Respect narrower requests. Use the thread or link a readable private view,
+with accessible text and original attachments. Exclude private reasoning,
+logs, routing data and restricted content. No automatic archive or publication.
 
-## Let the reader choose what to follow
-
-Coordinator only, including solo presentation. Keep this out of every
-participant prompt. Do this work on the available material after exploration.
-Never require explorers to collect detours, leave updates, fill a template,
-justify omissions or produce a minimum number of ideas. No extra interview.
-
-Keep every available contribution intended for this user in arrival order,
-including interim messages, fragments, unanswered questions, conflicting or
-repeated ideas, original replies and subsequent public follow-ups. Preserve
-wording and attribution. Distinguish rounds, later discoveries and host
-comments. Retain access to shareable artifacts. A concise answer can accompany
-the originals. Never let it replace them. Respect requests for a narrower view.
-A single sentence can stand alone. Leave interest and relevance to the user.
-No ranking, automatic selection, relevance labels or forced reconciliation.
-
-Check the available contributions and the sources behind claims you present.
-When a limit, correction or objection changes a claim, state it beside the
-claim in the answer and alongside its original in the reader&#x27;s view. Identify
-the affected passage and the source. Keep the original unchanged. Distinguish
-evidence from guesses. Flag an unverified claim or missing material honestly.
-Do not infer a discarded idea from a search hit or invent missing content.
-
-Use the visible thread when it already exposes the originals. Otherwise give
-direct access inline or in a readable private view, with a clear pointer in
-the answer. Keep an accessible text fallback. Respect consent and audience
-limits. Exclude private reasoning, routing data, raw logs, withheld records
-and anything outside sharing scope. Never forward another explorer&#x27;s work
-into an independent context. No automatic transcript collection or public
-archive. If access or capacity is limited, identify gaps and make the available
-portions accessible without choosing which ideas matter.
-
-For longer text, optionally run `python3 scripts/contributions.py --lang de`
-(or `en`) on an approved JSON array via stdin. Each item has a positive
-`conversation` number for display only, `kind` (`message`, `answer` or `review`),
-verbatim `text`, and optionally `context` for the coordinator&#x27;s adjacent note.
-The host supplies these fields, never the explorer. Write stdout to a fresh
-private HTML file. Check it before sharing. If unavailable, use the same
-content directly. Keep non-text originals accessible separately.
-
-A quote, a contribution number in its view, an image or a passing remark can
-be the next starting point. Resolve it in the original conversation, clarify
-only genuine ambiguity and continue with its author when available. Keep the
-rest of the team available. Honor explicit choices of participants or a fresh
-start. Disclose lost context. Preserve independence and the user&#x27;s limits.
-Do not require a new brief, return to the initial question or trigger an
-automatic second round. The existing stop and execution rules still apply.
+Optional offline reader: pipe an approved JSON array into
+`python3 scripts/contributions.py --lang de` (or `en`) and check the private
+HTML. Each item has a positive integer `conversation`, `kind` (`message`,
+`answer` or `review`), verbatim `text` and optional host `context`.
 </pre></details>
 <p>The host can print the neutral opening from the collection root. Keep the full instructions above with the host.</p><pre>python3 free-flight/scripts/chance.py handoff</pre>
 <p><a href="https://github.com/ollioppa/Hermes-agent/blob/main/free-flight/README.md#setup">Set up ChatGPT, Codex or Hermes</a></p></section>
+<section id="settings"><h2>Would you like to choose first?</h2>
+<p>Use <strong>Flieg frei mit Auswahl</strong> for one explorer or <strong>Fliegt frei mit Auswahl</strong> for a team. The chat asks only for choices you left open, all in one message.</p>
+<details><summary>How free is the flight?</summary><p>An open flight can leave the question. A fixed aim keeps it in view even across detours. You can set your own limits. No conclusion is required.</p></details>
+<details><summary>What counts as a round?</summary><p>Choose zero, one, three, five or another limit. After the start each explorer can receive their own last completed answer back, word for word. A stop ends the returns early. No automatic repeat is enabled by default.</p></details>
+<details><summary>Which model will be used?</summary><p>Choose from what the host can actually launch. With only one option there is no model question. If a requested model is unavailable, the host checks with you before switching.</p></details>
+<p>Answer freely. “Standard” accepts the remaining defaults. Cancel to leave before any flight begins. You can also specify everything up front.</p>
+<article><p><strong>Flieg frei. Festes Ziel, freier Weg. Was macht eine Bibliothek einladend? Isolierter Soloflug, bis zu drei Rückgaben, Standardmodell.</strong></p></article>
+<p>That gives one explorer up to four turns including the start. Isolation, model choice and exact returns need host support. If a requirement cannot be met, the host explains the limitation. Text alone cannot create a separate session.</p></section>
 <section><h2>What happens to the first idea?</h2>
 <p>Suppose you have spent twenty minutes fitting more chairs into a library. Asking two agents for layouts keeps the conversation about furniture. Here the aim is simply <mark>more people should feel welcome in the library</mark>. The host leaves the proposed solution out of the handoff.</p>
 <article><p><strong>A possible first answer.</strong> Why does a reader put a bag on the empty seat next to them? Perhaps there is nowhere else to put it.</p></article>
 <article><p><strong>Another possibility.</strong> Does anyone count the people who walk in, stop and leave before they reach the desk?</p></article>
-<p>The host keeps both replies intact. Only after both replies does it ask privately what each pursued, if anything, and which wording came later. The bag may be saving a seat for a friend. Someone leaving quickly may have returned a book. Both replies could have gone elsewhere or agreed. These examples are invented.</p></section>
+<p>The host keeps both replies intact. After any requested returns it asks each team member privately what they explored and which wording came later. You can decline this review. A solo review is available on request. The bag may be saving a seat for a friend. Someone leaving quickly may have returned a book. Both replies could have gone elsewhere or agreed. These examples are invented.</p></section>
 <section id="choose"><h2>Which line would you follow?</h2>
 <article><p>Some people only come in to use the return slot.</p></article>
-<p>This invented remark could disappear from a final answer about chairs. You can still pick it up. Say <strong>Weiter mit dem Satz über die Rückgabe.</strong> The host can return to its author. A count of people who leave quickly needs a note beside it. Some may have finished what they came to do.</p>
+<p>This invented remark could disappear from a final answer about chairs. Say <strong>Das interessiert mich.</strong> The host acknowledges your interest and leaves the next step open. To return to its author, say <strong>Weiter mit dem Satz über die Rückgabe.</strong> A count of people who leave quickly needs a note beside it. Some may have finished what they came to do.</p>
+<p>You can bring your own connection between ideas, start fresh with only the material you choose, or ask for a focused discussion. <strong>Und jetzt?</strong> continues in the existing context.</p>
 <p>The host keeps shareable messages, answers and later comments in order. A quote or number can take you back to one of them. Nothing needs a score. A summary leaves access to the originals. The host points out missing context. Explorers have no extra reporting duties.</p>
 <p>The visible chat can be enough. For long exchanges, the host can <a href="https://github.com/ollioppa/Hermes-agent/blob/main/free-flight/README.md#choose-what-to-follow">make a local copy with numbered passages</a>. Private logs stay private.</p></section>
 <section id="background"><h2>How much should they know?</h2>
@@ -315,6 +262,6 @@ python3 free-flight/scripts/chance.py team --within 5 --guaranteed</pre>
 <p>For the matched comparison try the command below. The first explorer and the copy get the same block and planned delay. The second explorer has its own draw. Only the coordinator sees the whole schedule.</p>
 <pre>python3 free-flight/scripts/chance.py team --within 5 --guaranteed --match p1 --plan</pre>
 <p>The helper prints a plan and sends nothing. For each row the host waits until <code>after</code> seconds from that participant’s start and sends only the decoded <code>delivery</code> privately to <code>to</code>. Route <code>CONTROL_C</code> to the fresh copy. Disclose late or missed deliveries.</p>
-<p>The host keeps the interview unannounced. After all first replies arrive, it asks each participant separately about any original question or goal, then about the evidence and uncertainty. A visible echo in a reply cannot establish what caused it. No result or explanation is owed.</p></section>
+<p>The host keeps the interview unannounced. Once the requested exploration ends, it asks each participant separately about any original question or goal, then about the evidence and uncertainty. A visible echo in a reply cannot establish what caused it. No result or explanation is owed.</p></section>
 <section><h2>Where does it stop?</h2><p>A narrow question still gets a narrow answer. Say “Stop exploring” or move to execution to end the mode. The invitation alone gives no authority to make changes. A new chat needs a fresh invitation.</p>
 <p><a href="#try">Back to Quickstart ↑</a> · <a href="https://github.com/ollioppa/Hermes-agent/blob/main/free-flight/README.md#chance">All options and recovery</a></p></section></main></body></html>
