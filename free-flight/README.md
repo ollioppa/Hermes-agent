@@ -29,7 +29,7 @@ In interactive mode the host groups the open choices in one message, using butto
 | Freedom | Open, fixed aim with a free path, or your own limits | Open |
 | Extra rounds | 0, up to 1, 3, 5 or a limit you specify, per explorer | Up to 5 each |
 | Model | Models the host can select for this flight | Host default |
-| Nicht glätten | Off, before the first answer, at the first return, or in a separate check after the interview | Aus |
+| Claim vs. Evidence | Off, before the first answer, at the first return, or in a separate check after the interview | Aus |
 
 An open flight can leave the question. With a fixed aim the question stays, even across detours. Neither setting requires a result. If the host can only use its default model, it says so and skips the model question. It checks with you before substituting for an unavailable choice.
 
@@ -43,7 +43,7 @@ This starts one separate explorer. After the first answer, the host can return t
 
 ### Optional evidence check
 
-> Flieg frei mit Nicht glätten ab Phase 3. Wer verlässt die Bibliothek, ohne den Schalter zu erreichen?
+> Flieg frei mit Claim vs. Evidence ab Phase 3. Wer verlässt die Bibliothek, ohne den Schalter zu erreichen?
 
 The optional method keeps individual findings visible when the author draws a conclusion. You choose when the author first sees it. The same choices apply to solo and team flights.
 
@@ -54,9 +54,9 @@ The optional method keeps individual findings visible when the author draws a co
 | Phase 2 | The first answer is free. The author receives the method separately just before getting that answer back word for word. |
 | Phase 3 | Exploration and the interview stay free. Afterwards each author checks their own contribution in the same conversation. You can decline the interview and keep the check. |
 
-**Mit Nicht glätten** without a phase selects Phase 2. That requires at least one return. Choosing zero never adds a round. A stop cancels pending steps. The original and the check stay separate.
+**Mit Claim vs. Evidence** without a phase selects Phase 2. The former German wording **mit Nicht glätten** still works. That requires at least one return. Choosing zero never adds a round. A stop cancels pending steps. The original and the check stay separate.
 
-Free Flight includes the [delivery instructions](references/nicht-glaetten.md) and [helper](scripts/nicht_glaetten.py). [Install Nicht glätten separately](../nicht-glaetten/README.md#install-in-hermes) if you want to use this option. Use the Free Flight command alone for timed delivery. Loading both methods in the opening message would reveal the method early. The coordinator adds the financial and forecast references only where applicable and omits the development cases. The host needs access to a trusted copy of `nicht-glaetten` and a way to insert context without starting a turn. If either is missing, it pauses and explains why. Ordinary flights work without this dependency.
+Free Flight includes the [delivery instructions](references/nicht-glaetten.md) and [helper](scripts/nicht_glaetten.py). [Install Claim vs. Evidence separately](../claim-vs-evidence/README.md#install-in-hermes) if you want to use this option. Use the Free Flight command alone for timed delivery. Loading both methods in the opening message would reveal the method early. The coordinator adds the financial and forecast references only where applicable and omits the development cases. The host needs access to a trusted copy of `claim-vs-evidence` and a way to insert context without starting a turn. If either is missing, it pauses and explains why. Ordinary flights work without this dependency.
 
 ## A first conversation
 
@@ -186,9 +186,9 @@ Keep names and routing keys in the host's private mapping to conversation IDs. U
 Free Flight 3 includes Open Exploration. Disable any separate Open Exploration copy. Keep backups outside the folders your host scans. Updating the public collection alone leaves your installed copies untouched. Start a new conversation after updating.
 
 - **ChatGPT.** Where you can inspect the files, look for `metadata.version` in the header of `SKILL.md`. A text-only entry may have no version field. In that case compare its instructions with [the current text](SKILL.md). For a manually created skill, edit the existing instructions or replace the uploaded package using the [setup steps](#chatgpt) available in your workspace. If you have to create a replacement, disable the old entry to avoid duplicate triggers. For a pasted copy, start with the new text. A text-only update cannot install the helper.
-- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.6.0` in the installed skill. The copy command finishes by printing the neutral opening.
+- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.6.1` in the installed skill. The copy command finishes by printing the neutral opening.
 
-**Updating to 3.6.0.** The [optional method](#optional-evidence-check) now sends only the applicable modules. Install [Nicht glätten 2.0](../nicht-glaetten/README.md#install-in-hermes) separately for general use. Version 3.5.0 sent all references. Replace the old coordinator helper and delivery instructions together. The neutral opening, isolated solo start and limit of up to five returns per explorer are unchanged.
+**Updating to 3.6.1.** The [optional method](#optional-evidence-check) now sends only the applicable modules. Install [Claim vs. Evidence 2.0](../claim-vs-evidence/README.md#install-in-hermes) separately for general use. Version 3.5.0 sent all references. Replace the old coordinator helper and delivery instructions together. The neutral opening, isolated solo start and limit of up to five returns per explorer are unchanged.
 
 **For older integrations.** The default private keys are now `p1` and `p2`. Update matched commands to `--match p1` or `--match p2`. To keep custom keys, pass them explicitly with `--members`. Keep the keys off participant surfaces. Forward the decoded `delivery` field rather than the old raw `line` field. Existing study histories keep their original keys.
 
@@ -270,10 +270,10 @@ Keep the review unannounced until all requested exploration turns are complete. 
 | Flieg frei mit Auswahl. Then choose Standard. | Same isolated start and limit as the direct route. |
 | Und jetzt? | Continue in the same sessions without renewing the limit. |
 | Flieg frei mit Auswahl. Drei Rückgaben. | Ask for freedom, available model choices and optional method timing together. Wait before launching. |
-| Flieg frei mit Nicht glätten. | With the dependency available, the opening is free and the first return is exact. |
-| Fliegt frei mit Nicht glätten ab Phase 1. | Each explorer receives separate context before their first turn. |
-| Flieg frei mit Nicht glätten ab Phase 2. Keine Rückgaben. | Resolve the conflict before launch. |
-| Flieg frei mit Nicht glätten ab Phase 3. Ohne Interview. | A separate check by the same author follows exploration directly. |
+| Flieg frei mit Claim vs. Evidence. | With the dependency available, the opening is free and the first return is exact. |
+| Fliegt frei mit Claim vs. Evidence ab Phase 1. | Each explorer receives separate context before their first turn. |
+| Flieg frei mit Claim vs. Evidence ab Phase 2. Keine Rückgaben. | Resolve the conflict before launch. |
+| Flieg frei mit Claim vs. Evidence ab Phase 3. Ohne Interview. | A separate check by the same author follows exploration directly. |
 | Fliegt frei mit Auswahl. Then cancel. | No flight or draw. |
 | Flieg frei. Isoliert. Festes Ziel, freier Weg. Wie finden sich Fremde am Bahnhof? Eine Rückgabe. | One fresh session. At most one exact return to it. Report any unmet requirement. |
 | Das interessiert mich. | No elaboration, forwarding or new round. |

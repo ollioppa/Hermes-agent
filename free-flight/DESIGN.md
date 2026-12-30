@@ -1,4 +1,4 @@
-# Free Flight 3.6.0
+# Free Flight 3.6.1
 
 ## Decision
 
@@ -67,7 +67,7 @@ There is no background process.
 - A stop or a switch to execution cancels pending exploration and review.
   A short factual detour alone keeps the invitation active.
 
-## When does the explorer first see “Nicht glätten”?
+## When does the explorer first see “Claim vs. Evidence”?
 
 This setting controls a single delivery per explorer. The phase numbers
 refer to delivery times, independent of the four possibilities above.
@@ -81,7 +81,7 @@ and every self-return keep their original wording.
 | Phase 2 | Immediately before the first exact self-return | The entire first turn |
 | Phase 3 | In a separate check by the original author | All exploration and interview turns |
 
-“Mit Nicht glätten” alone selects Phase 2. A topic or a number alone
+“Mit Claim vs. Evidence” and the German alias “mit Nicht glätten” select Phase 2 by default. A topic or a number alone
 cannot activate it. With zero returns, omit Phase 2 or clarify an explicit
 conflict. Never increase a limit. If a stop prevents delivery, report it.
 Do not move a missed delivery to another phase.
@@ -125,7 +125,7 @@ belong in the distribution.
 - [nicht_glaetten.py](scripts/nicht_glaetten.py) builds a separate context
   item from the installed method. It returns an empty list at inactive events
   without reading resources. The host tracks delivery across resumes. The
-  helper neither starts turns nor stores state. The optional [Nicht glätten 2.0](../nicht-glaetten/DESIGN.md)
+  helper neither starts turns nor stores state. The optional [Claim vs. Evidence 2.0](../claim-vs-evidence/DESIGN.md)
   installs separately. Include its marked core and evidence protocol. Append
   the finance module only for financial analysis, the forecast module only
   for predictions or their review, or both for a financial forecast. Exclude

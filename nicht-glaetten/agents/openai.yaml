@@ -1,6 +1,0 @@
-interface:
-  display_name: "Nicht glätten"
-  short_description: "Befunde bewahren und Schlussfolgerungen prüfen"
-  default_prompt: "Prüfe die letzte These mit $nicht-glaetten. Welche Befunde tragen das Urteil und welche Gegenprobe könnte es ändern?"
-policy:
-  allow_implicit_invocation: true

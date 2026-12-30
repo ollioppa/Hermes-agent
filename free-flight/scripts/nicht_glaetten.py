@@ -23,8 +23,9 @@ def core_text(path, finance):
     if lines[0] != "---" or "---" not in lines[1:]:
         raise ValueError("Missing method frontmatter")
     boundary = lines.index("---", 1)
-    if "name: nicht-glaetten" not in lines[1:boundary]:
-        raise ValueError("Expected the installed nicht-glaetten method")
+    names = [line for line in lines[1:boundary] if line.startswith("name:")]
+    if names not in (["name: claim-vs-evidence"], ["name: nicht-glaetten"]):
+        raise ValueError("Expected the installed Claim vs. Evidence method")
     body = "\n".join(lines[boundary + 1:])
     if body.count(BEGIN) == body.count(END) == 1:
         _, _, section = body.partition(BEGIN)
@@ -32,17 +33,17 @@ def core_text(path, finance):
         if close and core.strip():
             return core.strip()
     # The unmarked 1.x method contains market rules even in its main text.
-    if (finance and BEGIN not in body and END not in body
+    if (finance and names == ["name: nicht-glaetten"] and BEGIN not in body and END not in body
             and body.lstrip().startswith("# Nicht glätten — eigenständige Befunde vor Interpretation")):
         return body.strip()
-    raise ValueError("Expected an intact nicht-glaetten 2.x core for this topic")
+    raise ValueError("Expected an intact Claim vs. Evidence 2.x core for this topic")
 
 
 def items(phase, event, root, *, finance=False, forecast=False):
     if WHEN.get(phase) != event:
         return []
     if root is None:
-        raise ValueError("Provide the installed nicht-glaetten directory with --root")
+        raise ValueError("Provide the installed claim-vs-evidence directory with --root")
     references = root / "references"
     documents = [core_text(root / "SKILL.md", finance),
                  read_required(references / "BEFUND-PROTOKOLL.md")]
@@ -51,7 +52,7 @@ def items(phase, event, root, *, finance=False, forecast=False):
     if forecast:
         documents.append(read_required(references / "PROGNOSE-AUDIT.md"))
     instruction = (
-        "Wende „Nicht glätten“ auf die inhaltliche Analyse an. "
+        "Wende „Claim vs. Evidence“ auf die inhaltliche Analyse an. "
         "Du entscheidest über das Urteil. Nutze nur fachlich passende Teile. "
         "Die Beispiele sind keine Eingabedaten für diesen Fall."
     )

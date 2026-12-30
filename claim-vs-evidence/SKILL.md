@@ -1,10 +1,10 @@
 ---
-name: nicht-glaetten
-description: "Nicht glätten – widersprüchliche Befunde und Thesen prüfen. Use for explicit Nicht glätten, nicht glaetten, Keine Glättung or unglättet requests, audits of mixed evidence or forecasts, and substantive market, macro, BTC or MSTR analysis. Skip quotes, negations and unrelated uses."
+name: claim-vs-evidence
+description: "Check claims against conflicting evidence and alternatives. Use for Claim vs. Evidence, Nicht glätten, nicht glaetten, Keine Glättung or unglättet requests, audits of mixed evidence or forecasts, and substantive market, macro, BTC or MSTR analysis. Skip quotes, negations and unrelated uses."
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
-# Nicht glätten
+# Claim vs. Evidence
 
 Prüfe die gestellte Frage oder bei einem kurzen Aufruf die letzte relevante
 Aussage. Antworte in der Sprache des Nutzers. Verwende die Methode bei
@@ -74,7 +74,7 @@ hat sich der Maßstab verschoben? Korrigiere das vor der Ausgabe.
   Entwicklung der Methode. Im normalen Einsatz bleiben sie ungelesen.
 
 Nutze verfügbare lokale Ressourcen oder in Hermes bei Bedarf
-`skill_view(name="nicht-glaetten", path="references/BEFUND-PROTOKOLL.md")`
+`skill_view(name="claim-vs-evidence", path="references/BEFUND-PROTOKOLL.md")`
 mit dem passenden relativen Pfad. Fehlt Material, arbeite im belegbaren
 Umfang weiter und benenne die betroffene Grenze. Keine automatische
 Überwachung, dauerhafte Speicherung oder unabhängige Zweitprüfung behaupten.
