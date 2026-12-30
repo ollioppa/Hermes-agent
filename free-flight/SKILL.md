@@ -2,7 +2,7 @@
 name: free-flight
 description: "Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
 metadata:
-  version: "3.5.0"
+  version: "3.6.1"
 ---
 
 # Free Flight
@@ -47,7 +47,7 @@ grants no additional permission to act.
 | Freedom | Open · fixed aim, free path · own limits | Open |
 | Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | Up to 5 each |
 | Model | Host default · currently selectable models for this route | Host default |
-| Nicht glätten · solo and team | Aus · Phase 1 ab Erstantwort · Phase 2 ab erster Rückgabe · Phase 3 separate Prüfung nach Interview | Aus |
+| Claim vs. Evidence · solo and team | Aus · Phase 1 ab Erstantwort · Phase 2 ab erster Rückgabe · Phase 3 separate Prüfung nach Interview | Aus |
 
 Apply explicit choices first. “Standard” uses the remaining direct defaults.
 Zero skips only the returns. It keeps the isolated start.
@@ -70,13 +70,15 @@ verbatim and add this overriding limit in the user's language.
 ### Optional method
 
 Offer the fourth setting with **mit Auswahl**. Keep **Aus** first. A direct
-**mit Nicht glätten** selects Phase 2, unless the user specifies the timing.
-Accept equivalent wording and `nicht glaetten`. A topic, a phase number
+**mit Claim vs. Evidence** selects Phase 2, unless the user specifies the timing.
+Accept "with Claim vs. Evidence", "mit Nicht glätten", "nicht glaetten"
+and equivalent wording. A topic, a phase number
 alone or a quoted phrase does not opt in. Keep this setting per flight.
 Leave ordinary flights unchanged, including isolated market questions.
 
-For an opt-in follow [Nicht glätten](references/nicht-glaetten.md) before
-launch. Phase 2 needs at least one return. Omit it for a known zero. Resolve
+For an opt-in follow [Claim vs. Evidence](references/nicht-glaetten.md) before
+launch. Send only the applicable modules. Never send test cases.
+Phase 2 needs at least one return. Omit it for a known zero. Resolve
 an explicit conflict before starting. Never add a return. Phase 3 includes
 the interview unless declined, then one separate check by the same author.
 Keep method instructions out of the invitation and every verbatim return.

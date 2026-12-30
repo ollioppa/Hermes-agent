@@ -44,10 +44,12 @@ class TestFlightDefaults(unittest.TestCase):
 class TestOptionalMethod(unittest.TestCase):
     def test_explicit_opt_in(self):
         skill = (SCRIPT.parents[1] / "SKILL.md").read_text(encoding="utf-8")
-        row, = [line for line in skill.splitlines() if line.startswith("| Nicht glätten")]
+        row, = [line for line in skill.splitlines() if line.startswith("| Claim vs. Evidence")]
         self.assertEqual(row.split("|")[-2].strip(), "Aus")
-        self.assertIn("**mit Nicht glätten** selects Phase 2", skill)
+        self.assertIn("**mit Claim vs. Evidence** selects Phase 2", skill)
         self.assertIn("Never add a return", skill)
+        self.assertIn("mit Nicht glätten", skill)
+        self.assertIn("mit Claim vs. Evidence", skill)
 
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -55,7 +57,8 @@ class TestOptionalMethod(unittest.TestCase):
         self.root = Path(directory.name)
         (self.root / "references").mkdir()
         self.entry = self.root / "SKILL.md"
-        self.entry.write_text("---\nname: nicht-glaetten\n---\nTest", encoding="utf-8")
+        self.entry.write_text("---\nname: claim-vs-evidence\n---\nRouting\n"
+                              "<!-- BEGIN CORE -->\nTest\n<!-- END CORE -->\nCatalog", encoding="utf-8")
         for name in ("BEFUND-PROTOKOLL", "FINANZ-MAKRO", "PROGNOSE-AUDIT", "REGRESSION"):
             (self.root / "references" / (name + ".md")).write_text(name, encoding="utf-8")
 
@@ -72,6 +75,36 @@ class TestOptionalMethod(unittest.TestCase):
                     block, = message["content"]
                     self.assertEqual(block["type"], "input_text")
                     self.assertIn("BEFUND-PROTOKOLL", block["text"])
+                    self.assertNotIn("FINANZ-MAKRO", block["text"])
+
+    def test_select_only_applicable_modules(self):
+        from nicht_glaetten import items
+        for finance in (False, True):
+            for forecast in (False, True):
+                result, = items(2, "first-return", self.root, finance=finance, forecast=forecast)
+                text = result["content"][0]["text"]
+                self.assertIn("Test", text)
+                for marker in ("Routing", "Catalog", "REGRESSION"):
+                    self.assertNotIn(marker, text)
+                self.assertEqual("FINANZ-MAKRO" in text, finance)
+                self.assertEqual("PROGNOSE-AUDIT" in text, forecast)
+
+    def test_unselected_resources_are_optional(self):
+        from nicht_glaetten import items
+        for name in ("REGRESSION", "FINANZ-MAKRO", "PROGNOSE-AUDIT"):
+            (self.root / "references" / (name + ".md")).unlink()
+        self.assertTrue(items(1, "start", self.root))
+        with self.assertRaises(FileNotFoundError):
+            items(1, "start", self.root, finance=True)
+        with self.assertRaises(FileNotFoundError):
+            items(3, "audit", self.root, forecast=True)
+
+    def test_refuse_damaged_core_or_legacy_on_general_topics(self):
+        from nicht_glaetten import items
+        for body in ("Legacy", "<!-- BEGIN CORE -->", "<!-- BEGIN CORE --><!-- END CORE -->"):
+            self.entry.write_text("---\nname: claim-vs-evidence\n---\n" + body, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                items(1, "start", self.root)
 
     def test_invalid_dependency_yields_no_partial_output(self):
         helper = SCRIPT.with_name("nicht_glaetten.py")

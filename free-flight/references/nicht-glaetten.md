@@ -1,4 +1,4 @@
-# Optional „Nicht glätten“
+# Optional „Claim vs. Evidence“
 
 Treat this as a timing choice for a new flight. Use the same setting for
 each explorer unless the user assigns variants. Keep controls as assigned.
@@ -6,20 +6,41 @@ The method concerns the analysis, never the interview or which idea to pursue.
 
 ## Setup
 
-In the existing grouped menu ask **Ab wann soll „Nicht glätten“ gelten?**
+In the existing grouped menu ask **Ab wann soll „Claim vs. Evidence“ gelten?**
 Offer Aus (Standard), Phase 1 (ab der ersten Antwort), Phase 2 (ab der
 ersten Rückgabe), Phase 3 (Interview und anschließende Prüfung).
 Honor explicit timing and interview opt-outs. A direct “Fliegt frei mit
-Nicht glätten ab Phase 1” starts without the menu. Strip routing choices
+Claim vs. Evidence ab Phase 1” starts without the menu. Strip routing choices
 from the handoff while preserving the original question verbatim.
 
 With Aus do nothing. Never let a host-side market trigger preload the method
-in an isolated session. For an opt-in resolve the installed `nicht-glaetten`
+in an isolated session. For an opt-in resolve the installed `claim-vs-evidence`
 method and its applicable references on the host. Keep one version for the whole flight. Check
 delivery support before launch. If unavailable, explain the missing dependency and clarify
 the affected choice. Never silently change timing, replace the method or
-copy a previous market case. For non-market tasks apply only the general
-evidence rules and relevant references. Keep examples separate from evidence.
+copy a previous market case. For general questions use the universal 2.x method.
+The German phrase “mit Nicht glätten” is an alias for the same choice.
+Use an existing `nicht-glaetten` installation only if the new one is absent.
+Never load both. The old 1.x entry contains market instructions in its core. Use that legacy
+entry only for a financial question, or explain that 2.x is required.
+
+## Select content independently of timing
+
+Classify the actual analytical question on the host. A passing keyword does
+not select a module. Use the same selection throughout a comparison unless
+the user requests a difference. Never describe the selection to an explorer
+before the agreed time. Never chain the two slash commands at launch.
+
+- Base delivery uses only the text between `<!-- BEGIN CORE -->` and
+  `<!-- END CORE -->` in the installed method's SKILL.md, followed by
+  `references/BEFUND-PROTOKOLL.md`. Leave out the catalog and frontmatter.
+- For substantive finance or macro analysis append `references/FINANZ-MAKRO.md`
+  using `--finance`. The recognized legacy financial entry uses its body.
+- For a requested forecast or a retrospective forecast check append
+  `references/PROGNOSE-AUDIT.md` using `--forecast`. Combine both flags
+  for a financial forecast. A past observation alone needs no forecast.
+- Never send `REGRESSION.md`, test cases, other examples or unrelated modules.
+  Missing selected resources block this delivery. Unselected ones are optional.
 
 ## Delivery per session
 
@@ -38,7 +59,7 @@ Keep a record of actual delivery per session to avoid repeats on resume.
 For the Codex CLI use the app server's separate context delivery. With
 the installed method directory on the host, get the JSON items using
 `python3 scripts/nicht_glaetten.py --phase 2 --at first-return --root PATH`.
-Use the selected phase and actual event (`start`, `first-return`,
+Append the applicable flags above. Use the selected phase and actual event (`start`, `first-return`,
 `later-return`, `interview`, `audit`). Empty array means no delivery.
 For a nonempty array call `thread/inject_items` on that same, idle thread
 with its private threadId and these items. Await success, then start the

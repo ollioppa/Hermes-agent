@@ -1,0 +1,6 @@
+interface:
+  display_name: "Claim vs. Evidence"
+  short_description: "Check what the evidence supports or rules out"
+  default_prompt: "Use $claim-vs-evidence to check my claim. What holds up, and which comparison could change the conclusion?"
+policy:
+  allow_implicit_invocation: true

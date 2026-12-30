@@ -15,7 +15,7 @@ details{padding:14px 0}#settings details{border-bottom:1px solid #d5dad9}#settin
 @media(max-width:480px){body{font-size:17px}main{padding-top:26px}svg{margin:17px 0}}
 </style></head>
 
-<body><main id="top"><small>FREE FLIGHT　 /　 3.5.0</small>
+<body><main id="top"><small>FREE FLIGHT　 /　 3.6.1</small>
 <h1>Who chose the question?</h1>
 <p>Ask two people where to put more chairs and you may get two seating plans. Ask what makes a library welcoming and someone may notice the visitors who turn around at the door.</p>
 <p>Say <strong>Flieg frei</strong> for one isolated Codex CLI explorer or <strong>Fliegt frei</strong> for two independent explorers. Add <a href="#settings"><strong>mit Auswahl</strong></a> to choose the settings.</p>
@@ -42,7 +42,7 @@ details{padding:14px 0}#settings details{border-bottom:1px solid #d5dad9}#settin
 name: free-flight
 description: "Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
 metadata:
-  version: "3.5.0"
+  version: "3.6.1"
 ---
 
 # Free Flight
@@ -87,7 +87,7 @@ grants no additional permission to act.
 | Freedom | Open · fixed aim, free path · own limits | Open |
 | Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | Up to 5 each |
 | Model | Host default · currently selectable models for this route | Host default |
-| Nicht glätten · solo and team | Aus · Phase 1 ab Erstantwort · Phase 2 ab erster Rückgabe · Phase 3 separate Prüfung nach Interview | Aus |
+| Claim vs. Evidence · solo and team | Aus · Phase 1 ab Erstantwort · Phase 2 ab erster Rückgabe · Phase 3 separate Prüfung nach Interview | Aus |
 
 Apply explicit choices first. “Standard” uses the remaining direct defaults.
 Zero skips only the returns. It keeps the isolated start.
@@ -110,13 +110,15 @@ verbatim and add this overriding limit in the user's language.
 ### Optional method
 
 Offer the fourth setting with **mit Auswahl**. Keep **Aus** first. A direct
-**mit Nicht glätten** selects Phase 2, unless the user specifies the timing.
-Accept equivalent wording and `nicht glaetten`. A topic, a phase number
+**mit Claim vs. Evidence** selects Phase 2, unless the user specifies the timing.
+Accept "with Claim vs. Evidence", "mit Nicht glätten", "nicht glaetten"
+and equivalent wording. A topic, a phase number
 alone or a quoted phrase does not opt in. Keep this setting per flight.
 Leave ordinary flights unchanged, including isolated market questions.
 
-For an opt-in follow [Nicht glätten](references/nicht-glaetten.md) before
-launch. Phase 2 needs at least one return. Omit it for a known zero. Resolve
+For an opt-in follow [Claim vs. Evidence](references/nicht-glaetten.md) before
+launch. Send only the applicable modules. Never send test cases.
+Phase 2 needs at least one return. Omit it for a known zero. Resolve
 an explicit conflict before starting. Never add a return. Phase 3 includes
 the interview unless declined, then one separate check by the same author.
 Keep method instructions out of the invitation and every verbatim return.
@@ -249,11 +251,11 @@ HTML. Each item has a positive integer `conversation`, `kind` (`message`,
 <details><summary>How free is the flight?</summary><p>An open flight can leave the question. A fixed aim keeps it in view even across detours. You can set your own limits. No conclusion is required.</p></details>
 <details><summary>What counts as a round?</summary><p>Each return sends the explorer’s last completed answer back word for word. The default allows up to five per explorer. Choose zero to keep only the isolated first turn, or set your own limit.</p></details>
 <details><summary>Which model will be used?</summary><p>Choose from what the host can actually launch. With only one option there is no model question. If a requested model is unavailable, the host checks with you before switching.</p></details>
-<details><summary>When should “Nicht glätten” apply?</summary>
+<details><summary>When should “Claim vs. Evidence” apply?</summary>
 <p><strong>Aus</strong> is the default for solo and team flights, even on market topics. The optional method keeps individual findings visible in the conclusion.</p>
 <p><strong>Phase 1</strong> starts before the first answer. <strong>Phase 2</strong> keeps the opening free and supplies the method separately just before the first exact return. It requires at least one return.</p>
 <p><strong>Phase 3</strong> keeps exploration and the interview free. Each author then checks their own contribution separately. You can decline the interview.</p>
-<p>Try <strong>Flieg frei mit Nicht glätten ab Phase 3.</strong> Without a phase, “mit Nicht glätten” selects Phase 2. The method is a separate dependency. The host needs it and a way to insert context without starting a turn. If either is missing, it pauses and explains why.</p></details>
+<p>Try <strong>Flieg frei mit Claim vs. Evidence ab Phase 3.</strong> Without a phase, “mit Claim vs. Evidence” selects Phase 2. The <a href="https://github.com/ollioppa/Hermes-agent/blob/main/claim-vs-evidence/README.md#install-in-hermes">optional method</a> installs separately. Only relevant modules are included. Development cases stay out. The host needs it and a way to insert context without starting a turn. If either is missing, it pauses and explains why.</p></details>
 <p>Answer freely. “Standard” accepts the remaining defaults. Cancel to leave before any flight begins. You can also specify everything up front.</p>
 <article><p><strong>Flieg frei. Festes Ziel, freier Weg. Was macht eine Bibliothek einladend? Bis zu drei Rückgaben, Standardmodell.</strong></p></article>
 <p>That gives one explorer up to four turns including the start. Isolation, model choice and exact returns need host support. If a requirement cannot be met, the host explains and pauses. You can explicitly choose <strong>Flieg frei hier im Chat</strong> to keep the current context without automatic returns.</p></section>
