@@ -2,7 +2,7 @@
 name: free-flight
 description: "Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
 metadata:
-  version: "3.4.0"
+  version: "3.4.1"
 ---
 
 # Free Flight
@@ -30,12 +30,12 @@ grants no additional permission to act.
 
 ## Start
 
-- **Flieg frei / Fliege frei / Fly free** or unqualified invitation: explore
-  here using the invitation. Explicit solo pauses the team. For isolated solo,
-  a separate model or self-returns, use one suitable resumable explorer.
-  Resume that explorer on follow-up. Never silently replace a direct chat.
+- **Flieg frei / Fliege frei / Fly free** or unqualified invitation: start
+  one isolated Codex CLI explorer. Explicit solo pauses the team. Explore
+  in this chat only on explicit request, without automatic self-returns.
 - **Fliegt frei** or explicit team: keep existing participants, even one.
-  Otherwise start two unnamed independent conversations. Never simulate agents.
+  Otherwise start two independent isolated explorers, preferably via CLI.
+- Resume the same sessions on follow-up. Never simulate agents.
 - Start directly unless asked for settings (e.g. **Flieg frei mit Auswahl** or
   **Fliegt frei mit Auswahl**). Ask only for unset choices in one turn.
   Use a grouped choice tool if available, otherwise a short chat prompt.
@@ -45,12 +45,13 @@ grants no additional permission to act.
 | Setting | Offer in the user's language | Direct default |
 | --- | --- | --- |
 | Freedom | Open · fixed aim, free path · own limits | Open |
-| Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | 0 |
+| Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | Up to 5 each |
 | Model | Host default · currently selectable models for this route | Host default |
 
-Apply explicit choices first. Accept “Standard” for remaining defaults.
+Apply explicit choices first. “Standard” uses the remaining direct defaults.
+Zero skips only the returns. It keeps the isolated start.
 Keep settings for this flight. Never reopen the menu on a simple follow-up.
-For model choices check actual host capabilities first, e.g. list_agent_models.
+Check the actual route’s model list first (CLI catalog for CLI sessions).
 If only the default is possible, say so and omit that question. Bind selected
 model and requested effort at launch. Report any verification gap. Never
 prompt an explorer to impersonate a model. Resolve unavailable choices or
@@ -74,15 +75,14 @@ chat history, personal and project instructions, sibling files and retrieval
 of withheld material. Check actual inputs and shared access. A fresh chat
 alone cannot guarantee isolation. Never claim more separation than verified.
 
-Use native isolated delegation where supported (e.g. `fork_turns="none"`).
-For Codex CLI isolation use a separate writable `CODEX_HOME` per explorer,
-authorized authentication, a neutral home, no project docs or memories and
-only necessary tools. Verify an empty thread and resume by exact ID. In Hermes
-use `delegate_task` with the aim as goal and remaining handoff in context,
-then continue the same child by ID. Batch independently within capacity.
-If required isolation, model or exact returns are unavailable, explain and
-pause that route. Otherwise disclose unavailable delegation and explore solo
-only within allowed context. Never pretend to forget or pass restricted data.
+For CLI use a separate writable `CODEX_HOME` per explorer, authorized
+authentication, a neutral home, no project docs or memories and only
+necessary tools. Verify an empty thread and resume by exact ID. For teams,
+isolated native delegation can also work (e.g. `fork_turns="none"`).
+In Hermes use `delegate_task` with the aim as goal and remaining handoff in
+context, then continue the same child by ID. Batch within capacity.
+If the route, isolation, model or exact returns are unavailable, explain and
+pause that route. Never silently fall back to this chat.
 
 Send each explorer the following line and the complete marked invitation
 verbatim (except A). Print both with `python3 scripts/chance.py handoff`
@@ -100,14 +100,15 @@ Exploration and development can alternate or stop anywhere. A thought may
 stand, change, be defended, dropped or revisited. A visible contribution can
 precede completion. Never demand novelty, revision, defense or a conclusion.
 
-- **Self-return** only on request. Count N rounds as up to N extra turns
-  per selected explorer after the start, unless the user specifies a total.
-  Require a finite limit. Never refill it on follow-up. Return only that
-  explorer's latest completed answer verbatim as the next user message
-  in its own session. No prefix, question, reminder, sibling text, interim
-  update or new impulse. Check session, text and remaining budget before
-  each return. Stop on refusal, clear wish to finish, empty or incomplete
-  reply, lost context or a changed instruction. Never echo a stop.
+- **Self-returns** run automatically after a new start, one at a time,
+  up to the limit per explorer. No further user prompt is needed. Count
+  extra turns unless a total was specified. Never refill on follow-up.
+  Use a finite limit. Send only the explorer's latest completed answer
+  verbatim as the next user message in its own session. No prefix, question,
+  reminder, sibling text, interim update or new impulse. Before each return
+  verify session, text and remaining budget. Stop that explorer on refusal,
+  clear wish to finish, empty or incomplete reply or lost context. Respect
+  changed instructions immediately. Never echo a stop.
   Report actual counts and gaps. No automatic restart or background loop.
 - **Selection** alone (“Das interessiert mich”) belongs to the user. Acknowledge
   it briefly in context. It may connect contributions, revive a discarded

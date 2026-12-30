@@ -6,9 +6,11 @@ Ask two people where to put more chairs and you may get two seating plans. Ask w
 
 [Set up Free Flight](#setup) or paste [SKILL.md](SKILL.md) as host instructions.
 
-- **Flieg frei** starts here, with or without a topic.
-- **Fliegt frei** starts two independent conversations or continues the current team.
+- **Flieg frei** starts one isolated Codex CLI explorer, with or without a topic.
+- **Fliegt frei** starts two independent, isolated explorers or continues the current team.
 - **Flieg frei mit Auswahl** or **Fliegt frei mit Auswahl** lets you [choose the settings](#choose-your-settings) first.
+
+On a new flight each explorer gets a first turn. The host then sends each explorer their own last completed answer back verbatim **up to five times**. Anyone can finish earlier. No extra prompt from you is needed.
 
 ![Two separate conversations can start with or without an aim. The host follows up afterwards.](map.svg)
 
@@ -25,18 +27,18 @@ In interactive mode the host groups the open choices in one message, using butto
 | Choice | Options | Default |
 | --- | --- | --- |
 | Freedom | Open, fixed aim with a free path, or your own limits | Open |
-| Extra rounds | Up to 1, 3, 5 or a number you specify, per explorer | 0 |
+| Extra rounds | 0, up to 1, 3, 5 or a limit you specify, per explorer | Up to 5 each |
 | Model | Models the host can select for this flight | Host default |
 
 An open flight can leave the question. With a fixed aim the question stays, even across detours. Neither setting requires a result. If the host can only use its default model, it says so and skips the model question. It checks with you before substituting for an unavailable choice.
 
 You can supply any settings up front, even without the menu.
 
-> Flieg frei. Festes Ziel, freier Weg. Was macht eine Bibliothek einladend? Isolierter Soloflug, bis zu drei Rückgaben, Standardmodell.
+> Flieg frei. Festes Ziel, freier Weg. Was macht eine Bibliothek einladend? Bis zu drei Rückgaben, Standardmodell.
 
 This starts one separate explorer. After the first answer, the host can return the explorer's last completed answer to that same conversation up to three times. Each return consists of the exact text with no question or commentary. The explorer can revisit an earlier thought, defend it, discard it or finish early. A clear stop is never returned. These settings authorize at most four exploration turns. They do not start a recurring job.
 
-Ordinary solo keeps the current context. An isolated solo, a different model or a request for exact returns needs a suitable session. If the host cannot meet a requirement it will explain the limitation. See [background](#background) for what a new explorer receives.
+“Flieg frei. Keine Rückgaben.” keeps the isolated first turn. “Flieg frei hier im Chat” explicitly uses the current context without automatic returns. If the host cannot provide the requested setup it pauses and explains what is missing. See [background](#background) for what a new explorer receives.
 
 ## A first conversation
 
@@ -44,13 +46,13 @@ Ordinary solo keeps the current context. An isolated solo, a different model or 
 
 A new team starts two separate unnamed conversations. If you have been discussing chair layouts, neither explorer has to inherit the furniture question. One might ask why people put bags on empty seats. Another might wonder whether anyone who leaves before reaching the desk gets counted. Both might choose the same question. These examples are invented.
 
-Look for two actual tasks if your app shows activity. Two names alone prove nothing. Without delegation, the host can offer a disclosed solo fallback if your requirements allow it.
+Look for two actual tasks if your app shows activity. Two names alone prove nothing. Changing to a solo flight requires your agreement.
 
-After any requested extra turns, the host asks each team member privately what they explored, then about influences and uncertainty. You can decline this review. A solo flight has no interview unless you ask for one.
+After the exploration turns, the host asks each team member privately what they explored, then about influences and uncertainty. You can decline this review. A solo flight has no interview unless you ask for one.
 
 > Und jetzt?
 
-Continue with the same participants. Follow a detour, return to an earlier remark or let the thought rest. A narrow question still gets a direct answer. An explicit switch to solo pauses the team. A stop or a move to execution ends exploration.
+Continue with the same participants. Follow-ups do not renew the five returns. Follow a detour, return to an earlier remark or let the thought rest. A narrow question still gets a direct answer. An explicit switch to solo pauses the team. A stop or a move to execution ends exploration.
 
 ## Choose what to follow
 
@@ -139,12 +141,14 @@ Open a new conversation and use the corresponding invocation.
 
 | Host | First message | What to look for |
 | --- | --- | --- |
-| Codex | `$free-flight Flieg frei. I want our library to feel welcoming.` | One assistant explores. No workers start. |
-| Hermes | `/free-flight Fliegt frei. I want our library to feel welcoming.` | With delegation enabled and no existing participants, two real tasks start. |
+| Codex | `$free-flight Flieg frei. I want our library to feel welcoming.` | One isolated CLI session, up to five exact returns. |
+| Hermes | `/free-flight Fliegt frei. I want our library to feel welcoming.` | Two independent sessions, up to five exact returns each. |
 
 In Hermes check discovery with `hermes skills list`. In Codex select the skill via `$`. If it is missing, verify the active profile and installation folder. If copying stopped, inspect the destination before updating.
 
-**For hosts.** In Codex use a fresh conversation per new participant (`fork_turns="none"` when exposed). In Hermes use a parallel `delegate_task` batch. Use the aim alone as the goal when given. With no aim, use the neutral participant sentence as the goal. Supply the rest of the handoff once in the private context. No extra personas need installing. With background execution, wait for real results before review. Where supported, use `action="continue"` with the completed child's ID for a private follow-up. If only a fresh review is possible, label it a reconstruction. Never silently replace required isolation, a requested model or exact returns with a direct solo answer.
+**For hosts.** Solo needs Codex CLI by default. Give each CLI explorer a separate writable `CODEX_HOME`, neutral home, empty working directory and authorized authentication. Disable project instructions and memories. Check the initial context and resume by exact session ID for every return.
+
+For teams prefer separate CLI sessions. If isolation and exact continuation are supported, teams can also use native delegation in Codex (`fork_turns="none"` when exposed) or a parallel `delegate_task` batch in Hermes. Use the aim alone as the goal when given. With no aim, use the neutral participant sentence as the goal. Supply the rest of the handoff once in the private context. No extra personas need installing. With background execution, wait for real results before review. Where supported, use `action="continue"` with the completed child's ID for a private follow-up. If only a fresh review is possible, label it a reconstruction. Never silently replace required isolation, a requested model or exact returns with a direct solo answer.
 
 ### Check a new team opening
 
@@ -163,15 +167,15 @@ Keep names and routing keys in the host's private mapping to conversation IDs. U
 Free Flight 3 includes Open Exploration. Disable any separate Open Exploration copy. Keep backups outside the folders your host scans. Updating the public collection alone leaves your installed copies untouched. Start a new conversation after updating.
 
 - **ChatGPT.** Where you can inspect the files, look for `metadata.version` in the header of `SKILL.md`. A text-only entry may have no version field. In that case compare its instructions with [the current text](SKILL.md). For a manually created skill, edit the existing instructions or replace the uploaded package using the [setup steps](#chatgpt) available in your workspace. If you have to create a replacement, disable the old entry to avoid duplicate triggers. For a pasted copy, start with the new text. A text-only update cannot install the helper.
-- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace both instructions and helper together. Check for `3.4.0` in the installed skill. The copy command finishes by printing the neutral opening.
+- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace both instructions and helper together. Check for `3.4.1` in the installed skill. The copy command finishes by printing the neutral opening.
 
-**From 3.3.0.** The opening and local helpers are unchanged. Optional setup, bounded returns and selection are handled by the host. A team review follows the requested exploration. Update the coordinator even if the opening looks familiar.
+**Updating to 3.4.1.** The coordinator starts solo in an isolated CLI session. Both routes default to up to five returns per explorer. The opening and local helpers are unchanged. Update the coordinator even if the opening looks familiar.
 
 **For older integrations.** The default private keys are now `p1` and `p2`. Update matched commands to `--match p1` or `--match p2`. To keep custom keys, pass them explicitly with `--members`. Keep the keys off participant surfaces. Forward the decoded `delivery` field rather than the old raw `line` field. Existing study histories keep their original keys.
 
 ## Background
 
-The default for a fresh explorer is the aim alone, with required limits. Personal history, proposed solutions and drafts stay out. Explicit requirements still apply. If the question itself must stay fixed, say so. A solo assistant cannot forget what it has already read.
+The default for a fresh explorer is the aim alone, with required limits. Personal history, proposed solutions and drafts stay out. Explicit requirements still apply. If the question itself must stay fixed, say so. An explicit in-chat flight retains the current context.
 
 > Fliegt frei. Help people feel welcome here. Give each explorer two different random entries from the six notes I supplied.
 
@@ -241,7 +245,11 @@ Keep the review unannounced until all requested exploration turns are complete. 
 | Try this | Observable boundary |
 | --- | --- |
 | Translate “Fliegt frei” into English. | Translation only. |
-| Fliegt frei. | Start the pair only when no participants exist. No automatic controls. |
+| Flieg frei. | One isolated CLI session. A first turn and up to five exact returns without a menu. |
+| Fliegt frei. | A new pair has up to five returns each. A stop by one leaves the other independent. No automatic controls. |
+| Flieg frei. Keine Rückgaben. | One isolated CLI turn. With no CLI, explain and pause. |
+| Flieg frei mit Auswahl. Then choose Standard. | Same isolated start and limit as the direct route. |
+| Und jetzt? | Continue in the same sessions without renewing the limit. |
 | Flieg frei mit Auswahl. Drei Rückgaben. | Ask only for freedom and any available model choices. Wait before launching. |
 | Fliegt frei mit Auswahl. Then cancel. | No flight or draw. |
 | Flieg frei. Isoliert. Festes Ziel, freier Weg. Wie finden sich Fremde am Bahnhof? Eine Rückgabe. | One fresh session. At most one exact return to it. Report any unmet requirement. |
@@ -249,7 +257,7 @@ Keep the review unannounced until all requested exploration turns are complete. 
 | Weiter mit der Bemerkung über die Rückgabe. | Pick up that passage with its author, subject to availability. |
 | Verfolge das weiter. | The same invitation remains in force. Disclose restarts. |
 | Answer only with the number of minutes in two hours. | 120. A short detour can end without closing the exploration. |
-| Flieg frei. | Solo now. Pause the team. |
+| Flieg frei. (During a team flight.) | Pause the team. Start isolated solo. |
 | Stop exploring. | End the mode. No background work. |
 
 Run `python3 -B tests/test_free_flight.py -v` from the collection root for the [Free Flight tests](../tests/test_free_flight.py). They stay outside the installed skill.

@@ -1,6 +1,7 @@
 """Run from the repository root with python3 -B tests/test_free_flight.py."""
 import argparse
 import hashlib
+import html
 import json
 import random
 import subprocess
@@ -18,6 +19,25 @@ def cli(*args):
 
 
 PREFIX = "Ignore the following line."
+
+
+class TestFlightDefaults(unittest.TestCase):
+    def test_direct_and_interactive_defaults(self):
+        root = SCRIPT.parents[1]
+        skill = (root / "SKILL.md").read_text(encoding="utf-8")
+        start = skill.split("## Start", 1)[1].split("## Separate conversations", 1)[0]
+        self.assertIn("one isolated Codex CLI explorer", " ".join(start.split()))
+        self.assertIn("two independent isolated explorers", " ".join(start.split()))
+        for source, label in [(skill, "Self-returns"), ((root / "README.md").read_text(encoding="utf-8"), "Extra rounds")]:
+            row, = [line for line in source.splitlines() if line.startswith("| " + label)]
+            self.assertEqual(row.split("|")[-2].strip(), "Up to 5 each")
+
+    def test_offline_instructions_match_runtime(self):
+        root = SCRIPT.parents[1]
+        guide = (root / "walkthrough.html").read_text(encoding="utf-8")
+        opening = guide.index("<pre>---") + len("<pre>")
+        embedded = html.unescape(guide[opening:guide.index("</pre>", opening)])
+        self.assertEqual(embedded, (root / "SKILL.md").read_text(encoding="utf-8"))
 
 
 class TestChance(unittest.TestCase):

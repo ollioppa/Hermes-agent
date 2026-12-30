@@ -1,4 +1,4 @@
-# Free Flight 3.4.0
+# Free Flight 3.4.1
 
 ## Decision
 
@@ -32,11 +32,12 @@ Even a valued solution can stay behind. A summary cannot restore a session.
 
 ## Who starts the next turn?
 
-An ordinary solo request stays in the current chat. It inherits what that
-chat already knows. Isolated solo uses one independent conversation. A new
-team uses two by default. Keep active participants across follow-ups and
-respect explicit changes. If a necessary capability is missing, disclose
-the boundary before changing the requested route.
+A new solo flight starts one isolated Codex CLI session. A new team starts
+two independent isolated sessions, preferably via CLI. The host can see the
+current chat. Explorers receive only the agreed handoff. Check the actual
+context and access for each session. If the route is unavailable, pause
+and explain. Direct exploration in the current chat requires explicit
+consent and has no automatic returns. Resume existing sessions on follow-up.
 
 The optional setup in [Start](SKILL.md#start) resolves freedom, extra turns
 and model in one interaction. Honor supplied values, host capabilities and
@@ -49,11 +50,15 @@ Within a turn, sharing an interim observation need not end the work. After
 a finished turn, further activity needs a new opportunity from the host.
 There is no background process.
 
-- By default the host returns no text automatically. If asked, return each
-  explorer's own latest complete answer as-is in that same conversation.
-  The limit applies separately to each explorer and excludes the initial turn
-  unless a total was requested. Stop conditions take priority over the limit.
-  Preserve interim messages without including them in the return.
+- A new flight authorizes up to five automatic self-returns per explorer.
+  The first contribution is separate. This allows six exploration turns
+  for solo and twelve across a new pair. Each explorer has an independent
+  limit. A stop by one leaves the other's limit unchanged.
+- Return only that explorer's last completed answer verbatim to its own
+  session. Preserve interim messages separately. Stop conditions take
+  priority. Follow-ups do not renew the limit. An explicit zero skips the
+  returns and preserves isolation. Count a requested total inclusive of
+  the start only when the user asks for a total.
 - Keep the ordinary team review separate. Wait for requested exploration to
   finish, then ask privately about the work already done and only afterwards
   about influences and uncertainty. Respect opt-outs. Solo review is on request.
