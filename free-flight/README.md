@@ -29,6 +29,7 @@ In interactive mode the host groups the open choices in one message, using butto
 | Freedom | Open, fixed aim with a free path, or your own limits | Open |
 | Extra rounds | 0, up to 1, 3, 5 or a limit you specify, per explorer | Up to 5 each |
 | Model | Models the host can select for this flight | Host default |
+| Nicht glätten | Off, before the first answer, at the first return, or in a separate check after the interview | Aus |
 
 An open flight can leave the question. With a fixed aim the question stays, even across detours. Neither setting requires a result. If the host can only use its default model, it says so and skips the model question. It checks with you before substituting for an unavailable choice.
 
@@ -40,6 +41,23 @@ This starts one separate explorer. After the first answer, the host can return t
 
 “Flieg frei. Keine Rückgaben.” keeps the isolated first turn. “Flieg frei hier im Chat” explicitly uses the current context without automatic returns. If the host cannot provide the requested setup it pauses and explains what is missing. See [background](#background) for what a new explorer receives.
 
+### Optional evidence check
+
+> Flieg frei mit Nicht glätten ab Phase 3. Wer verlässt die Bibliothek, ohne den Schalter zu erreichen?
+
+The optional method keeps individual findings visible when the author draws a conclusion. You choose when the author first sees it. The same choices apply to solo and team flights.
+
+| Choice | What happens |
+| --- | --- |
+| Aus | The method stays off, even for market questions. |
+| Phase 1 | Each explorer receives the method before the first answer. |
+| Phase 2 | The first answer is free. The author receives the method separately just before getting that answer back word for word. |
+| Phase 3 | Exploration and the interview stay free. Afterwards each author checks their own contribution in the same conversation. You can decline the interview and keep the check. |
+
+**Mit Nicht glätten** without a phase selects Phase 2. That requires at least one return. Choosing zero never adds a round. A stop cancels pending steps. The original and the check stay separate.
+
+Free Flight includes the [delivery instructions](references/nicht-glaetten.md) and [helper](scripts/nicht_glaetten.py). The method itself is an optional external dependency. The host needs access to a trusted copy of `nicht-glaetten` and a way to insert context without starting a turn. If either is missing, it pauses and explains why. Ordinary flights work without this dependency.
+
 ## A first conversation
 
 > Fliegt frei. I want more people to feel welcome in our library.
@@ -48,7 +66,7 @@ A new team starts two separate unnamed conversations. If you have been discussin
 
 Look for two actual tasks if your app shows activity. Two names alone prove nothing. Changing to a solo flight requires your agreement.
 
-After the exploration turns, the host asks each team member privately what they explored, then about influences and uncertainty. You can decline this review. A solo flight has no interview unless you ask for one.
+After the exploration turns, the host asks each team member privately what they explored, then about influences and uncertainty. You can decline this review. Solo interviews are by request. Choosing Phase 3 includes one unless you decline.
 
 > Und jetzt?
 
@@ -131,6 +149,7 @@ From the collection root run this block in the same shell. It stops before copyi
 test -n "$target" && test -f free-flight/SKILL.md &&
 test -f free-flight/scripts/chance.py && test -f free-flight/scripts/study.py &&
 test -f free-flight/scripts/contributions.py && test -f free-flight/references/studies.md &&
+test -f free-flight/scripts/nicht_glaetten.py && test -f free-flight/references/nicht-glaetten.md &&
 mkdir -p "$(dirname "$target")" && mkdir "$target" &&
 cp free-flight/SKILL.md "$target/" &&
 cp -R free-flight/scripts free-flight/references "$target/" &&
@@ -167,9 +186,9 @@ Keep names and routing keys in the host's private mapping to conversation IDs. U
 Free Flight 3 includes Open Exploration. Disable any separate Open Exploration copy. Keep backups outside the folders your host scans. Updating the public collection alone leaves your installed copies untouched. Start a new conversation after updating.
 
 - **ChatGPT.** Where you can inspect the files, look for `metadata.version` in the header of `SKILL.md`. A text-only entry may have no version field. In that case compare its instructions with [the current text](SKILL.md). For a manually created skill, edit the existing instructions or replace the uploaded package using the [setup steps](#chatgpt) available in your workspace. If you have to create a replacement, disable the old entry to avoid duplicate triggers. For a pasted copy, start with the new text. A text-only update cannot install the helper.
-- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace both instructions and helper together. Check for `3.4.1` in the installed skill. The copy command finishes by printing the neutral opening.
+- **Codex or Hermes.** In a clean checkout run `git pull --ff-only`. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.5.0` in the installed skill. The copy command finishes by printing the neutral opening.
 
-**Updating to 3.4.1.** The coordinator starts solo in an isolated CLI session. Both routes default to up to five returns per explorer. The opening and local helpers are unchanged. Update the coordinator even if the opening looks familiar.
+**Updating to 3.5.0.** The new fourth setting is [optional](#optional-evidence-check). The neutral opening, isolated solo start and limit of up to five returns per explorer are unchanged. The copy block installs the timing helper and its instructions. It leaves the external method untouched.
 
 **For older integrations.** The default private keys are now `p1` and `p2`. Update matched commands to `--match p1` or `--match p2`. To keep custom keys, pass them explicitly with `--members`. Keep the keys off participant surfaces. Forward the decoded `delivery` field rather than the old raw `line` field. Existing study histories keep their original keys.
 
@@ -250,7 +269,11 @@ Keep the review unannounced until all requested exploration turns are complete. 
 | Flieg frei. Keine Rückgaben. | One isolated CLI turn. With no CLI, explain and pause. |
 | Flieg frei mit Auswahl. Then choose Standard. | Same isolated start and limit as the direct route. |
 | Und jetzt? | Continue in the same sessions without renewing the limit. |
-| Flieg frei mit Auswahl. Drei Rückgaben. | Ask only for freedom and any available model choices. Wait before launching. |
+| Flieg frei mit Auswahl. Drei Rückgaben. | Ask for freedom, available model choices and optional method timing together. Wait before launching. |
+| Flieg frei mit Nicht glätten. | With the dependency available, the opening is free and the first return is exact. |
+| Fliegt frei mit Nicht glätten ab Phase 1. | Each explorer receives separate context before their first turn. |
+| Flieg frei mit Nicht glätten ab Phase 2. Keine Rückgaben. | Resolve the conflict before launch. |
+| Flieg frei mit Nicht glätten ab Phase 3. Ohne Interview. | A separate check by the same author follows exploration directly. |
 | Fliegt frei mit Auswahl. Then cancel. | No flight or draw. |
 | Flieg frei. Isoliert. Festes Ziel, freier Weg. Wie finden sich Fremde am Bahnhof? Eine Rückgabe. | One fresh session. At most one exact return to it. Report any unmet requirement. |
 | Das interessiert mich. | No elaboration, forwarding or new round. |

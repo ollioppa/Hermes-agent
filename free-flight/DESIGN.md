@@ -1,4 +1,4 @@
-# Free Flight 3.4.1
+# Free Flight 3.5.0
 
 ## Decision
 
@@ -39,8 +39,8 @@ context and access for each session. If the route is unavailable, pause
 and explain. Direct exploration in the current chat requires explicit
 consent and has no automatic returns. Resume existing sessions on follow-up.
 
-The optional setup in [Start](SKILL.md#start) resolves freedom, extra turns
-and model in one interaction. Honor supplied values, host capabilities and
+The optional setup in [Start](SKILL.md#start) resolves freedom, extra turns,
+model and optional method timing in one interaction. Honor supplied values, host capabilities and
 cancellation. No setup step for a bare trigger. Record neither permanent
 preferences nor a new system of profiles. Model selection belongs to the
 host. Keep model names out of the participant invitation.
@@ -61,10 +61,42 @@ There is no background process.
   the start only when the user asks for a total.
 - Keep the ordinary team review separate. Wait for requested exploration to
   finish, then ask privately about the work already done and only afterwards
-  about influences and uncertainty. Respect opt-outs. Solo review is on request.
+  about influences and uncertainty. Respect opt-outs. Solo review is on request,
+  including a request for Phase 3.
   Never turn a reader's passing remark into a review question.
 - A stop or a switch to execution cancels pending exploration and review.
   A short factual detour alone keeps the invitation active.
+
+## When does the explorer first see “Nicht glätten”?
+
+This setting controls a single delivery per explorer. The phase numbers
+refer to delivery times, independent of the four possibilities above.
+The host strips routing choices from the handoff. The question, invitation
+and every self-return keep their original wording.
+
+| Choice | First exposure | What stays free of the method |
+| --- | --- | --- |
+| Aus (default) | Never, even for market questions | The entire flight |
+| Phase 1 | Before the first answer | The invitation itself stays unchanged |
+| Phase 2 | Immediately before the first exact self-return | The entire first turn |
+| Phase 3 | In a separate check by the original author | All exploration and interview turns |
+
+“Mit Nicht glätten” alone selects Phase 2. A topic or a number alone
+cannot activate it. With zero returns, omit Phase 2 or clarify an explicit
+conflict. Never increase a limit. If a stop prevents delivery, report it.
+Do not move a missed delivery to another phase.
+
+Phase 3 includes the two interview questions unless declined. Wait for all
+requested interviews before the check. Preserve the last complete contribution
+or the statement the reader selected, its time window and the information
+available then. Keep revisions separate. The check consumes no self-return
+and creates no new exploration, interview or chance event.
+
+The [delivery contract](references/nicht-glaetten.md) requires a separately
+available method and a host that can insert context without eliciting a reply.
+Check both before launch. If either is missing, pause the selected route and
+explain the gap. A host's own automatic routing must never introduce the
+method early. Only actual session inputs can establish when delivery occurred.
 
 ## What the experiments support
 
@@ -90,6 +122,11 @@ belong in the distribution.
 
 ## Implementation boundaries
 
+- [nicht_glaetten.py](scripts/nicht_glaetten.py) builds a separate context
+  item from the installed method. It returns an empty list at inactive events
+  without reading resources. The host tracks delivery across resumes. The
+  helper neither starts turns nor stores state. The external method is optional and
+  is outside this distribution.
 - [chance.py](scripts/chance.py) prints the marked opening and supplies
   independent local events and samples. It starts no sessions. Keep private
   keys, timing and assignments with the host. Deliver only the decoded
@@ -109,6 +146,8 @@ belong in the distribution.
 
 Run `python3 -B tests/test_free_flight.py -v` from the collection root.
 Check the fixed opening digest, chance and study contracts and safe rendering.
+Exercise all four settings at all five events. Check the inactive route without
+the method and confirm an invalid installation produces no partial payload.
 Check host behavior separately using the [conversation cases](README.md#check-it-yourself).
 Compare the installed text with the embedded version. Inspect both guide
 openings at phone width and 1366 × 768. Verify actual session boundaries,
