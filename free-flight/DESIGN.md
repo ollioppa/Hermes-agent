@@ -1,4 +1,4 @@
-# Free Flight 3.6.1
+# Free Flight 3.7.0
 
 ## Decision
 
@@ -146,6 +146,17 @@ belong in the distribution.
 - Keep the same installation for former Open Exploration users. Keep older
   links usable. See [updating](README.md#updating) for local copies.
 
+## Permissions and private data
+
+The invitation and exact return are unchanged. The coordinator retains the author, trusted session ID, phase and remaining allowance outside the message. A message transported in the user role never grants permission by itself. Keep action requests out of the replay loop. [The setup instructions](README.md#keep-exploration-separate-from-action) distinguish availability of a hook from effective enforcement.
+
+- Use a dedicated profile with no worker tools, or an equivalent enforced policy limited to separately authorized reads. Verify the policy before launch and resume. Pause a route with uncertain permissions.
+- [The worker guard](scripts/flight_guard.py) blocks covered calls. The [Hermes template](references/flight-guard.yaml) requests a closed failure mode and one level of delegation. Only a dedicated coordinator may use the variant that leaves plain native delegation and continuation subject to normal host checks. It cannot verify the identity or remaining allowance of a child on its own. The host owns that mapping. No profile is changed during installation.
+- [Study output](references/studies.md) selects the participant fields at read time for both new and old databases. Review field contents before sharing. Only the operator receives the full ledger. Private files are created exclusively in private directories. Earlier exports and processes running as the same user need separate protection.
+- The [method helper](scripts/nicht_glaetten.py) rejects linked roots, linked reference directories and linked resources. Use a reviewed installation outside worker write access. The helper cannot authenticate a package by its name.
+
+The local suite exercised public and private field separation, export modes, existing destinations, linked resources, blocked worker requests, allowed text handoffs and rejected routing overrides. A compatibility check replayed a synthetic study from 3.6.1. Tests invoked the commands printed for the three profiles. Native host registration, hook consent and enforcement on a deployed account remain separate checks.
+
 ## Acceptance and reasons to reconsider
 
 Run `python3 -B tests/test_free_flight.py -v` from the collection root.
@@ -190,6 +201,8 @@ The library case now follows the purpose. A seating request can keep attention o
 
 ### What the guide checks cover
 
-The [source manifest](walkthrough.json) and offline guide carry eight files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/c1f9c1b59fd3b31777a5f2593e8450caef2f7579/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
+The [source manifest](walkthrough.json) and offline guide carry ten files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/fdb93dfb6b1f1b7688c67956c85481c2ee48e721/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
 
-At 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, opened the settings, searched the sources and read the guide offline with JavaScript disabled. Search and file selection need JavaScript. The manual setup copied seven files into an empty directory and refused a repeat. The invitation matched its existing digest. We checked Phase 2 locally with the companion installed. These checks cover instructions and helper behavior. They leave native Hermes delivery and comprehension by human newcomers open.
+At 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, opened the settings, searched the sources and read the guide offline with JavaScript disabled. Search and file selection need JavaScript. The manual setup copied nine files into an empty directory and refused a repeat. The invitation matched its existing digest. We checked Phase 2 locally with the companion installed. These checks cover instructions and helper behavior. They leave native Hermes delivery and comprehension by human newcomers open.
+
+The offline page uses content hashes for its own script and stylesheet. Regenerate those hashes and the embedded inventory after edits. The hashes restrict active page content. They do not authenticate downloads or activate host hooks.
