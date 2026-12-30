@@ -30,3 +30,28 @@ The standalone entry contains the full general method. Its marked core is the on
 4. Distinguish testing a package or replaying a message from running a particular host. No accuracy rate follows from a few cases.
 
 The [walkthrough](walkthrough.html) uses synthetic data. The [runtime entry](SKILL.md) and its references define behavior if an example and the method ever disagree.
+
+## Reader decisions
+
+The English [quickstart](README.md#quickstart) serves someone who has a claim and material to check. The [introduction](README.md#presentation) serves someone deciding whether to use the method. The [offline guide](walkthrough.html) must support both paths without a network. Keep the point, a small diagram and an actionable next step together at 1366 × 768 and phone width. Code, configuration and source details belong below the first choice.
+
+An ordinary summary may give the right numbers and still endorse an explanation they cannot support. A reader then has to discover the missing comparison. The [general method](SKILL.md) keeps each material observation, asks what could change the conclusion and tests that comparison where possible. The reader can see which part of a claim holds and why. [Comparison rules](references/BEFUND-PROTOKOLL.md) apply to groups, sources and wording. Guard against the inference that this always disputes a claim, guarantees fact checking, or concerns only statistics. A direct lookup is enough to retrieve one stated fact.
+
+Preserve the controlled traffic comparison as an illustration after the value statement, the text case, standalone installation, language alias, and separate Free Flight timing. The method cannot create missing evidence. Use the same entry text in Markdown and offline. Keep the runtime and test catalog distinct when showing sources.
+
+### What readers understood
+
+Four blind readings used a fresh AI agent for each passage. Each saw the introduction or quickstart alone, without the example, the rest of the guide, a model answer or the prior conversation. We compared their explanations with the decisions above.
+
+| Path | What needed repair | Passage and result |
+| --- | --- | --- |
+| [Introduction](README.md#presentation) | A reader identified the missing comparison but could not tell whether the method retrieves sources. The action sounded like a live form. | “It uses what you supply” and “the tools and access you allow” define the boundary. A fresh reader explained how a true quotation can hide an exception and expected instructions from “How to check a claim”. |
+| [Quickstart](README.md#quickstart) | A second reader independently asked whether outside research happens automatically. | “The answer keeps conflicting observations visible” states what changes. “Further research depends on the tools and access you allow” states the condition. A fresh reader identified the command, supplied material and when a direct lookup suffices. |
+
+The first example separates eligibility from approval. The [traffic example](README.md#install-in-hermes) keeps the measured decline from 4.6% to 2.4% visible. Applying the new rates to the previous group sizes gives 5.6%. This checks the claim about reliability while leaving the cause open. The [recovery table](README.md#if-the-first-check-falls-short) covers missing information and repeated sources. [Other questions](README.md#other-questions-to-try) keep the language alias visible. [Timed use](README.md#with-free-flight) remains optional and separate from standalone installation.
+
+### What the guide checks cover
+
+The [source manifest](walkthrough.json) and offline guide carry six files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/c1f9c1b59fd3b31777a5f2593e8450caef2f7579/claim-vs-evidence). The file hashes and passages match that revision. The source guide distinguishes development cases from the material used to check a claim. Recheck the snapshot whenever the source changes.
+
+At 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, changed the traffic mix, searched the sources and read the guide offline with JavaScript disabled. The comparison works without scripts. Search and file selection need JavaScript. Manual setup copied five files into an empty profile and refused a repeat. Native installation through the Hermes client and comprehension by human newcomers remain open.

@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="510" height="126" viewBox="0 0 510 126" role="img" aria-labelledby="name">
-<title id="name">Two separate conversations can start with or without an aim. The host follows up afterwards.</title>
-<rect width="510" height="126" rx="14" fill="#122842"/>
-<g fill="none" stroke="#ffca70" stroke-width="2.5" stroke-linecap="round">
-<path d="M92 63H110Q123 63 123 49V40Q123 26 137 26H156M110 63Q123 63 123 77V86Q123 100 137 100H156"/>
-<path d="M325 26H340Q354 26 354 40V86Q354 100 340 100H325M354 63H378M369 55l9 8-9 8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="428" height="106" viewBox="0 0 428 106" role="img" aria-labelledby="team-desc">
+<title id="team-desc">Team example. Your aim goes to two separate AI agents. Each can revisit its own reply. You choose which idea to follow.</title>
+<rect width="428" height="106" rx="14" fill="#102d43"/>
+<g fill="none" stroke="#f9bf67" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M75 53h13q10 0 10-10V34q0-9 10-9h19m-6-6 6 6-6 6M88 53q10 0 10 10v9q0 9 10 9h19m-6-6 6 6-6 6"/>
+<path d="M270 25h10q10 0 10 10v8q0 10 10 10h14m-6-6 6 6-6 6M270 81h10q10 0 10-10v-8q0-10 10-10"/>
+<path d="M237 33a11 11 0 1 1 16-3l1-8m-1 8 8-1M237 89a11 11 0 1 1 16-3l1-8m-1 8 8-1"/>
 </g>
-<g fill="#fff" font-family="system-ui,sans-serif" text-anchor="middle" font-size="20" font-weight="600">
-<text x="49" y="58" font-size="16">Optional</text><text x="49" y="81">aim</text>
-<text x="240" y="25">Separate</text><text x="240" y="96">Separate</text>
-<text x="439" y="58">Host asks</text><text x="439" y="81">each</text>
-<g fill="#c6e8fa" font-size="17" font-weight="400"><text x="240" y="46">conversation</text><text x="240" y="117">conversation</text></g></g></svg>
+<g fill="#fff" font-family="system-ui, sans-serif" font-weight="600" font-size="18" text-anchor="middle">
+<text x="39" y="48">Your</text><text x="39" y="69">aim</text>
+<text x="182" y="31">Agent A</text><text x="182" y="87">Agent B</text>
+<text x="368" y="48">Your</text><text x="368" y="69">choice</text>
+</g></svg>

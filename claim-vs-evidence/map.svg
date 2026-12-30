@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="428" height="106" viewBox="0 0 428 106" role="img" aria-labelledby="check-desc">
+<title id="check-desc">The claim and observations stay distinct. Check the comparison, then say which parts hold and what remains open.</title>
+<rect width="428" height="106" rx="14" fill="#102d43"/>
+<g stroke="#86d8cd" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M116 29h7q8 0 8 8v8q0 8 8 8h13m-6-6 6 6-6 6M116 77h7q8 0 8-8v-8q0-8 8-8"/>
+<path d="M275 53h15q8 0 8-8v-8q0-8 8-8h8m-6-6 6 6-6 6M290 53q8 0 8 8v8q0 8 8 8h8m-6-6 6 6-6 6"/>
+</g>
+<g fill="#fff" font-family="system-ui, sans-serif" font-weight="600" font-size="18" text-anchor="middle">
+<text x="59" y="35">Claim</text><text x="59" y="83">Evidence</text>
+<text x="214" y="48">Test the</text><text x="214" y="70">comparison</text>
+<text x="369" y="35">Holds up?</text><text x="369" y="83">Still open?</text>
+</g></svg>
