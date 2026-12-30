@@ -6,12 +6,62 @@ import json
 import os
 import random
 import sqlite3
+import stat
 import sys
 from pathlib import Path
 
 MODES = ("shuffle", "sample", "overlap", "progressive")
 BASES = ("fact", "topic")
 NAMES = ("p1", "p2")
+REQUIRED = ("id", "topic", "domain", "text")
+EVIDENCE = ("period", "source_ids", "qualifications", "corrections")
+
+
+def participant_record(row):
+    """Project at read time, including records in existing private ledgers."""
+    if not isinstance(row, dict) or any(
+            not isinstance(row.get(k), str) or not row[k].strip() for k in REQUIRED):
+        raise ValueError("Each row needs id, topic, domain, text")
+    packet = {key: row[key] for key in REQUIRED}
+    for key in EVIDENCE:
+        if key in row:
+            value = row[key]
+            values = value if isinstance(value, list) else [value]
+            if not all(isinstance(item, str) for item in values):
+                raise ValueError(f"{key} must be text or a list of strings")
+            packet[key] = value
+    return packet
+
+
+def private_location(path, *, existing=False):
+    if os.name != "posix":
+        raise ValueError("Private studies require POSIX file permissions")
+    parent = path.parent.lstat()
+    if (not stat.S_ISDIR(parent.st_mode) or parent.st_uid != os.geteuid()
+            or parent.st_mode & 0o077):
+        raise ValueError("Use a private study directory owned by you (mode 0700)")
+    if existing:
+        info = path.lstat()
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                or info.st_mode & 0o077 or info.st_nlink != 1):
+            raise ValueError("Expected your own private regular database (mode 0600)")
+
+
+def create_private(path):
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    return os.open(path, flags, 0o600)
+
+
+def write_private(path, rows):
+    private_location(path)
+    descriptor = create_private(path)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+            for row in rows:
+                stream.write(encode(row) + "\n")
+    except BaseException:
+        path.unlink()
+        raise
 
 
 def encode(value):
@@ -72,9 +122,10 @@ def log(db, run=None):
 
 def init(db, args):
     rows = json.loads(Path(args.pool).read_text(encoding="utf-8"))
-    fields = ("id", "topic", "domain", "text")
-    if not rows or any(not all(isinstance(r.get(k), str) and r[k].strip() for k in fields) for r in rows):
-        raise ValueError("Each row needs id, topic, domain, text")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Expected a nonempty array of records")
+    for row in rows:
+        participant_record(row)
     if len(set(r["id"] for r in rows)) != len(rows):
         raise ValueError("Duplicate record IDs")
     if {r["domain"] for r in rows} != {"work", "private"} or args.repeat < 1:
@@ -144,21 +195,23 @@ def access(db, args):
         if not ids or not set(ids).issubset(seen):
             raise ValueError("Only visible IDs may be inspected")
     record(db,args.run,action,dict(ids=ids,topic=getattr(args,"topic",None)))
-    return [lookup[i] for i in ids]
+    return [participant_record(lookup[i]) for i in ids]
 
 
 def main(argv):
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    cli.add_argument("database")
+    cli.add_argument("database", type=Path)
     sub = cli.add_subparsers(dest="action",required=True)
     p = sub.add_parser("init")
     p.add_argument("pool")
+    p.add_argument("--out", type=Path, help="new private assignments file (otherwise a coordinator pipe)")
     p.add_argument("--seed")
     p.add_argument("--mode",choices=MODES,nargs="+",default=MODES)
     p.add_argument("--basis",choices=BASES,nargs="+",default=BASES)
     for key, default in dict(repeat=3,size=100,shared=30,start=10).items():
         p.add_argument("--"+key,type=int,default=default)
-    sub.add_parser("history")
+    sub.add_parser("history").add_argument("--out", type=Path, required=True,
+                                           help="new private JSONL file containing the entire study")
     for action in ("open","more","replay","inspect","answer","review"):
         p = sub.add_parser(action)
         p.add_argument("run")
@@ -170,27 +223,49 @@ def main(argv):
         if action in ("answer","review"):
             p.add_argument("--used",nargs="*",default=[])
     args = cli.parse_args(argv)
-    path = Path(args.database)
-    if args.action == "init":
-        os.close(os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600))
-    elif not path.is_file():
-        cli.error("Unknown database")
-    db = sqlite3.connect(path,timeout=30)
     try:
+        run_study(args)
+    except (OSError, sqlite3.Error, ValueError, KeyError) as error:
+        cli.error(str(error))
+
+
+def run_study(args):
+    path = args.database
+    new = args.action == "init"
+    out = getattr(args, "out", None)
+    private_location(path, existing=not new)
+    if out is None:
+        mode = os.fstat(sys.stdout.fileno()).st_mode
+        if stat.S_ISREG(mode) or (new and not stat.S_ISFIFO(mode)):
+            raise ValueError("Use init --out or a private coordinator pipe. No file redirection.")
+    if new:
+        os.close(create_private(path))
+    db = None
+    exported = False
+    try:
+        db = sqlite3.connect(path,timeout=30)
         db.execute("BEGIN IMMEDIATE")
-        if args.action == "init":
+        if new:
             result = init(db,args)
         elif args.action == "history":
-            result = list(log(db))
+            result = log(db)
         else:
             result = access(db,args)
+        if out is not None:
+            write_private(out, result)
+            exported = True
         db.commit()
-    except Exception:
-        db.rollback()
-        if args.action == "init":
+    except BaseException:
+        if db is not None:
+            db.rollback()
+        if exported:
+            out.unlink()
+        if new:
             path.unlink()
         raise
     finally:
-        db.close()
-    for item in result:
-        print(encode(item))
+        if db is not None:
+            db.close()
+    if out is None:
+        for item in result:
+            print(encode(item))
