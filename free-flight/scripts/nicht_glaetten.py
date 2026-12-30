@@ -7,25 +7,49 @@ import sys
 
 WHEN = {1: "start", 2: "first-return", 3: "audit"}
 EVENTS = (*WHEN.values(), "later-return", "interview")
-FILES = ("SKILL.md", "references/BEFUND-PROTOKOLL.md",
-         "references/FINANZ-MAKRO.md", "references/PROGNOSE-AUDIT.md",
-         "references/REGRESSION.md")
+BEGIN, END = "<!-- BEGIN CORE -->", "<!-- END CORE -->"
 
 
-def items(phase, event, root):
+def read_required(path):
+    text = path.read_text(encoding="utf-8").strip()
+    if not text:
+        raise ValueError(f"Empty method resource: {path.name}")
+    return text
+
+
+def core_text(path, finance):
+    entry = read_required(path)
+    lines = entry.splitlines()
+    if lines[0] != "---" or "---" not in lines[1:]:
+        raise ValueError("Missing method frontmatter")
+    boundary = lines.index("---", 1)
+    if "name: nicht-glaetten" not in lines[1:boundary]:
+        raise ValueError("Expected the installed nicht-glaetten method")
+    body = "\n".join(lines[boundary + 1:])
+    if body.count(BEGIN) == body.count(END) == 1:
+        _, _, section = body.partition(BEGIN)
+        core, close, _ = section.partition(END)
+        if close and core.strip():
+            return core.strip()
+    # The unmarked 1.x method contains market rules even in its main text.
+    if (finance and BEGIN not in body and END not in body
+            and body.lstrip().startswith("# Nicht glätten — eigenständige Befunde vor Interpretation")):
+        return body.strip()
+    raise ValueError("Expected an intact nicht-glaetten 2.x core for this topic")
+
+
+def items(phase, event, root, *, finance=False, forecast=False):
     if WHEN.get(phase) != event:
         return []
     if root is None:
         raise ValueError("Provide the installed nicht-glaetten directory with --root")
-    documents = []
-    for name in FILES:
-        text = (root / name).read_text(encoding="utf-8")
-        if not text.strip():
-            raise ValueError(f"Empty method resource: {name}")
-        documents.append(text)
-    header = documents[0].split("---", 2)
-    if len(header) != 3 or "name: nicht-glaetten" not in header[1].splitlines():
-        raise ValueError("Expected the installed nicht-glaetten method")
+    references = root / "references"
+    documents = [core_text(root / "SKILL.md", finance),
+                 read_required(references / "BEFUND-PROTOKOLL.md")]
+    if finance:
+        documents.append(read_required(references / "FINANZ-MAKRO.md"))
+    if forecast:
+        documents.append(read_required(references / "PROGNOSE-AUDIT.md"))
     instruction = (
         "Wende „Nicht glätten“ auf die inhaltliche Analyse an. "
         "Du entscheidest über das Urteil. Nutze nur fachlich passende Teile. "
@@ -42,9 +66,11 @@ def main():
                         help="0 (off), 1, 2 or 3")
     parser.add_argument("--at", choices=EVENTS, required=True)
     parser.add_argument("--root", type=Path)
+    parser.add_argument("--finance", action="store_true", help="Include finance and macro analysis")
+    parser.add_argument("--forecast", action="store_true", help="Include forecast review")
     args = parser.parse_args()
     try:
-        result = items(args.phase, args.at, args.root)
+        result = items(args.phase, args.at, args.root, finance=args.finance, forecast=args.forecast)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     json.dump(result, sys.stdout, ensure_ascii=False)

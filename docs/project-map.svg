@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="350" viewBox="0 0 800 350" role="img" aria-labelledby="title desc">
-<title id="title">Choose a problem, then a project</title><desc id="desc">Free Flight starts from an aim, alone or with independent agents. For development work: Project Discovery clarifies, Decision Council challenges and Delivery Workflow delivers. Handoffs are human-guided. For market work: Market Data Collector produces snapshots; Opportunity Radar supports research. These are separate projects. Documentation Guide explains work in either area.</desc>
-<rect width="800" height="350" rx="16" fill="#101827"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="394" viewBox="0 0 800 394" role="img" aria-labelledby="title desc">
+<title id="title">Choose a problem, then a project</title><desc id="desc">Free Flight starts from an aim, alone or with independent agents. Nicht glätten checks conflicting evidence. For development work: Project Discovery clarifies, Decision Council challenges and Delivery Workflow delivers. Handoffs are human-guided. For market work: Market Data Collector produces snapshots; Opportunity Radar supports research. These are separate projects. Documentation Guide explains work in either area.</desc>
+<rect width="800" height="394" rx="16" fill="#101827"/>
 <g font-family="Arial, sans-serif" fill="#f3f6fc">
 <text x="24" y="34" font-size="20" font-weight="bold">From question to delivered change</text>
 <g fill="#20334b" stroke="#7dbaff"><rect x="24" y="52" width="225" height="64" rx="8"/><rect x="287" y="52" width="225" height="64" rx="8"/><rect x="550" y="52" width="225" height="64" rx="8"/></g>
@@ -13,4 +13,5 @@
 <g font-size="17" text-anchor="middle"><text x="204" y="221">Market Data Collector → snapshots</text><text x="594" y="221">Opportunity Radar → research proposals</text></g>
 <text x="24" y="279" font-size="18">Documentation Guide: make the result understandable in either area</text>
 <text x="24" y="321" font-size="18" fill="#ffc66d">Free Flight · explore independently, with or without a question</text>
+<text x="24" y="363" font-size="18" fill="#ffc66d">Nicht glätten · test what the evidence supports</text>
 </g></svg>

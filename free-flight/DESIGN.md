@@ -1,4 +1,4 @@
-# Free Flight 3.5.0
+# Free Flight 3.6.0
 
 ## Decision
 
@@ -125,8 +125,12 @@ belong in the distribution.
 - [nicht_glaetten.py](scripts/nicht_glaetten.py) builds a separate context
   item from the installed method. It returns an empty list at inactive events
   without reading resources. The host tracks delivery across resumes. The
-  helper neither starts turns nor stores state. The external method is optional and
-  is outside this distribution.
+  helper neither starts turns nor stores state. The optional [Nicht glätten 2.0](../nicht-glaetten/DESIGN.md)
+  installs separately. Include its marked core and evidence protocol. Append
+  the finance module only for financial analysis, the forecast module only
+  for predictions or their review, or both for a financial forecast. Exclude
+  the test catalog. This selection is independent of phase and model.
+  The recognized market-only 1.x entry requires explicit financial routing.
 - [chance.py](scripts/chance.py) prints the marked opening and supplies
   independent local events and samples. It starts no sessions. Keep private
   keys, timing and assignments with the host. Deliver only the decoded

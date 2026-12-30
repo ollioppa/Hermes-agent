@@ -2,7 +2,7 @@
 name: free-flight
 description: "Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
 metadata:
-  version: "3.5.0"
+  version: "3.6.0"
 ---
 
 # Free Flight
@@ -76,7 +76,8 @@ alone or a quoted phrase does not opt in. Keep this setting per flight.
 Leave ordinary flights unchanged, including isolated market questions.
 
 For an opt-in follow [Nicht glätten](references/nicht-glaetten.md) before
-launch. Phase 2 needs at least one return. Omit it for a known zero. Resolve
+launch. Send only the applicable modules. Never send test cases.
+Phase 2 needs at least one return. Omit it for a known zero. Resolve
 an explicit conflict before starting. Never add a return. Phase 3 includes
 the interview unless declined, then one separate check by the same author.
 Keep method instructions out of the invitation and every verbatim return.

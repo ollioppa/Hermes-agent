@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Nicht glätten · Did reliability improve?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#10273c;font:17px/1.55 system-ui,sans-serif}
+main{width:min(90%,840px);margin:38px auto 60px}a{color:#07558a;text-underline-offset:.2em}
+header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;font-size:.88rem}
+header{border-bottom:1px solid #aebac0;padding-bottom:14px}header b{letter-spacing:.09em}
+h1{font-size:clamp(2rem,6.6vw,3.8rem);line-height:1.04;letter-spacing:-.043em;margin:28px 0 16px}
+h2{font-size:1.4rem;line-height:1.2;margin:26px 0 10px}p{margin:12px 0;max-width:71ch}
+fieldset{border:0;padding:0;margin:24px 0 0;min-width:0}legend{font-weight:750;margin:0 0 12px;padding:0}
+input{position:absolute;width:1px;height:1px;opacity:0}
+label{display:inline-block;border:1px solid #516a7b;border-radius:30px;font-weight:650;font-size:.93rem;cursor:pointer;padding:7px 15px;margin:0 4px 10px 0}
+input:checked+label{background:#122c44;color:white}
+input:focus-visible+label,a:focus-visible,summary:focus-visible{outline:3px solid #a44c00;outline-offset:3px}
+.result{display:none;background:#132d46;color:white;padding:clamp(16px,4vw,32px);border-radius:16px;margin-top:4px}
+#observed:checked~.actual,#fixed:checked~.standard{display:block}
+small{display:block;font-weight:650;letter-spacing:.04em}
+.row{display:grid;grid-template-columns:58px 1fr 54px;align-items:center;gap:12px;font-variant-numeric:tabular-nums;margin:18px 0}
+.row i{display:block;height:16px;background:#37516a;border-radius:2px;overflow:hidden}
+.row i:before{content:"";display:block;width:var(--v);height:100%;background:#ffca75}
+.row b{text-align:right;font-size:1.1em}
+.result p{color:#e2ecf4;margin:16px 0 0}
+table{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #bdc3c0}th:first-child{text-align:left}
+details{border-bottom:1px solid #bdc3c0;padding:14px 0}summary{cursor:pointer;font-weight:700}
+footer{padding-top:22px}code{overflow-wrap:anywhere;font-size:.93em}article{padding:10px 18px;border-left:4px solid #216187;background:#e6edef}
+@media(max-width:500px){main{margin-top:20px}body{font-size:16px}table{font-size:.84rem}label{padding:6px 11px;font-size:.85rem}.row{gap:6px}}
+</style></head>
+<body><main>
+<header><b>NICHT GLÄTTEN &nbsp; / &nbsp; 2.0</b><span>Worked example · Synthetic data</span></header>
+<h1>Did reliability improve?</h1>
+<p>After a release, a service logged 24 failures per 1,000 requests. Before the release it logged 46. The team credits the new gateway. What happens when we compare the same kinds of traffic?</p>
+<fieldset>
+<legend>Choose the comparison</legend>
+<input id="observed" name="mix" type="radio" checked><label for="observed">Actual traffic</label>
+<input id="fixed" name="mix" type="radio"><label for="fixed">Keep the old mix</label>
+<section class="result actual" aria-label="Actual traffic">
+<small>Failure rate · observed</small>
+<div class="row"><span>Before</span><i style="--v:76.6667%"></i><b>4.6%</b></div>
+<div class="row"><span>After</span><i style="--v:40%"></i><b>2.4%</b></div>
+<p>Internal requests rose from 10% to 90% of all traffic. Both periods had 1,000 requests, but they served very different groups.</p>
+</section>
+<section class="result standard" aria-label="Previous traffic mix held constant">
+<small>Failure rate · after value estimated at the old mix</small>
+<div class="row"><span>Before</span><i style="--v:76.6667%"></i><b>4.6%</b></div>
+<div class="row"><span>After</span><i style="--v:93.3333%"></i><b>5.6%</b></div>
+<p>At 100 internal and 900 external requests, the new rates would give 2 + 54 = 56 failures. That estimate is 1 percentage point above the original rate.</p>
+</section></fieldset>
+<h2>What happened inside each group?</h2>
+<table aria-label="Failures divided by requests"><thead><tr><th>Requests</th><th>Before</th><th>After</th></tr></thead>
+<tbody><tr><th scope="row">Internal</th><td>1/100 · 1%</td><td>18/900 · 2%</td></tr>
+<tr><th scope="row">External</th><td>45/900 · 5%</td><td>6/100 · 6%</td></tr>
+<tr><th scope="row">All</th><td>46/1,000 · 4.6%</td><td>24/1,000 · 2.4%</td></tr></tbody></table>
+<h2>Which claim survives?</h2>
+<article><p>Users collectively experienced fewer failures. Within each group, the measured failure rate rose by one percentage point. The shift in traffic explains why the total fell. These counts alone cannot tell us whether the release caused either increase.</p></article>
+<details><summary>Can the same method check a statement?</summary>
+<p>A committee gives every team permission to apply. A summary says every team was approved. The original decision establishes eligibility. To support the summary, we would need evidence of approval for each team.</p></details>
+<details><summary>Try it in Hermes</summary>
+<p><code>hermes skills install ollioppa/Hermes-agent/nicht-glaetten</code></p>
+<p>After installation, start a message with <code>/nicht-glaetten</code> and include your claim and source material. For the optional timed version use the Free Flight command on its own.</p></details>
+<footer><a href="https://github.com/ollioppa/Hermes-agent/blob/main/nicht-glaetten/README.md">Installation and examples</a>
+<a href="https://github.com/ollioppa/Hermes-agent/blob/main/nicht-glaetten/SKILL.md">Read the method</a>
+<a href="https://github.com/ollioppa/Hermes-agent/blob/main/nicht-glaetten/DESIGN.md">Design and checks</a></footer>
+</main></body></html>
