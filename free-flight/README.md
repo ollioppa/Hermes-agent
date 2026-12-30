@@ -2,21 +2,47 @@
 
 ## Quickstart
 
-Ask two people where to put more chairs and you may get two seating plans. Ask what makes a library welcoming and someone may notice the visitors who turn around at the door.
+- **Use it** · A proposed solution can steer every answer. AI agents may question it or reach the same conclusion. Ordinary chat suits a settled task.
+- **You need** · Free Flight and an app that can resume separate conversations. Solo requires Codex CLI by default. Teams can also use built-in agents in separate sessions.
+- **Start** · Say **Flieg frei** for one agent or **Fliegt frei** for two. Share the aim and real limits. Leave out your proposed solution so agents can choose their own direction.
+- **Expect** · Each agent gets its own last answer back unchanged up to five times and can stop early. You choose from all shared replies, including interim ideas.
 
-[Set up Free Flight](#setup) or paste [SKILL.md](SKILL.md) as host instructions.
+**[Set up Free Flight](#setup)** · [Read the introduction](#presentation) · [Open the visual guide](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html)
 
-- **Flieg frei** starts one isolated Codex CLI explorer, with or without a topic.
-- **Fliegt frei** starts two independent, isolated explorers or continues the current team.
-- **Flieg frei mit Auswahl** or **Fliegt frei mit Auswahl** lets you [choose the settings](#choose-your-settings) first.
+![Team example. One aim branches into two separate conversations. Each author revisits their own reply. You choose what to follow.](map.svg)
 
-On a new flight each explorer gets a first turn. The host then sends each explorer their own last completed answer back verbatim **up to five times**. Anyone can finish earlier. No extra prompt from you is needed.
+**A flight can start without a topic.** If the aim must stay fixed, say so. For the settings menu add **mit Auswahl**. A new team has two independent conversations. A follow-up reuses the same participants. The first turn is separate from the five possible returns per agent.
 
-![Two separate conversations can start with or without an aim. The host follows up afterwards.](map.svg)
+**How to tell it worked.** Look for distinct sessions and the original contributions, including any ideas the authors later dropped. An agent may stop without proposing a solution. Two names in one answer do not establish isolation. If a capability is missing the host pauses and explains why.
 
-Keep any passing remark available. Say **Weiter damit** to explore it further or **Stopp** to finish. A passing expression of interest is enough to [select a thought](#choose-what-to-follow) without requesting more work.
+**Choose what happens next.** [Selecting a remark](#choose-what-to-follow) alone starts no work. Say **Weiter damit** to explore it further or **Stopp** to finish.
 
-[Illustrated guide](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html) · [Offline HTML](walkthrough.html) · [Updating from Open Exploration](#updating) · [Design and checks](DESIGN.md)
+[Host instructions](SKILL.md) · [Choose settings](#choose-your-settings) · [Updating from Open Exploration](#updating) · [Design and checks](DESIGN.md)
+
+## Presentation
+
+Ask for improvements to a proposal and every answer can inherit its biggest assumption. That works when you already know what to build. It can hide a better question when you are still deciding.
+
+Free Flight lets you leave the proposal out. One or two AI agents explore your aim and real limits in separate conversations. By default they never see each other’s replies. Each can question the premise or stop. You see the original replies and shared interim ideas, then choose what to pursue, if anything.
+
+![Team example. One aim branches into two separate conversations. Each author revisits their own reply. You choose what to follow.](map.svg)
+
+[How to start a flight](#quickstart) · [Explore the sources](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html#sources)
+
+### What changes in practice?
+
+Ask for a better seating plan and the conversation may stay on chairs. Give the aim of a welcoming library and an explorer might ask who leaves before reaching the desk. Now you can go back to that observation even if later answers concentrate on seating. The [first conversation](#a-first-conversation) shows how to follow a remark without forcing another round.
+
+The point is to leave room for a different question. A flight can also return to the original idea. [Choose your settings](#choose-your-settings) or [begin with the defaults](#quickstart).
+
+## If a flight cannot start
+
+| What you see | What to check |
+| --- | --- |
+| The host can only reply in the current chat | For a separate solo session it needs Codex CLI. An explicit **Flieg frei hier im Chat** stays in this conversation with its history and no automatic returns. |
+| A team member disappears | Pause that route and report the lost context. A fresh response cannot stand in for the missing session. |
+| You selected Phase 2 with zero returns | Resolve the conflict before launching. The host may not quietly add a return. |
+| You cannot tell whether a return happened | Check the actual delivery and remaining count. A host should label what it could not verify. |
 
 ## Choose your settings
 
@@ -284,3 +310,7 @@ Keep the review unannounced until all requested exploration turns are complete. 
 | Stop exploring. | End the mode. No background work. |
 
 Run `python3 -B tests/test_free_flight.py -v` from the collection root for the [Free Flight tests](../tests/test_free_flight.py). They stay outside the installed skill.
+
+## Inspect the implementation
+
+Open the [interactive guide](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html#sources) to follow a question to the exact passage behind it. The [offline HTML](walkthrough.html) includes the complete instructions and supporting files. Download it and open it locally. The [JSON manifest](walkthrough.json) records the source revision, file hashes, excerpts, alternative paths and limits. [Design and verification](DESIGN.md) explains what is covered. The reading order is illustrative. The guide never runs the displayed code.

@@ -2,11 +2,36 @@
 
 ## Quickstart
 
-A service reports fewer failed requests after a change. Yet the failure rate went up for both internal and external users. How can both be true?
+- **Use it** · Check a conclusion when a summary might hide an exception. For one stated fact, a direct lookup is enough.
+- **You need** · Hermes with Claim vs. Evidence installed, the claim and the material you can share. Free Flight is optional.
+- **Start** · Type **/claim-vs-evidence** followed by the claim and its sources. Include the original wording or time window if it matters.
+- **Expect** · The answer keeps conflicting observations visible, tests a relevant comparison where possible and says what holds up or remains unknown. Further research depends on the tools and access you allow.
 
-**Claim vs. Evidence** checks how much a claim is supported by observations, exceptions and earlier versions of the same statement. It works on numbers, documents, decisions and forecasts. It can reach a definite conclusion.
+**[Install in Hermes](#install-in-hermes)** · [Read the introduction](#presentation) · [Open the visual guide](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html)
 
-[Try the worked example](walkthrough.html) · [Read the instructions](SKILL.md) · [Design and checks](DESIGN.md)
+![Keep the observations. Test a comparison that could change the claim. Show which conclusions hold.](map.svg)
+
+**How to tell it worked.** Look for the observation the answer kept, the comparison it actually checked and the effect on the conclusion. If the check was impossible, the answer should identify the missing information and say what can still be established.
+
+Use it for numbers, documents, decisions or forecasts. Keep earlier versions of a claim when the wording or deadline changes. A single decisive observation can settle a question.
+
+[Try the worked example](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html#example) · [Read the instructions](SKILL.md) · [Design and checks](DESIGN.md)
+
+## Presentation
+
+A summary can get every number and quotation right while dropping the exception that changes the conclusion. If you only need one stated fact, a direct lookup is enough.
+
+Claim vs. Evidence separates observations from the claim. Where possible it tests the comparison most likely to change the answer. It shows which parts hold up, which fail and what remains unknown. It uses what you supply. Further research depends on the tools and access you allow your AI assistant.
+
+![Keep the observations. Test a comparison that could change the claim. Show which conclusions hold.](map.svg)
+
+[How to check a claim](#quickstart) · [Explore the sources](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html#sources)
+
+### What changes in practice?
+
+A committee says every team may apply. A summary says every team was approved. The wording supports eligibility. Approval would require a decision about each team. The original quotation stays intact while the conclusion changes.
+
+The [interactive comparison](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html#example) asks the same question about numbers. A real drop in the total can coexist with a worse result in every group. Switch the mix and see which claim survives. [Return to the quickstart](#quickstart).
 
 ## Install in Hermes
 
@@ -38,6 +63,15 @@ test -s "$target/references/BEFUND-PROTOKOLL.md"
 
 Keep a single active copy. For a manual update, compare local changes and move the old installation outside the directories your host scans before copying. The version is in `metadata.version`. See [Hermes skill discovery and installation](https://hermesagent.com/docs/user-guide/features/skills).
 
+## If the first check falls short
+
+| What you see | How to continue |
+| --- | --- |
+| The command is missing | Check the active profile with `hermes skills list`. If needed, use the [manual installation](#manual-installation). |
+| The answer repeats a summary | Ask which original observation could change the conclusion. Provide the passage or breakdown if it is available. |
+| Only the total is known | The total still counts. Without the group sizes and rates, the effect of the mix is open. |
+| Two sources seem to confirm one another | Check whether both repeat the same underlying statement. The count of reports can exceed the count of independent observations. |
+
 ## Other questions to try
 
 - **Documents** — “The minutes say all groups may apply. Does that mean their requests have been approved?”
@@ -60,3 +94,7 @@ The author explores and answers the interview questions without the method, then
 The method guides analysis. It cannot retrieve missing information by itself, guarantee a complete choice of comparisons or turn a single forecast into a calibration study. The host supplies any tools and source access. The method has no background process or persistent archive.
 
 [MIT license](LICENSE)
+
+## Inspect the implementation
+
+Open the [interactive guide](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html#sources) to follow a question to the exact passage behind it. The [offline HTML](walkthrough.html) includes the complete instructions and supporting files. Download it and open it locally. The [JSON manifest](walkthrough.json) records the source revision, file hashes, excerpts, alternative paths and limits. [Design and verification](DESIGN.md) explains what is covered. The reading order is illustrative. The guide never runs the displayed code.

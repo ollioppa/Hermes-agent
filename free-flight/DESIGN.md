@@ -168,3 +168,28 @@ opinion or a longer answer alone do not justify a rebuild.
 - [ChatGPT skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 - [Codex skills](https://developers.openai.com/codex/skills/) and [subagents](https://developers.openai.com/codex/subagents/)
 - [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills) and [delegation](https://hermesagent.com/docs/user-guide/features/delegation)
+
+## Reader decisions
+
+The English [quickstart](README.md#quickstart) serves someone ready to start a new flight. The [introduction](README.md#presentation) serves someone deciding whether opening the question is useful. The [offline guide](walkthrough.html) supports both. At 1366 × 768 and phone width, put the purpose, a small diagram and the next step together. Keep implementation details available behind that choice.
+
+A request to improve a proposed solution can leave the question behind it unexamined. More answers can share that starting assumption. Under the [opening and handoff rules](SKILL.md) a host can leave the proposal out, keep the real limits and let each explorer choose a direction in a separate conversation. The reader sees the original contributions and can choose a fragment before any synthesis. No guarantee of novelty or agreement. Direct chat suffices when the task and desired solution are settled.
+
+Avoid implying that this requires two personas or that authors critique each other. Preserve solo isolation by default, the explicit in-chat alternative, open or fixed aim, exact self-returns and early stops, the team interview, optional evidence timing, reader choice and the neutral opening. Keep the library case after the explanation. The operator must be able to inspect the actual handoff and distinguish a local helper from a running session.
+
+### What readers understood
+
+Seven blind readings used a fresh AI agent for each passage. Each saw the introduction or quickstart alone, without the example, the rest of the guide, a model answer or the prior conversation. We compared the readers’ own descriptions with the intended decisions above.
+
+| Path | What needed repair | Passage and result |
+| --- | --- | --- |
+| [Introduction](README.md#presentation) | “Explorers” left the identity of the participants open. A later reader asked whether they see each other’s work. | “One or two AI agents” and “By default they never see each other’s replies” made separation explicit. A fresh reader explained why leaving out the proposal matters and who chooses from the replies. |
+| [Quickstart](README.md#quickstart) | A reader could not tell whether interim ideas survive. Another was unsure which setup requires the CLI. One read a promise of different answers into the draft. | “Including interim ideas” restores visibility. The setup line separates solo CLI from the team option. The line “may question it or reach the same conclusion” allowed the last reader to describe both outcomes along with exact returns and early stopping. |
+
+The library case now follows the purpose. A seating request can keep attention on chairs. A broader aim lets a reader return to a remark about people who leave at the door. The [selection instructions](README.md#choose-what-to-follow) keep a passing interest separate from a request to continue. [Settings](README.md#choose-your-settings), [recovery](README.md#if-a-flight-cannot-start) and the [optional check](README.md#optional-evidence-check) retain the open or fixed aim, solo exception, interview and three timings. The default remains off.
+
+### What the guide checks cover
+
+The [source manifest](walkthrough.json) and offline guide carry eight files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/c1f9c1b59fd3b31777a5f2593e8450caef2f7579/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
+
+At 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, opened the settings, searched the sources and read the guide offline with JavaScript disabled. Search and file selection need JavaScript. The manual setup copied seven files into an empty directory and refused a repeat. The invitation matched its existing digest. We checked Phase 2 locally with the companion installed. These checks cover instructions and helper behavior. They leave native Hermes delivery and comprehension by human newcomers open.

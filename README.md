@@ -12,11 +12,11 @@ Eight practical projects by **Roland Chotika**, developed with AI assistance. Tu
 
 ### “Why does the AI keep refining the same idea?”
 
-- **[Free Flight](free-flight/README.md#quickstart)** includes Open Exploration. Hand everyone the same proposed solution and they may spend the whole conversation improving it. Share the aim with **Fliegt frei** and let two unnamed explorers choose their own direction, with or without a question. [Pick up any remark](free-flight/README.md#choose-what-to-follow), including one that never made the final answer. Use **Flieg frei** for solo exploration. [Try optional comparisons](free-flight/README.md#controls) or [open the walkthrough](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html).
+- **[Free Flight](free-flight/README.md#quickstart)** includes Open Exploration. Hand everyone the same proposed solution and they may spend the whole conversation improving it. Share the aim with **Fliegt frei** and let two AI agents in separate conversations choose their own direction, with or without a question. [Pick up any remark](free-flight/README.md#choose-what-to-follow), including one that never made the final answer. Use **Flieg frei** for solo exploration. [Try optional comparisons](free-flight/README.md#controls) or [open the walkthrough](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html).
 
 ### “The overall numbers improved. Did anyone get a worse result?”
 
-- **[Claim vs. Evidence](claim-vs-evidence/README.md#quickstart)** preserves conflicting evidence and tests the comparison behind a claim. Use it alone in Hermes or choose when it joins a Free Flight. [Try a worked example](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html).
+- **[Claim vs. Evidence](claim-vs-evidence/README.md#quickstart)** keeps the exception a summary might leave out and tests whether it changes the conclusion. Use it alone in Hermes or choose when it joins a Free Flight. [Try a worked example](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html).
 
 ### “I need to decide what to build—and finish it properly.”
 
@@ -54,8 +54,8 @@ Choose one project; there is no shared installer or Python environment. Agent wo
 
 Each project includes a self-contained walkthrough. Open it directly below—no download or account required. You can also download the HTML from the repository for offline use. No project code runs when you open it.
 
-- [Claim vs. Evidence walkthrough](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html)
-- [Free Flight walkthrough](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html)
+- [Claim vs. Evidence walkthrough](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html) · [Quickstart](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html#try) · [Explore sources](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html#sources) · [Manifest](claim-vs-evidence/walkthrough.json)
+- [Free Flight walkthrough](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html) · [Quickstart](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html#try) · [Explore sources](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html#sources) · [Manifest](free-flight/walkthrough.json)
 - [Discovery walkthrough](https://ollioppa.github.io/Hermes-agent/project-discovery/walkthrough.html)
 - [Council walkthrough](https://ollioppa.github.io/Hermes-agent/decision-council/walkthrough.html)
 - [Delivery walkthrough](https://ollioppa.github.io/Hermes-agent/delivery-workflow/walkthrough.html)
@@ -63,7 +63,7 @@ Each project includes a self-contained walkthrough. Open it directly below—no 
 - [Radar walkthrough](https://ollioppa.github.io/Hermes-agent/opportunity-radar/walkthrough.html)
 - [Documentation method walkthrough](https://ollioppa.github.io/Hermes-agent/documentation-guide/walkthrough.html)
 
-Claim vs. Evidence uses a synthetic comparison. Free Flight embeds its skill text directly. The six earlier walkthroughs describe a pinned source snapshot, not a recorded live run. Their shared navigation currently uses German labels; the new user guides are English. The manifests beside the HTML retain the source references for technical inspection.
+All eight walkthroughs refer to a fixed source revision. They show how each project works without running it. Free Flight and Claim vs. Evidence have English navigation and searchable offline sources. The other six use German navigation. The comparison in Claim vs. Evidence uses invented numbers. Each HTML file has a JSON manifest alongside it.
 
 <details>
 <summary><strong>Verification, provenance and limits</strong></summary>

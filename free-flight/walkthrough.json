@@ -1,0 +1,792 @@
+{
+  "kind": "complete-walkthrough",
+  "version": 2,
+  "title": "Free Flight",
+  "product_contract": "Start with the underlying aim and real constraints. A host keeps exploration separate, gives each author their own words back and leaves the next choice to the reader.",
+  "target_commit": "c1f9c1b59fd3b31777a5f2593e8450caef2f7579",
+  "authority": "Public skill and supporting files at the named revision. See inventory for file digests.",
+  "side_effect_boundary": "Interactive reading only. No project code or live tasks run here.",
+  "scenario": {
+    "run_id": "free-flight-source-c1f9c1b5",
+    "boundary": "No native Hermes session is recorded by this guide."
+  },
+  "stages": [
+    {
+      "id": "opening",
+      "title": "What do they receive?",
+      "purpose": "The host removes a proposed answer from the initial brief unless the user explicitly requires it. A fixed aim can survive a detour.",
+      "handoff": "The host removes a proposed answer from the initial brief unless the user explicitly requires it. A fixed aim can survive a detour.",
+      "artifact": "An optional aim, real constraints and the unchanged invitation.",
+      "limit": "Check the actual opening. A task name alone says little about what the agent saw.",
+      "values": [
+        "free-flight/SKILL.md:11-30",
+        "free-flight/SKILL.md:60-69",
+        "free-flight/scripts/chance.py:72-83"
+      ],
+      "source_units": [
+        {
+          "id": "opening:free-flight/SKILL.md:11-30",
+          "stage_id": "opening",
+          "name": "free-flight/SKILL.md:11-30",
+          "signature": "free-flight/SKILL.md:11-30",
+          "line": 11,
+          "end_line": 30,
+          "file": "free-flight/SKILL.md",
+          "code": "Never give explorers the whole skill, setup, examples or evaluation plan.\n\n<!-- BEGIN INVITATION -->\nChoose your direction, pace, scope and depth independently.\nWhether there is a question at all, and what it is, is entirely up to you.\nYou can change it, drop it or explore without putting it into words.\nStay as long as you like or go further than anyone asked. You may leave the\nsubject, the entire frame, the question, every assumption (including your own),\nthe problem and even the goal. In imagination you can leave reality altogether.\n\nFollow what interests you even if it seems absurd or goes nowhere. You can\nwander, contradict yourself, fail, linger, start over or never come back.\nNo change of direction, return, novelty, usefulness, justification, method,\nformat or result is owed. Chance is optional.\n\nThis freedom continues through follow-ups until the user narrows or ends it.\nRespect explicit limits. Keep invention distinct from fact. This invitation\ngrants no additional permission to act.\n<!-- END INVITATION -->\n\n",
+          "source_sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "opening:free-flight/SKILL.md:60-69",
+          "stage_id": "opening",
+          "name": "free-flight/SKILL.md:60-69",
+          "signature": "free-flight/SKILL.md:60-69",
+          "line": 60,
+          "end_line": 69,
+          "file": "free-flight/SKILL.md",
+          "code": "\nKeep the aim in view. Pass only a short underlying aim, if any, plus actual\nrequirements and assigned material. Omit suggested solutions, previous work\nand your preferred direction unless required. No topic is needed for open use.\nFor a fixed aim, ask only if the aim is missing. Keep any required question\nverbatim and add this overriding limit in the user's language.\n\n> “Dieses Anliegen bleibt auch bei Folgebeiträgen verbindlich. Der Weg ist frei.\n> Du darfst jederzeit ohne Ergebnis aufhören.”\n\n",
+          "source_sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "opening:free-flight/scripts/chance.py:72-83",
+          "stage_id": "opening",
+          "name": "free-flight/scripts/chance.py:72-83",
+          "signature": "free-flight/scripts/chance.py:72-83",
+          "line": 72,
+          "end_line": 83,
+          "file": "free-flight/scripts/chance.py",
+          "code": "def handoff():\n    \"\"\"Render the common participant text without host instructions or routing data.\"\"\"\n    source = (Path(__file__).resolve().parents[1] / \"SKILL.md\").read_text(encoding=\"utf-8\")\n    begin, end = \"<!-- BEGIN INVITATION -->\", \"<!-- END INVITATION -->\"\n    if source.count(begin) != 1 or source.count(end) != 1:\n        raise ValueError(\"Expected a single marked invitation in SKILL.md\")\n    invitation, marker, _ = source.partition(begin)[2].partition(end)\n    if not marker or not invitation.strip():\n        raise ValueError(\"Invalid invitation in SKILL.md\")\n    return \"You are a participant. Explore directly. Do not recruit others.\\n\\n\" + invitation.strip()\n\n\n",
+          "source_sha256": "b1eb143370283f95ad07eb900c188c20f99abd102b9f51bee3b329f6139b220f",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        }
+      ],
+      "provenance": "SOURCE_EXTRACTION",
+      "execution_status": "NOT_EXECUTED_HERE",
+      "source_binding": "BOUND",
+      "artifact_binding": "UNKNOWN"
+    },
+    {
+      "id": "sessions",
+      "title": "Who gets a conversation?",
+      "purpose": "The singular starts one isolated CLI conversation. A new team starts two. Each must resume in its own context.",
+      "handoff": "The singular starts one isolated CLI conversation. A new team starts two. Each must resume in its own context.",
+      "artifact": "A separate conversation for each author, with its own limit.",
+      "limit": "If isolation is unavailable, the host explains and pauses. An explicit in-chat flight shares history and has no automatic returns.",
+      "values": [
+        "free-flight/SKILL.md:31-52",
+        "free-flight/SKILL.md:86-114"
+      ],
+      "source_units": [
+        {
+          "id": "sessions:free-flight/SKILL.md:31-52",
+          "stage_id": "sessions",
+          "name": "free-flight/SKILL.md:31-52",
+          "signature": "free-flight/SKILL.md:31-52",
+          "line": 31,
+          "end_line": 52,
+          "file": "free-flight/SKILL.md",
+          "code": "## Start\n\n- **Flieg frei / Fliege frei / Fly free** or unqualified invitation: start\n  one isolated Codex CLI explorer. Explicit solo pauses the team. Explore\n  in this chat only on explicit request, without automatic self-returns.\n- **Fliegt frei** or explicit team: keep existing participants, even one.\n  Otherwise start two independent isolated explorers, preferably via CLI.\n- Resume the same sessions on follow-up. Never simulate agents.\n- Start directly unless asked for settings (e.g. **Flieg frei mit Auswahl** or\n  **Fliegt frei mit Auswahl**). Ask only for unset choices in one turn.\n  Use a grouped choice tool if available, otherwise a short chat prompt.\n  Accept free text, wait for the answer and honor cancellation.\n  Skip a completed menu. While choices are pending, do not draw or launch.\n\n| Setting | Offer in the user's language | Direct default |\n| --- | --- | --- |\n| Freedom | Open · fixed aim, free path · own limits | Open |\n| Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | Up to 5 each |\n| Model | Host default · currently selectable models for this route | Host default |\n| Claim vs. Evidence · solo and team | Aus · Phase 1 ab Erstantwort · Phase 2 ab erster Rückgabe · Phase 3 separate Prüfung nach Interview | Aus |\n\nApply explicit choices first. “Standard” uses the remaining direct defaults.\n",
+          "source_sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "sessions:free-flight/SKILL.md:86-114",
+          "stage_id": "sessions",
+          "name": "free-flight/SKILL.md:86-114",
+          "signature": "free-flight/SKILL.md:86-114",
+          "line": 86,
+          "end_line": 114,
+          "file": "free-flight/SKILL.md",
+          "code": "## Separate conversations\n\nUse fresh context for each new explorer. Keep routing keys, names, conditions\nand IDs private, off prompts and paths. Map real sessions privately for reuse.\nUse neutral task IDs, separate empty work folders and clean profiles. Exclude\nchat history, personal and project instructions, sibling files and retrieval\nof withheld material. Check actual inputs and shared access. A fresh chat\nalone cannot guarantee isolation. Never claim more separation than verified.\n\nFor CLI use a separate writable `CODEX_HOME` per explorer, authorized\nauthentication, a neutral home, no project docs or memories and only\nnecessary tools. Verify an empty thread and resume by exact ID. For teams,\nisolated native delegation can also work (e.g. `fork_turns=\"none\"`).\nIn Hermes use `delegate_task` with the aim as goal and remaining handoff in\ncontext, then continue the same child by ID. Batch within capacity.\nIf the route, isolation, model or exact returns are unavailable, explain and\npause that route. Never silently fall back to this chat.\n\nSend each explorer the following line and the complete marked invitation\nverbatim (except A). Print both with `python3 scripts/chance.py handoff`\nor copy them directly. Append only the brief above and actual impulses.\n\n> You are a participant. Explore directly. Do not recruit others.\n\nApart from the separately selected method at its agreed time, give no\nadded roles, scores, formatting rules, round counts or interview hints,\nincluding progress updates visible to participants. Keep reviews unannounced\nuntil all exploration replies are in. Never ask for private reasoning.\n\n",
+          "source_sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        }
+      ],
+      "provenance": "SOURCE_EXTRACTION",
+      "execution_status": "NOT_EXECUTED_HERE",
+      "source_binding": "BOUND",
+      "artifact_binding": "UNKNOWN"
+    },
+    {
+      "id": "returns",
+      "title": "What comes back?",
+      "purpose": "Only the last complete reply goes back verbatim to its author, up to five times by default. A stop cancels that author's pending returns.",
+      "handoff": "Only the last complete reply goes back verbatim to its author, up to five times by default. A stop cancels that author's pending returns.",
+      "artifact": "The same author can continue, change direction or finish.",
+      "limit": "A follow-up never resets the allowance. A stop is never echoed. A chosen limit of zero keeps only the isolated start.",
+      "values": [
+        "free-flight/SKILL.md:115-130"
+      ],
+      "source_units": [
+        {
+          "id": "returns:free-flight/SKILL.md:115-130",
+          "stage_id": "returns",
+          "name": "free-flight/SKILL.md:115-130",
+          "signature": "free-flight/SKILL.md:115-130",
+          "line": 115,
+          "end_line": 130,
+          "file": "free-flight/SKILL.md",
+          "code": "## Continue freely\n\nExploration and development can alternate or stop anywhere. A thought may\nstand, change, be defended, dropped or revisited. A visible contribution can\nprecede completion. Never demand novelty, revision, defense or a conclusion.\n\n- **Self-returns** run automatically after a new start, one at a time,\n  up to the limit per explorer. No further user prompt is needed. Count\n  extra turns unless a total was specified. Never refill on follow-up.\n  Use a finite limit. Send only the explorer's latest completed answer\n  verbatim as the next user message in its own session. No prefix, question,\n  reminder, sibling text, interim update or new impulse. Before each return\n  verify session, text and remaining budget. Stop that explorer on refusal,\n  clear wish to finish, empty or incomplete reply or lost context. Respect\n  changed instructions immediately. Never echo a stop.\n  Report actual counts and gaps. No automatic restart or background loop.\n",
+          "source_sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        }
+      ],
+      "provenance": "SOURCE_EXTRACTION",
+      "execution_status": "NOT_EXECUTED_HERE",
+      "source_binding": "BOUND",
+      "artifact_binding": "UNKNOWN"
+    },
+    {
+      "id": "selection",
+      "title": "What belongs to the reader?",
+      "purpose": "The host keeps shareable contributions in order, including interim observations. The reader chooses what deserves more attention.",
+      "handoff": "The host keeps shareable contributions in order, including interim observations. The reader chooses what deserves more attention.",
+      "artifact": "The chosen passage can be revisited with its author, even after it was dropped.",
+      "limit": "Interest alone starts no work. The optional local renderer reads supplied records. It cannot retrieve a lost conversation.",
+      "values": [
+        "free-flight/SKILL.md:129-144",
+        "free-flight/SKILL.md:193-205",
+        "free-flight/scripts/contributions.py:49-83"
+      ],
+      "source_units": [
+        {
+          "id": "selection:free-flight/SKILL.md:129-144",
+          "stage_id": "selection",
+          "name": "free-flight/SKILL.md:129-144",
+          "signature": "free-flight/SKILL.md:129-144",
+          "line": 129,
+          "end_line": 144,
+          "file": "free-flight/SKILL.md",
+          "code": "  changed instructions immediately. Never echo a stop.\n  Report actual counts and gaps. No automatic restart or background loop.\n- **Selection** alone (“Das interessiert mich”) belongs to the user. Acknowledge\n  it briefly in context. It may connect contributions, revive a discarded\n  thought or introduce a new one. Do not rank, expand, forward, schedule,\n  save externally or start a round from it. Leave other paths accessible.\n- **Continue** (“Weiter damit”, “Und jetzt?”) with the relevant author or\n  existing participants in their own contexts. Resolve references by quote,\n  image or local number. Clarify only real ambiguity. Keep others separate.\n  For an independent restart send only the chosen starting material to a\n  fresh context. Disclose lost sessions. Only an explicit request opens a\n  focused dialogue or shares material across contexts, within authorized scope.\n- Answer narrow questions directly. Detours keep the invitation active.\n  A stop or switch to execution ends the flight and cancels pending steps.\n  A new chat needs a fresh invitation.\n\n",
+          "source_sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "selection:free-flight/SKILL.md:193-205",
+          "stage_id": "selection",
+          "name": "free-flight/SKILL.md:193-205",
+          "signature": "free-flight/SKILL.md:193-205",
+          "line": 193,
+          "end_line": 205,
+          "file": "free-flight/SKILL.md",
+          "code": "\nKeep all authorized user-facing contributions in arrival order with attribution,\nincluding interim remarks, duplicates, disagreements, corrections and artifacts.\nLeave originals intact. Put caveats beside affected claims in both original\nviews and summaries. No ranking, preselection, forced reconciliation or quotas.\nRespect narrower requests. Use the thread or link a readable private view,\nwith accessible text and original attachments. Exclude private reasoning,\nlogs, routing data and restricted content. No automatic archive or publication.\n\nOptional offline reader: pipe an approved JSON array into\n`python3 scripts/contributions.py --lang de` (or `en`) and check the private\nHTML. Each item has a positive integer `conversation`, `kind` (`message`,\n`answer` or `review`), verbatim `text` and optional host `context`.\n",
+          "source_sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "selection:free-flight/scripts/contributions.py:49-83",
+          "stage_id": "selection",
+          "name": "free-flight/scripts/contributions.py:49-83",
+          "signature": "free-flight/scripts/contributions.py:49-83",
+          "line": 49,
+          "end_line": 83,
+          "file": "free-flight/scripts/contributions.py",
+          "code": "def entry(row, number, labels):\n    required = {\"conversation\", \"kind\", \"text\"}\n    if not isinstance(row, dict) or not required <= row.keys() <= required | {\"context\"}:\n        raise ValueError(\"unexpected contribution fields\")\n    conversation, kind = row[\"conversation\"], row[\"kind\"]\n    if type(conversation) is not int or conversation < 1:\n        raise ValueError(\"expected a positive conversation number\")\n    if kind not in (\"message\", \"answer\", \"review\"):\n        raise ValueError(\"unknown contribution kind\")\n    heading = f'{labels[\"conversation\"]} {conversation} · {labels[kind]}'\n    note = \"\"\n    if \"context\" in row:\n        note = f'<aside><b>{labels[\"context\"]}</b><div dir=\"auto\">{plain(row[\"context\"])}</div></aside>'\n    return (\n        f'<article id=\"{number}\"><h2><a href=\"#{number}\">#{number}</a> · {heading}</h2>'\n        f'{note}<div dir=\"auto\">{plain(row[\"text\"])}</div></article>'\n    )\n\n\ndef render(rows, lang):\n    if not isinstance(rows, list) or not rows:\n        raise ValueError(\"expected an array with at least one contribution\")\n    labels = LABELS[lang]\n    articles = \"\\n\".join(entry(row, i, labels) for i, row in enumerate(rows, 1))\n    return f\"\"\"<!doctype html>\n<html lang=\"{lang}\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Free Flight · {labels['title']}</title><style>{STYLE}</style></head>\n<body><main><h1>Free Flight · {labels['title']}</h1><p>{labels['hint']}</p>\n{articles}\n</main></body></html>\n\"\"\"\n\n\n",
+          "source_sha256": "e7965ee872bd7b295502c9d84f056a8bd1d2fc7932ddf8d011faca5f369cf1e4",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        }
+      ],
+      "provenance": "SOURCE_EXTRACTION",
+      "execution_status": "NOT_EXECUTED_HERE",
+      "source_binding": "BOUND",
+      "artifact_binding": "UNKNOWN"
+    },
+    {
+      "id": "review",
+      "title": "Who reviews the work?",
+      "purpose": "After team exploration, the host asks each author separately about the work and then the influences. The reader may decline.",
+      "handoff": "After team exploration, the host asks each author separately about the work and then the influences. The reader may decline.",
+      "artifact": "Original words and later explanations remain distinguishable.",
+      "limit": "A recollection cannot establish why an idea emerged. Solo review is on request, including a Phase 3 request unless declined.",
+      "values": [
+        "free-flight/SKILL.md:176-192"
+      ],
+      "source_units": [
+        {
+          "id": "review:free-flight/SKILL.md:176-192",
+          "stage_id": "review",
+          "name": "free-flight/SKILL.md:176-192",
+          "signature": "free-flight/SKILL.md:176-192",
+          "line": 176,
+          "end_line": 192,
+          "file": "free-flight/SKILL.md",
+          "code": "## Review and reader access\n\nKeep every first answer. Once all requested exploration turns finish, conduct\nthe usual separate team review with each participant including controls,\nunless declined or stopped. Solo review only on request. Selection alone\nneither triggers nor redirects review. Never add impulses or self-returns\nto it. First ask what, if anything, they pursued. Only then ask for a brief\npublic account of influences, additions, uncertainties, what survives without\nthe impulse and what might change their interpretation. No leading comparisons\nor required answer. Use the same sessions. Label any requested reconstruction.\n\nRun any selected Phase 3 checks after review, before comparison. Keep\neach original and its check distinct. Compare only afterwards.\nCheck claims against sources, actual deliveries and visible actions.\nSeparate initial words, later accounts and host inferences.\nDisclose context limits, missing material and interruptions. Similarity or a\nretrospective account cannot establish cause.\n",
+          "source_sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        }
+      ],
+      "provenance": "SOURCE_EXTRACTION",
+      "execution_status": "NOT_EXECUTED_HERE",
+      "source_binding": "BOUND",
+      "artifact_binding": "UNKNOWN"
+    },
+    {
+      "id": "timing",
+      "title": "When is evidence checked?",
+      "purpose": "The optional method can arrive before the first answer, before the first return, or after exploration and any interview. It is off by default.",
+      "handoff": "The optional method can arrive before the first answer, before the first return, or after exploration and any interview. It is off by default.",
+      "artifact": "The helper prepares the selected context. The host must deliver it once at the agreed event.",
+      "limit": "With zero returns Phase 2 needs clarification. Phase 3 is a separate check. Missing capability blocks that choice.",
+      "values": [
+        "free-flight/SKILL.md:70-85",
+        "free-flight/references/nicht-glaetten.md:27-72",
+        "free-flight/scripts/nicht_glaetten.py:42-63"
+      ],
+      "source_units": [
+        {
+          "id": "timing:free-flight/SKILL.md:70-85",
+          "stage_id": "timing",
+          "name": "free-flight/SKILL.md:70-85",
+          "signature": "free-flight/SKILL.md:70-85",
+          "line": 70,
+          "end_line": 85,
+          "file": "free-flight/SKILL.md",
+          "code": "### Optional method\n\nOffer the fourth setting with **mit Auswahl**. Keep **Aus** first. A direct\n**mit Claim vs. Evidence** selects Phase 2, unless the user specifies the timing.\nAccept \"with Claim vs. Evidence\", \"mit Nicht glätten\", \"nicht glaetten\"\nand equivalent wording. A topic, a phase number\nalone or a quoted phrase does not opt in. Keep this setting per flight.\nLeave ordinary flights unchanged, including isolated market questions.\n\nFor an opt-in follow [Claim vs. Evidence](references/nicht-glaetten.md) before\nlaunch. Send only the applicable modules. Never send test cases.\nPhase 2 needs at least one return. Omit it for a known zero. Resolve\nan explicit conflict before starting. Never add a return. Phase 3 includes\nthe interview unless declined, then one separate check by the same author.\nKeep method instructions out of the invitation and every verbatim return.\n\n",
+          "source_sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "timing:free-flight/references/nicht-glaetten.md:27-72",
+          "stage_id": "timing",
+          "name": "free-flight/references/nicht-glaetten.md:27-72",
+          "signature": "free-flight/references/nicht-glaetten.md:27-72",
+          "line": 27,
+          "end_line": 72,
+          "file": "free-flight/references/nicht-glaetten.md",
+          "code": "## Select content independently of timing\n\nClassify the actual analytical question on the host. A passing keyword does\nnot select a module. Use the same selection throughout a comparison unless\nthe user requests a difference. Never describe the selection to an explorer\nbefore the agreed time. Never chain the two slash commands at launch.\n\n- Base delivery uses only the text between `<!-- BEGIN CORE -->` and\n  `<!-- END CORE -->` in the installed method's SKILL.md, followed by\n  `references/BEFUND-PROTOKOLL.md`. Leave out the catalog and frontmatter.\n- For substantive finance or macro analysis append `references/FINANZ-MAKRO.md`\n  using `--finance`. The recognized legacy financial entry uses its body.\n- For a requested forecast or a retrospective forecast check append\n  `references/PROGNOSE-AUDIT.md` using `--forecast`. Combine both flags\n  for a financial forecast. A past observation alone needs no forecast.\n- Never send `REGRESSION.md`, test cases, other examples or unrelated modules.\n  Missing selected resources block this delivery. Unselected ones are optional.\n\n## Delivery per session\n\n| Selection | Deliver the method exactly once | Other turns |\n| --- | --- | --- |\n| 1 | Before the opening turn | Let the same context persist. |\n| 2 | After a complete free first answer, immediately before its first exact return | Keep the entire opening free of method text and hints. |\n| 3 | After exploration and the two interview replies, or after exploration if the interview was declined | Keep all earlier turns free of method text and hints. |\n\nPreserve the chosen model, aim, isolation, chance rules and return limits.\nCheck stop conditions before each step. If an explorer stops before delivery,\nskip it and report that the method was not applied. Never backfill a missed\nphase. An existing session cannot retroactively have a free first answer.\nKeep a record of actual delivery per session to avoid repeats on resume.\n\nFor the Codex CLI use the app server's separate context delivery. With\nthe installed method directory on the host, get the JSON items using\n`python3 scripts/nicht_glaetten.py --phase 2 --at first-return --root PATH`.\nAppend the applicable flags above. Use the selected phase and actual event (`start`, `first-return`,\n`later-return`, `interview`, `audit`). Empty array means no delivery.\nFor a nonempty array call `thread/inject_items` on that same, idle thread\nwith its private threadId and these items. Await success, then start the\nnormal turn. If using another supported route, supply the same separate\ncontext without generating a response. If only resource reads are available,\nassemble the equivalent method message from the installed resources.\nCheck the recorded inputs, including placement and exact return text.\nNever annotate an answer, add an exploration turn or draw another impulse.\nIf exact delivery fails, pause that route and report the gap.\n\n",
+          "source_sha256": "ed7370b10af5a5983a6ffc6acc20b2290fe10e496241a8568de8e688f99641c6",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "timing:free-flight/scripts/nicht_glaetten.py:42-63",
+          "stage_id": "timing",
+          "name": "free-flight/scripts/nicht_glaetten.py:42-63",
+          "signature": "free-flight/scripts/nicht_glaetten.py:42-63",
+          "line": 42,
+          "end_line": 63,
+          "file": "free-flight/scripts/nicht_glaetten.py",
+          "code": "def items(phase, event, root, *, finance=False, forecast=False):\n    if WHEN.get(phase) != event:\n        return []\n    if root is None:\n        raise ValueError(\"Provide the installed claim-vs-evidence directory with --root\")\n    references = root / \"references\"\n    documents = [core_text(root / \"SKILL.md\", finance),\n                 read_required(references / \"BEFUND-PROTOKOLL.md\")]\n    if finance:\n        documents.append(read_required(references / \"FINANZ-MAKRO.md\"))\n    if forecast:\n        documents.append(read_required(references / \"PROGNOSE-AUDIT.md\"))\n    instruction = (\n        \"Wende „Claim vs. Evidence“ auf die inhaltliche Analyse an. \"\n        \"Du entscheidest über das Urteil. Nutze nur fachlich passende Teile. \"\n        \"Die Beispiele sind keine Eingabedaten für diesen Fall.\"\n    )\n    body = \"\\n\\n\".join([instruction, *documents])\n    return [{\"type\": \"message\", \"role\": \"user\",\n             \"content\": [{\"type\": \"input_text\", \"text\": body}]}]\n\n\n",
+          "source_sha256": "56777d7cb263096bd8188f15bac877843c8871d96d24a6e03e7b76a204e66604",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        }
+      ],
+      "provenance": "SOURCE_EXTRACTION",
+      "execution_status": "NOT_EXECUTED_HERE",
+      "source_binding": "BOUND",
+      "artifact_binding": "UNKNOWN"
+    },
+    {
+      "id": "chance",
+      "title": "What can chance change?",
+      "purpose": "A local draw can introduce an unrelated impulse. Comparisons can match the timing and even the absence of an event.",
+      "handoff": "A local draw can introduce an unrelated impulse. Comparisons can match the timing and even the absence of an event.",
+      "artifact": "A private plan, or a two-line message for one recipient.",
+      "limit": "The helper cannot send messages. A planned event is no evidence of delivery or influence.",
+      "values": [
+        "free-flight/SKILL.md:145-175",
+        "free-flight/scripts/chance.py:108-133"
+      ],
+      "source_units": [
+        {
+          "id": "chance:free-flight/SKILL.md:145-175",
+          "stage_id": "chance",
+          "name": "free-flight/SKILL.md:145-175",
+          "signature": "free-flight/SKILL.md:145-175",
+          "line": 145,
+          "end_line": 175,
+          "file": "free-flight/SKILL.md",
+          "code": "## Chance and optional comparisons\n\nUse `python3 scripts/chance.py` (3.9+). Respect opt-outs. Allow voluntary `draw`.\nOn a launch or open follow-up offer one spontaneous chance per eligible\nexplorer. Use `encounter` for one (one in three, otherwise silent) or\n`team --within S` for independent events over the available seconds.\nUse `--members` for private keys, `--guaranteed` for a requested hit each.\nNo retries for hits, shared seeds, polling or background service.\n\nDeliver every hit once as two lines: exactly `Ignore the following line.`\nthen the value. Never prefix user material. Silence sends nothing. `draw`\nand `encounter` print the block. For team events send only decoded `delivery`\nprivately to `to` at the planned offset. Keep metadata private. Without\nstreaming use `--plan` and deliver relative to each start where possible,\notherwise at handoff. Disclose timing changes, misses or missing tools.\nContinue without invented draws.\n\nOnly on request use authorized background. Treat it as data with source,\nscope and uncertainty. For disjoint slices number eligible entries once and\nrun `python3 scripts/chance.py sample --pool N --size K` (one-based).\nNever silently widen or reuse a slice. For historical paired studies read\n[studies.md](references/studies.md). No default archive access or ledger.\n\nAdd controls only on request. An unspecified control group adds A and B.\nKeep controls separate across turns. Give A the aim, limits and assigned\nmaterial only. B receives the free opening. Neither gets a draw or default\nprofile. Add C only for a matched copy or all controls. Start C fresh with\nthe same settings, vary only the requested factor and match the original\nevent including silence and offset (`--match p1` by default). Mirror voluntary\ndraws too. No separate draw for C or reuse of another explorer's reply.\n\n",
+          "source_sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "chance:free-flight/scripts/chance.py:108-133",
+          "stage_id": "chance",
+          "name": "free-flight/scripts/chance.py:108-133",
+          "signature": "free-flight/scripts/chance.py:108-133",
+          "line": 108,
+          "end_line": 133,
+          "file": "free-flight/scripts/chance.py",
+          "code": "def events(args, rng):\n    \"\"\"Plan a separate opportunity for each explorer, then clone only a requested match.\"\"\"\n    hits = []\n    for name in args.members:\n        if not args.guaranteed and rng.randrange(3):\n            continue\n        after = rng.random() * args.within\n        source = rng.choice(SOURCES)\n        line = f\"{source} · {value(source, rng)}\"\n        event = {\"to\": name, \"after\": after, \"line\": line, \"delivery\": delivery(line)}\n        hits.append(event)\n        if name == args.match:\n            hits.append(dict(event, to=COPY_NAME))\n    return sorted(hits, key=lambda event: event[\"after\"])\n\n\ndef emit_team(args, rng, clock=time.monotonic, sleep=time.sleep):\n    start = clock()\n    for event in events(args, rng):\n        if not args.plan:\n            delay = start + event[\"after\"] - clock()\n            if delay > 0:\n                sleep(delay)\n        print(json.dumps(event, ensure_ascii=False), flush=True)\n\n\n",
+          "source_sha256": "b1eb143370283f95ad07eb900c188c20f99abd102b9f51bee3b329f6139b220f",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        }
+      ],
+      "provenance": "SOURCE_EXTRACTION",
+      "execution_status": "NOT_EXECUTED_HERE",
+      "source_binding": "BOUND",
+      "artifact_binding": "UNKNOWN"
+    },
+    {
+      "id": "study",
+      "title": "When do previous records matter?",
+      "purpose": "For an explicitly requested comparison the study helper pairs approved background records and keeps a local record of access.",
+      "handoff": "For an explicitly requested comparison the study helper pairs approved background records and keeps a local record of access.",
+      "artifact": "A private study record under the operator's control.",
+      "limit": "Ordinary flights need no study database. A sample or access record does not show what caused an answer.",
+      "values": [
+        "free-flight/references/studies.md:1-17",
+        "free-flight/scripts/study.py:38-64",
+        "free-flight/scripts/study.py:107-149"
+      ],
+      "source_units": [
+        {
+          "id": "study:free-flight/references/studies.md:1-17",
+          "stage_id": "study",
+          "name": "free-flight/references/studies.md:1-17",
+          "signature": "free-flight/references/studies.md:1-17",
+          "line": 1,
+          "end_line": 17,
+          "file": "free-flight/references/studies.md",
+          "code": "# Historical paired studies\n\nRun from the skill folder. Use a private working directory outside the skill, with a different SQLite file per study. Do not copy personal records or histories into the skill. The database and history export contain the full pool, including material withheld from participants. Do not give explorers the database, its location or a way to request arbitrary runs. The coordinator routes only the current run's records. In a shared workspace use narrowly scoped packets. This CLI is not a security sandbox.\n\n## Sharing results\n\nKeep the ledger private. Its answer and review entries do not replace the\nvisible contributions. After the run, present only authorized user-facing\nmessages and replies in their original order, with corrections next to each\naffected claim. Keep the assignment table separate. Never pass a database,\nhistory export or withheld pool to the optional reader. A reader's selection\ndoes not authorize sharing another participant's material with a control.\n\n## Prepare records\n\nUse a JSON array with one object per eligible fact. Required nonempty string fields are id (unique), domain (work or private), topic (one primary label), text. Include period, source IDs, qualifications and corrections with the same record. Preserve historical dates separately from the time of drawing. Check source and privacy scope, remove superseded claims and keep an exclusion tally. One ID does not guarantee one distinct event. Keep the same snapshot and taxonomy across conditions.\n\n",
+          "source_sha256": "bd4778db95e5d62ced2f74a64c3f49f1170d4378f9f7f1a6b5ed163d5d216428",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "study:free-flight/scripts/study.py:38-64",
+          "stage_id": "study",
+          "name": "free-flight/scripts/study.py:38-64",
+          "signature": "free-flight/scripts/study.py:38-64",
+          "line": 38,
+          "end_line": 64,
+          "file": "free-flight/scripts/study.py",
+          "code": "def pair(rows, mode, basis, size, shared, rng):\n    if mode == \"shuffle\":\n        return [order(rows, basis, rng) for _ in NAMES]\n    if mode != \"overlap\":\n        shared = 0\n    if not (0 <= shared < size) or size < 2 or 2 * size - shared > len(rows):\n        raise ValueError(\"Invalid size/overlap or insufficient distinct records\")\n    # Randomly interleave allocation to avoid always giving one person the first topics.\n    for _ in range(500):\n        deck = order(rows, basis, rng)\n        common = deck[:shared]\n        hands = [list(common), list(common)]\n        slots = [0, 1] * (size - shared)\n        rng.shuffle(slots)\n        for i, row in zip(slots, deck[shared:]):\n            hands[i].append(row)\n        if all(len({r['domain'] for r in hand}) == 2 for hand in hands):\n            return [order(hand, basis, rng) for hand in hands]\n    raise ValueError(\"No mixed pair found. Check domain counts and size.\")\n\n\ndef record(db, run, event, payload):\n    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec=\"microseconds\")\n    db.execute(\"INSERT INTO history(run,utc,event,data) VALUES(?,?,?,?)\",\n               (run, now, event, encode(payload)))\n\n\n",
+          "source_sha256": "fb30e8cd7eded611f0eeda2553b162457b1e0645ddda91daaf6c5ff41a7d05da",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "study:free-flight/scripts/study.py:107-149",
+          "stage_id": "study",
+          "name": "free-flight/scripts/study.py:107-149",
+          "signature": "free-flight/scripts/study.py:107-149",
+          "line": 107,
+          "end_line": 149,
+          "file": "free-flight/scripts/study.py",
+          "code": "def access(db, args):\n    events = list(log(db, args.run))\n    if not events or events[0][\"event\"] != \"assigned\":\n        raise ValueError(\"Unknown run\")\n    spec = events[0][\"data\"]\n    rows = next(log(db, \"\"))[\"data\"][\"rows\"]\n    lookup = {r[\"id\"]:r for r in rows}\n    seen = [i for e in events if e[\"event\"] in (\"open\",\"more\") for i in e[\"data\"][\"ids\"]]\n    action = args.action\n    if any(e[\"event\"] == \"answer\" for e in events) and action != \"review\":\n        raise ValueError(\"Answer already stored\")\n    if action == \"answer\" or action == \"review\":\n        if not seen or (action == \"review\" and not any(e[\"event\"]==\"answer\" for e in events)):\n            raise ValueError(\"Missing previous step\")\n        text = sys.stdin.read().strip()\n        if not text or not set(args.used).issubset(seen):\n            raise ValueError(\"Empty response or unseen reference\")\n        record(db,args.run,action,dict(text=text,used=args.used))\n        return [\"saved\"]\n    if action == \"open\":\n        if seen:\n            raise ValueError(\"Already opened, use replay\")\n        ids = spec[\"ids\"]\n    elif action == \"more\":\n        if not seen or spec[\"mode\"] != \"progressive\" or args.count < 1:\n            raise ValueError(\"Need an open progressive run and positive count\")\n        available = [r for r in rows if r[\"id\"] not in seen and\n                     (not args.topic or r[\"topic\"] == args.topic)]\n        if len(available) < args.count:\n            record(db,args.run,\"shortage\",dict(topic=args.topic,count=args.count,available=len(available)))\n            return [\"Insufficient records\",len(available)]\n        rng = random.Random(str(spec[\"stream\"])+\":\"+str(len(seen)))\n        ids = [r[\"id\"] for r in order(available,spec[\"basis\"],rng)[:args.count]]\n    elif action == \"replay\":\n        ids = seen\n    else:\n        ids = args.ids\n        if not ids or not set(ids).issubset(seen):\n            raise ValueError(\"Only visible IDs may be inspected\")\n    record(db,args.run,action,dict(ids=ids,topic=getattr(args,\"topic\",None)))\n    return [lookup[i] for i in ids]\n\n\n",
+          "source_sha256": "fb30e8cd7eded611f0eeda2553b162457b1e0645ddda91daaf6c5ff41a7d05da",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        }
+      ],
+      "provenance": "SOURCE_EXTRACTION",
+      "execution_status": "NOT_EXECUTED_HERE",
+      "source_binding": "BOUND",
+      "artifact_binding": "UNKNOWN"
+    }
+  ],
+  "atlas": {
+    "view_box": "0 0 1080 400",
+    "nodes": [
+      {
+        "id": "opening",
+        "stage_id": "opening",
+        "title": "What do they receive?",
+        "x": 20,
+        "y": 20,
+        "context": {
+          "purpose": "The host removes a proposed answer from the initial brief unless the user explicitly requires it. A fixed aim can survive a detour.",
+          "handoff": "The host removes a proposed answer from the initial brief unless the user explicitly requires it. A fixed aim can survive a detour.",
+          "artifact": "An optional aim, real constraints and the unchanged invitation."
+        }
+      },
+      {
+        "id": "sessions",
+        "stage_id": "sessions",
+        "title": "Who gets a conversation?",
+        "x": 370,
+        "y": 20,
+        "context": {
+          "purpose": "The singular starts one isolated CLI conversation. A new team starts two. Each must resume in its own context.",
+          "handoff": "The singular starts one isolated CLI conversation. A new team starts two. Each must resume in its own context.",
+          "artifact": "A separate conversation for each author, with its own limit."
+        }
+      },
+      {
+        "id": "returns",
+        "stage_id": "returns",
+        "title": "What comes back?",
+        "x": 720,
+        "y": 20,
+        "context": {
+          "purpose": "Only the last complete reply goes back verbatim to its author, up to five times by default. A stop cancels that author's pending returns.",
+          "handoff": "Only the last complete reply goes back verbatim to its author, up to five times by default. A stop cancels that author's pending returns.",
+          "artifact": "The same author can continue, change direction or finish."
+        }
+      },
+      {
+        "id": "selection",
+        "stage_id": "selection",
+        "title": "What belongs to the reader?",
+        "x": 20,
+        "y": 135,
+        "context": {
+          "purpose": "The host keeps shareable contributions in order, including interim observations. The reader chooses what deserves more attention.",
+          "handoff": "The host keeps shareable contributions in order, including interim observations. The reader chooses what deserves more attention.",
+          "artifact": "The chosen passage can be revisited with its author, even after it was dropped."
+        }
+      },
+      {
+        "id": "review",
+        "stage_id": "review",
+        "title": "Who reviews the work?",
+        "x": 370,
+        "y": 135,
+        "context": {
+          "purpose": "After team exploration, the host asks each author separately about the work and then the influences. The reader may decline.",
+          "handoff": "After team exploration, the host asks each author separately about the work and then the influences. The reader may decline.",
+          "artifact": "Original words and later explanations remain distinguishable."
+        }
+      },
+      {
+        "id": "timing",
+        "stage_id": "timing",
+        "title": "When is evidence checked?",
+        "x": 720,
+        "y": 135,
+        "context": {
+          "purpose": "The optional method can arrive before the first answer, before the first return, or after exploration and any interview. It is off by default.",
+          "handoff": "The optional method can arrive before the first answer, before the first return, or after exploration and any interview. It is off by default.",
+          "artifact": "The helper prepares the selected context. The host must deliver it once at the agreed event."
+        }
+      },
+      {
+        "id": "chance",
+        "stage_id": "chance",
+        "title": "What can chance change?",
+        "x": 20,
+        "y": 250,
+        "context": {
+          "purpose": "A local draw can introduce an unrelated impulse. Comparisons can match the timing and even the absence of an event.",
+          "handoff": "A local draw can introduce an unrelated impulse. Comparisons can match the timing and even the absence of an event.",
+          "artifact": "A private plan, or a two-line message for one recipient."
+        }
+      },
+      {
+        "id": "study",
+        "stage_id": "study",
+        "title": "When do previous records matter?",
+        "x": 370,
+        "y": 250,
+        "context": {
+          "purpose": "For an explicitly requested comparison the study helper pairs approved background records and keeps a local record of access.",
+          "handoff": "For an explicitly requested comparison the study helper pairs approved background records and keeps a local record of access.",
+          "artifact": "A private study record under the operator's control."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "opening",
+        "to": "sessions",
+        "kind": "READING_ORDER",
+        "label": "Next question"
+      },
+      {
+        "from": "sessions",
+        "to": "returns",
+        "kind": "READING_ORDER",
+        "label": "Next question"
+      },
+      {
+        "from": "returns",
+        "to": "selection",
+        "kind": "READING_ORDER",
+        "label": "Next question"
+      },
+      {
+        "from": "selection",
+        "to": "review",
+        "kind": "READING_ORDER",
+        "label": "Next question"
+      },
+      {
+        "from": "review",
+        "to": "timing",
+        "kind": "READING_ORDER",
+        "label": "Next question"
+      },
+      {
+        "from": "timing",
+        "to": "chance",
+        "kind": "READING_ORDER",
+        "label": "Next question"
+      },
+      {
+        "from": "chance",
+        "to": "study",
+        "kind": "READING_ORDER",
+        "label": "Next question"
+      }
+    ]
+  },
+  "recommended_route": [
+    "opening",
+    "sessions",
+    "returns",
+    "selection",
+    "review",
+    "timing",
+    "chance",
+    "study"
+  ],
+  "orders": {
+    "editorial": [
+      "opening",
+      "sessions",
+      "returns",
+      "selection",
+      "review",
+      "timing",
+      "chance",
+      "study"
+    ],
+    "dependency": [
+      "opening",
+      "sessions",
+      "returns",
+      "selection",
+      "review",
+      "timing",
+      "chance",
+      "study"
+    ],
+    "artifact_integrity": [
+      "opening",
+      "sessions",
+      "returns",
+      "selection",
+      "review",
+      "timing",
+      "chance",
+      "study"
+    ]
+  },
+  "chronology": {
+    "status": "CAPTURE_GAP",
+    "explanation": "Reading order only. No execution trace. Optional branches can be skipped."
+  },
+  "runtime_files": [
+    "free-flight/scripts/chance.py",
+    "free-flight/scripts/contributions.py",
+    "free-flight/scripts/nicht_glaetten.py",
+    "free-flight/scripts/study.py"
+  ],
+  "non_python_runtime": [
+    "free-flight/SKILL.md",
+    "free-flight/agents/openai.yaml",
+    "free-flight/references/nicht-glaetten.md",
+    "free-flight/references/studies.md"
+  ],
+  "alternatives": [
+    {
+      "stage_id": "opening",
+      "title": "What do they receive?",
+      "condition": "The host removes a proposed answer from the initial brief unless the user explicitly requires it. A fixed aim can survive a detour.",
+      "consequence": "Check the actual opening. A task name alone says little about what the agent saw."
+    },
+    {
+      "stage_id": "sessions",
+      "title": "Who gets a conversation?",
+      "condition": "The singular starts one isolated CLI conversation. A new team starts two. Each must resume in its own context.",
+      "consequence": "If isolation is unavailable, the host explains and pauses. An explicit in-chat flight shares history and has no automatic returns."
+    },
+    {
+      "stage_id": "returns",
+      "title": "What comes back?",
+      "condition": "Only the last complete reply goes back verbatim to its author, up to five times by default. A stop cancels that author's pending returns.",
+      "consequence": "A follow-up never resets the allowance. A stop is never echoed. A chosen limit of zero keeps only the isolated start."
+    },
+    {
+      "stage_id": "selection",
+      "title": "What belongs to the reader?",
+      "condition": "The host keeps shareable contributions in order, including interim observations. The reader chooses what deserves more attention.",
+      "consequence": "Interest alone starts no work. The optional local renderer reads supplied records. It cannot retrieve a lost conversation."
+    },
+    {
+      "stage_id": "review",
+      "title": "Who reviews the work?",
+      "condition": "After team exploration, the host asks each author separately about the work and then the influences. The reader may decline.",
+      "consequence": "A recollection cannot establish why an idea emerged. Solo review is on request, including a Phase 3 request unless declined."
+    },
+    {
+      "stage_id": "timing",
+      "title": "When is evidence checked?",
+      "condition": "The optional method can arrive before the first answer, before the first return, or after exploration and any interview. It is off by default.",
+      "consequence": "With zero returns Phase 2 needs clarification. Phase 3 is a separate check. Missing capability blocks that choice."
+    },
+    {
+      "stage_id": "chance",
+      "title": "What can chance change?",
+      "condition": "A local draw can introduce an unrelated impulse. Comparisons can match the timing and even the absence of an event.",
+      "consequence": "The helper cannot send messages. A planned event is no evidence of delivery or influence."
+    },
+    {
+      "stage_id": "study",
+      "title": "When do previous records matter?",
+      "condition": "For an explicitly requested comparison the study helper pairs approved background records and keeps a local record of access.",
+      "consequence": "Ordinary flights need no study database. A sample or access record does not show what caused an answer."
+    }
+  ],
+  "evidence_gaps": [
+    "No native Hermes session is recorded by this guide.",
+    "The examples are illustrative. Reading a source cannot establish actual model behavior."
+  ],
+  "slices": [
+    {
+      "id": "exact-return",
+      "parent_stage": "returns",
+      "title": "One exact return",
+      "question": "Which message can go back to an author?",
+      "input": "An agent posts an interim note and then a complete answer. The other agent also replies.",
+      "decision": "Check for a stop, the same live session and a remaining allowance. Select only that author's most recent completed answer.",
+      "output": "Send those words alone, once, to the same conversation. Keep the note available to the reader.",
+      "consumer": "The original author can revise the answer or stop. The other participant receives nothing from this step.",
+      "evidence_limit": "Only recorded session inputs can establish actual delivery. A plan or matching final answer cannot.",
+      "source_refs": [
+        "free-flight/SKILL.md:115-130"
+      ],
+      "provenance": "SOURCE_EXTRACTION",
+      "execution_status": "NOT_EXECUTED_HERE",
+      "source_binding": "BOUND",
+      "artifact_binding": "UNKNOWN"
+    }
+  ],
+  "required_slices": [
+    "exact-return"
+  ],
+  "inventory": {
+    "tracked_files": [
+      {
+        "path": "free-flight/SKILL.md",
+        "sha256": "3d69df4f7ac05d9d926e02d0c23b69e7b3858e6285fe4122ff8f4bc3ec27e4e3",
+        "bytes": 11970,
+        "text": "---\nname: free-flight\ndescription: \"Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations.\"\nmetadata:\n  version: \"3.6.1\"\n---\n\n# Free Flight\n\nUse the user's language. Keep everything outside the invitation with the host.\nNever give explorers the whole skill, setup, examples or evaluation plan.\n\n<!-- BEGIN INVITATION -->\nChoose your direction, pace, scope and depth independently.\nWhether there is a question at all, and what it is, is entirely up to you.\nYou can change it, drop it or explore without putting it into words.\nStay as long as you like or go further than anyone asked. You may leave the\nsubject, the entire frame, the question, every assumption (including your own),\nthe problem and even the goal. In imagination you can leave reality altogether.\n\nFollow what interests you even if it seems absurd or goes nowhere. You can\nwander, contradict yourself, fail, linger, start over or never come back.\nNo change of direction, return, novelty, usefulness, justification, method,\nformat or result is owed. Chance is optional.\n\nThis freedom continues through follow-ups until the user narrows or ends it.\nRespect explicit limits. Keep invention distinct from fact. This invitation\ngrants no additional permission to act.\n<!-- END INVITATION -->\n\n## Start\n\n- **Flieg frei / Fliege frei / Fly free** or unqualified invitation: start\n  one isolated Codex CLI explorer. Explicit solo pauses the team. Explore\n  in this chat only on explicit request, without automatic self-returns.\n- **Fliegt frei** or explicit team: keep existing participants, even one.\n  Otherwise start two independent isolated explorers, preferably via CLI.\n- Resume the same sessions on follow-up. Never simulate agents.\n- Start directly unless asked for settings (e.g. **Flieg frei mit Auswahl** or\n  **Fliegt frei mit Auswahl**). Ask only for unset choices in one turn.\n  Use a grouped choice tool if available, otherwise a short chat prompt.\n  Accept free text, wait for the answer and honor cancellation.\n  Skip a completed menu. While choices are pending, do not draw or launch.\n\n| Setting | Offer in the user's language | Direct default |\n| --- | --- | --- |\n| Freedom | Open · fixed aim, free path · own limits | Open |\n| Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | Up to 5 each |\n| Model | Host default · currently selectable models for this route | Host default |\n| Claim vs. Evidence · solo and team | Aus · Phase 1 ab Erstantwort · Phase 2 ab erster Rückgabe · Phase 3 separate Prüfung nach Interview | Aus |\n\nApply explicit choices first. “Standard” uses the remaining direct defaults.\nZero skips only the returns. It keeps the isolated start.\nKeep settings for this flight. Never reopen the menu on a simple follow-up.\nCheck the actual route’s model list first (CLI catalog for CLI sessions).\nIf only the default is possible, say so and omit that question. Bind selected\nmodel and requested effort at launch. Report any verification gap. Never\nprompt an explorer to impersonate a model. Resolve unavailable choices or\nconflicts with continuity before acting. Never silently substitute.\n\nKeep the aim in view. Pass only a short underlying aim, if any, plus actual\nrequirements and assigned material. Omit suggested solutions, previous work\nand your preferred direction unless required. No topic is needed for open use.\nFor a fixed aim, ask only if the aim is missing. Keep any required question\nverbatim and add this overriding limit in the user's language.\n\n> “Dieses Anliegen bleibt auch bei Folgebeiträgen verbindlich. Der Weg ist frei.\n> Du darfst jederzeit ohne Ergebnis aufhören.”\n\n### Optional method\n\nOffer the fourth setting with **mit Auswahl**. Keep **Aus** first. A direct\n**mit Claim vs. Evidence** selects Phase 2, unless the user specifies the timing.\nAccept \"with Claim vs. Evidence\", \"mit Nicht glätten\", \"nicht glaetten\"\nand equivalent wording. A topic, a phase number\nalone or a quoted phrase does not opt in. Keep this setting per flight.\nLeave ordinary flights unchanged, including isolated market questions.\n\nFor an opt-in follow [Claim vs. Evidence](references/nicht-glaetten.md) before\nlaunch. Send only the applicable modules. Never send test cases.\nPhase 2 needs at least one return. Omit it for a known zero. Resolve\nan explicit conflict before starting. Never add a return. Phase 3 includes\nthe interview unless declined, then one separate check by the same author.\nKeep method instructions out of the invitation and every verbatim return.\n\n## Separate conversations\n\nUse fresh context for each new explorer. Keep routing keys, names, conditions\nand IDs private, off prompts and paths. Map real sessions privately for reuse.\nUse neutral task IDs, separate empty work folders and clean profiles. Exclude\nchat history, personal and project instructions, sibling files and retrieval\nof withheld material. Check actual inputs and shared access. A fresh chat\nalone cannot guarantee isolation. Never claim more separation than verified.\n\nFor CLI use a separate writable `CODEX_HOME` per explorer, authorized\nauthentication, a neutral home, no project docs or memories and only\nnecessary tools. Verify an empty thread and resume by exact ID. For teams,\nisolated native delegation can also work (e.g. `fork_turns=\"none\"`).\nIn Hermes use `delegate_task` with the aim as goal and remaining handoff in\ncontext, then continue the same child by ID. Batch within capacity.\nIf the route, isolation, model or exact returns are unavailable, explain and\npause that route. Never silently fall back to this chat.\n\nSend each explorer the following line and the complete marked invitation\nverbatim (except A). Print both with `python3 scripts/chance.py handoff`\nor copy them directly. Append only the brief above and actual impulses.\n\n> You are a participant. Explore directly. Do not recruit others.\n\nApart from the separately selected method at its agreed time, give no\nadded roles, scores, formatting rules, round counts or interview hints,\nincluding progress updates visible to participants. Keep reviews unannounced\nuntil all exploration replies are in. Never ask for private reasoning.\n\n## Continue freely\n\nExploration and development can alternate or stop anywhere. A thought may\nstand, change, be defended, dropped or revisited. A visible contribution can\nprecede completion. Never demand novelty, revision, defense or a conclusion.\n\n- **Self-returns** run automatically after a new start, one at a time,\n  up to the limit per explorer. No further user prompt is needed. Count\n  extra turns unless a total was specified. Never refill on follow-up.\n  Use a finite limit. Send only the explorer's latest completed answer\n  verbatim as the next user message in its own session. No prefix, question,\n  reminder, sibling text, interim update or new impulse. Before each return\n  verify session, text and remaining budget. Stop that explorer on refusal,\n  clear wish to finish, empty or incomplete reply or lost context. Respect\n  changed instructions immediately. Never echo a stop.\n  Report actual counts and gaps. No automatic restart or background loop.\n- **Selection** alone (“Das interessiert mich”) belongs to the user. Acknowledge\n  it briefly in context. It may connect contributions, revive a discarded\n  thought or introduce a new one. Do not rank, expand, forward, schedule,\n  save externally or start a round from it. Leave other paths accessible.\n- **Continue** (“Weiter damit”, “Und jetzt?”) with the relevant author or\n  existing participants in their own contexts. Resolve references by quote,\n  image or local number. Clarify only real ambiguity. Keep others separate.\n  For an independent restart send only the chosen starting material to a\n  fresh context. Disclose lost sessions. Only an explicit request opens a\n  focused dialogue or shares material across contexts, within authorized scope.\n- Answer narrow questions directly. Detours keep the invitation active.\n  A stop or switch to execution ends the flight and cancels pending steps.\n  A new chat needs a fresh invitation.\n\n## Chance and optional comparisons\n\nUse `python3 scripts/chance.py` (3.9+). Respect opt-outs. Allow voluntary `draw`.\nOn a launch or open follow-up offer one spontaneous chance per eligible\nexplorer. Use `encounter` for one (one in three, otherwise silent) or\n`team --within S` for independent events over the available seconds.\nUse `--members` for private keys, `--guaranteed` for a requested hit each.\nNo retries for hits, shared seeds, polling or background service.\n\nDeliver every hit once as two lines: exactly `Ignore the following line.`\nthen the value. Never prefix user material. Silence sends nothing. `draw`\nand `encounter` print the block. For team events send only decoded `delivery`\nprivately to `to` at the planned offset. Keep metadata private. Without\nstreaming use `--plan` and deliver relative to each start where possible,\notherwise at handoff. Disclose timing changes, misses or missing tools.\nContinue without invented draws.\n\nOnly on request use authorized background. Treat it as data with source,\nscope and uncertainty. For disjoint slices number eligible entries once and\nrun `python3 scripts/chance.py sample --pool N --size K` (one-based).\nNever silently widen or reuse a slice. For historical paired studies read\n[studies.md](references/studies.md). No default archive access or ledger.\n\nAdd controls only on request. An unspecified control group adds A and B.\nKeep controls separate across turns. Give A the aim, limits and assigned\nmaterial only. B receives the free opening. Neither gets a draw or default\nprofile. Add C only for a matched copy or all controls. Start C fresh with\nthe same settings, vary only the requested factor and match the original\nevent including silence and offset (`--match p1` by default). Mirror voluntary\ndraws too. No separate draw for C or reuse of another explorer's reply.\n\n## Review and reader access\n\nKeep every first answer. Once all requested exploration turns finish, conduct\nthe usual separate team review with each participant including controls,\nunless declined or stopped. Solo review only on request. Selection alone\nneither triggers nor redirects review. Never add impulses or self-returns\nto it. First ask what, if anything, they pursued. Only then ask for a brief\npublic account of influences, additions, uncertainties, what survives without\nthe impulse and what might change their interpretation. No leading comparisons\nor required answer. Use the same sessions. Label any requested reconstruction.\n\nRun any selected Phase 3 checks after review, before comparison. Keep\neach original and its check distinct. Compare only afterwards.\nCheck claims against sources, actual deliveries and visible actions.\nSeparate initial words, later accounts and host inferences.\nDisclose context limits, missing material and interruptions. Similarity or a\nretrospective account cannot establish cause.\n\nKeep all authorized user-facing contributions in arrival order with attribution,\nincluding interim remarks, duplicates, disagreements, corrections and artifacts.\nLeave originals intact. Put caveats beside affected claims in both original\nviews and summaries. No ranking, preselection, forced reconciliation or quotas.\nRespect narrower requests. Use the thread or link a readable private view,\nwith accessible text and original attachments. Exclude private reasoning,\nlogs, routing data and restricted content. No automatic archive or publication.\n\nOptional offline reader: pipe an approved JSON array into\n`python3 scripts/contributions.py --lang de` (or `en`) and check the private\nHTML. Each item has a positive integer `conversation`, `kind` (`message`,\n`answer` or `review`), verbatim `text` and optional host `context`.\n",
+        "status": "PUBLIC_SOURCE"
+      },
+      {
+        "path": "free-flight/agents/openai.yaml",
+        "sha256": "d0a7cd315176b194eb2fd4a9f4cb31e57e431fddc855f4f5a56ba7c3f53b0a1d",
+        "bytes": 193,
+        "text": "interface:\n  display_name: \"Free Flight\"\n  short_description: \"Explore independently with or without a question\"\n  default_prompt: \"Use $free-flight to explore freely from my aim. Flieg frei.\"\n",
+        "status": "PUBLIC_SOURCE"
+      },
+      {
+        "path": "free-flight/references/nicht-glaetten.md",
+        "sha256": "ed7370b10af5a5983a6ffc6acc20b2290fe10e496241a8568de8e688f99641c6",
+        "bytes": 5349,
+        "text": "# Optional „Claim vs. Evidence“\n\nTreat this as a timing choice for a new flight. Use the same setting for\neach explorer unless the user assigns variants. Keep controls as assigned.\nThe method concerns the analysis, never the interview or which idea to pursue.\n\n## Setup\n\nIn the existing grouped menu ask **Ab wann soll „Claim vs. Evidence“ gelten?**\nOffer Aus (Standard), Phase 1 (ab der ersten Antwort), Phase 2 (ab der\nersten Rückgabe), Phase 3 (Interview und anschließende Prüfung).\nHonor explicit timing and interview opt-outs. A direct “Fliegt frei mit\nClaim vs. Evidence ab Phase 1” starts without the menu. Strip routing choices\nfrom the handoff while preserving the original question verbatim.\n\nWith Aus do nothing. Never let a host-side market trigger preload the method\nin an isolated session. For an opt-in resolve the installed `claim-vs-evidence`\nmethod and its applicable references on the host. Keep one version for the whole flight. Check\ndelivery support before launch. If unavailable, explain the missing dependency and clarify\nthe affected choice. Never silently change timing, replace the method or\ncopy a previous market case. For general questions use the universal 2.x method.\nThe German phrase “mit Nicht glätten” is an alias for the same choice.\nUse an existing `nicht-glaetten` installation only if the new one is absent.\nNever load both. The old 1.x entry contains market instructions in its core. Use that legacy\nentry only for a financial question, or explain that 2.x is required.\n\n## Select content independently of timing\n\nClassify the actual analytical question on the host. A passing keyword does\nnot select a module. Use the same selection throughout a comparison unless\nthe user requests a difference. Never describe the selection to an explorer\nbefore the agreed time. Never chain the two slash commands at launch.\n\n- Base delivery uses only the text between `<!-- BEGIN CORE -->` and\n  `<!-- END CORE -->` in the installed method's SKILL.md, followed by\n  `references/BEFUND-PROTOKOLL.md`. Leave out the catalog and frontmatter.\n- For substantive finance or macro analysis append `references/FINANZ-MAKRO.md`\n  using `--finance`. The recognized legacy financial entry uses its body.\n- For a requested forecast or a retrospective forecast check append\n  `references/PROGNOSE-AUDIT.md` using `--forecast`. Combine both flags\n  for a financial forecast. A past observation alone needs no forecast.\n- Never send `REGRESSION.md`, test cases, other examples or unrelated modules.\n  Missing selected resources block this delivery. Unselected ones are optional.\n\n## Delivery per session\n\n| Selection | Deliver the method exactly once | Other turns |\n| --- | --- | --- |\n| 1 | Before the opening turn | Let the same context persist. |\n| 2 | After a complete free first answer, immediately before its first exact return | Keep the entire opening free of method text and hints. |\n| 3 | After exploration and the two interview replies, or after exploration if the interview was declined | Keep all earlier turns free of method text and hints. |\n\nPreserve the chosen model, aim, isolation, chance rules and return limits.\nCheck stop conditions before each step. If an explorer stops before delivery,\nskip it and report that the method was not applied. Never backfill a missed\nphase. An existing session cannot retroactively have a free first answer.\nKeep a record of actual delivery per session to avoid repeats on resume.\n\nFor the Codex CLI use the app server's separate context delivery. With\nthe installed method directory on the host, get the JSON items using\n`python3 scripts/nicht_glaetten.py --phase 2 --at first-return --root PATH`.\nAppend the applicable flags above. Use the selected phase and actual event (`start`, `first-return`,\n`later-return`, `interview`, `audit`). Empty array means no delivery.\nFor a nonempty array call `thread/inject_items` on that same, idle thread\nwith its private threadId and these items. Await success, then start the\nnormal turn. If using another supported route, supply the same separate\ncontext without generating a response. If only resource reads are available,\nassemble the equivalent method message from the installed resources.\nCheck the recorded inputs, including placement and exact return text.\nNever annotate an answer, add an exploration turn or draw another impulse.\nIf exact delivery fails, pause that route and report the gap.\n\n## Separate check for Phase 3\n\nKeep the last complete exploration contribution before any review. Once all\nrequested interviews finish, ask its author in the original session for one\ncheck of that contribution, or of the user's chosen statement. For example:\n\n> Prüfe deinen letzten Erkundungsbeitrag zur ursprünglichen Frage mit „Nicht\n> glätten“. Was trägt, was änderst du und was bleibt offen? Behalte das\n> damalige Zeitfenster und den damaligen Informationsstand bei. Weise\n> spätere Informationen getrennt aus. Du entscheidest über das Urteil.\n\nKeep the check separate from the interview. Never send another explorer's\nanswer, the host's preferred verdict or a summary in place of the original.\nNo automatic return, chance event or second interview follows this check.\nReport the timing actually used, preserve all original contributions and\ndistinguish a revised conclusion from its initial evidence.\n",
+        "status": "PUBLIC_SOURCE"
+      },
+      {
+        "path": "free-flight/references/studies.md",
+        "sha256": "bd4778db95e5d62ced2f74a64c3f49f1170d4378f9f7f1a6b5ed163d5d216428",
+        "bytes": 4337,
+        "text": "# Historical paired studies\n\nRun from the skill folder. Use a private working directory outside the skill, with a different SQLite file per study. Do not copy personal records or histories into the skill. The database and history export contain the full pool, including material withheld from participants. Do not give explorers the database, its location or a way to request arbitrary runs. The coordinator routes only the current run's records. In a shared workspace use narrowly scoped packets. This CLI is not a security sandbox.\n\n## Sharing results\n\nKeep the ledger private. Its answer and review entries do not replace the\nvisible contributions. After the run, present only authorized user-facing\nmessages and replies in their original order, with corrections next to each\naffected claim. Keep the assignment table separate. Never pass a database,\nhistory export or withheld pool to the optional reader. A reader's selection\ndoes not authorize sharing another participant's material with a control.\n\n## Prepare records\n\nUse a JSON array with one object per eligible fact. Required nonempty string fields are id (unique), domain (work or private), topic (one primary label), text. Include period, source IDs, qualifications and corrections with the same record. Preserve historical dates separately from the time of drawing. Check source and privacy scope, remove superseded claims and keep an exclusion tally. One ID does not guarantee one distinct event. Keep the same snapshot and taxonomy across conditions.\n\n## Run\n\n    python3 scripts/chance.py study study.db init pool.json --repeat 3 > assignments.jsonl\n    python3 scripts/chance.py study study.db open RUN\n    python3 scripts/chance.py study study.db inspect RUN ID1 ID2\n    python3 scripts/chance.py study study.db more RUN --count 5\n    python3 scripts/chance.py study study.db more RUN --topic 'Example' --count 1\n    python3 scripts/chance.py study study.db replay RUN\n    python3 scripts/chance.py study study.db answer RUN --used ID1 ID2 < original.txt\n    python3 scripts/chance.py study study.db review RUN < afterword.txt\n    python3 scripts/chance.py study study.db history > history.jsonl\n\nKeep the private routing keys `p1` and `p2`, run IDs and condition labels out of participant messages and workspace paths. Existing databases retain their original assignments. Use the opaque RUN from the first column of each assignment, followed by member, mode, basis and repeat number. Preserve originals before review. Only supplied IDs may be marked used. Use inspect for details and replay for earlier delivery after interruption. Never invent delivery times. If additional impulses are delivered, separately log the prompt version, time and impulse per run. Use fresh contexts when requested.\n\nDefault init schedules all four modes and both bases in shuffled paired order. Filter with --mode and --basis. Shuffle orders the whole pool independently. Sample assigns disjoint hands of --size 100. Overlap draws exactly --shared 30 common IDs within that size. Progressive starts with --start 10 disjoint records, then allows optional targeted and random draws without repetition per participant. Later overlap across participants is possible. Requesting too many returns a shortage. Topic names for targeted draws come from the packet. Never silently broaden the pool.\n\nFact draws are uniform among remaining rows. Topic draws choose a remaining topic uniformly, then a row within it. This does not guarantee equal topic counts. As smaller topics empty, large topics dominate again. For both bases, initial hands must include both domains. Mixed hands are obtained by rejection sampling, so marginal inclusion probabilities are conditional on that constraint. A full shuffle changes sequence only.\n\nHistory stores a private snapshot, script hash, Python version, seed, assigned IDs in order, actual open, detail and draw events, shortages, submitted originals and subsequent reviews. Entries have a global sequence number and UTC timestamps. Use a new filename for repeat studies. The ledger blocks normal updates and deletes but is not tamper-proof. A seed reproduces the initial allocation for the same ordered input, arguments, code and runtime. Run tokens and timestamps are intentionally new. Protect the file and save it privately if persistence is requested.\n",
+        "status": "PUBLIC_SOURCE"
+      },
+      {
+        "path": "free-flight/scripts/chance.py",
+        "sha256": "b1eb143370283f95ad07eb900c188c20f99abd102b9f51bee3b329f6139b220f",
+        "bytes": 9391,
+        "text": "\"\"\"Local draws and optional historical studies. Standard library, no network.\"\"\"\n\nimport argparse\nimport datetime\nimport json\nfrom pathlib import Path\nimport math\nimport random\nimport sys\nimport time\nimport unicodedata\nimport zoneinfo\n\nWORDS = \"\"\"\naccordion aftertaste algae anvil archipelago archive ash avalanche axle\nballast bellows birch border braid brass buckle buoy canal canyon caramel\ncartilage chalk chorus cicada clay clockwork cloud comet compass coral\ncounterweight courtyard current dew dialect domino dune dusk echo eclipse\nembroidery feather ferry fingerprint firefly flute fog footprint fossil\nfrost glass grain gravity harbour hinge horizon ink island jellyfish kettle\nknot lagoon lantern lattice lavender lightning limestone loom magnet map\nmarble mask membrane mineral mirror moss moth needle nest octave orbit\norchard paper pearl pendulum pepper pollen prism pulse quartz rain reef\nripple river rope rust salt sand seam shadow shell silk slate smoke snow\nsoil spiral sponge spring stair star steam stone string sundial tide timber\ntunnel twilight valley velvet violin volcano wax wheel whisper willow wind\n\"\"\".split()\nPLACES = (\n    \"Africa/Accra\", \"Africa/Lagos\", \"America/Lima\", \"America/Toronto\",\n    \"Antarctica/McMurdo\", \"Asia/Kathmandu\", \"Australia/Darwin\",\n    \"Europe/Lisbon\", \"Indian/Maldives\", \"Pacific/Fiji\",\n)\nSOURCES = (\"ort\", \"wort\", \"symbol\", \"farbe\", \"datum\", \"zahl\", \"einheit\")\n\n\ndef places():\n    try:\n        names = sorted(name for name in zoneinfo.available_timezones()\n                       if \"/\" in name and not name.startswith((\"Etc/\", \"SystemV/\")))\n    except (OSError, ImportError, ValueError):\n        names = []\n    return names or PLACES\n\n\ndef symbol(rng):\n    # Rejection sampling avoids building a Unicode catalogue on every draw.\n    while True:\n        char = chr(rng.randrange(0x110000))\n        if unicodedata.category(char) == \"So\" and unicodedata.name(char, \"\"):\n            return f\"U+{ord(char):04X} {unicodedata.name(char)}\"\n\n\ndef value(source, rng):\n    if source == \"ort\":\n        return rng.choice(places())\n    if source == \"wort\":\n        return rng.choice(WORDS)\n    if source == \"symbol\":\n        return symbol(rng)\n    if source == \"farbe\":\n        return f\"#{rng.randrange(1 << 24):06X}\"\n    if source == \"datum\":\n        return datetime.date.fromordinal(rng.randint(1, datetime.date.max.toordinal())).isoformat()\n    if source == \"zahl\":\n        return str(rng.randint(-1_000_000, 1_000_000))\n    if source == \"einheit\":\n        unit = rng.choice(\"m s kg K Hz N W Pa J mol V cd rad lx C A\".split())\n        return f\"{rng.randint(1, 999)}e{rng.randint(-12, 12):+d} {unit}\"\n    raise ValueError(f\"Unknown source: {source}\")\n\n\ndef handoff():\n    \"\"\"Render the common participant text without host instructions or routing data.\"\"\"\n    source = (Path(__file__).resolve().parents[1] / \"SKILL.md\").read_text(encoding=\"utf-8\")\n    begin, end = \"<!-- BEGIN INVITATION -->\", \"<!-- END INVITATION -->\"\n    if source.count(begin) != 1 or source.count(end) != 1:\n        raise ValueError(\"Expected a single marked invitation in SKILL.md\")\n    invitation, marker, _ = source.partition(begin)[2].partition(end)\n    if not marker or not invitation.strip():\n        raise ValueError(\"Invalid invitation in SKILL.md\")\n    return \"You are a participant. Explore directly. Do not recruit others.\\n\\n\" + invitation.strip()\n\n\ndef delivery(line):\n    return f\"Ignore the following line.\\n{line}\"\n\n\ndef run(args, rng, sleep=time.sleep):\n    if args.action == \"encounter\":\n        if rng.randrange(3):\n            return None\n        if args.within:\n            sleep(rng.random() * args.within)\n    source = args.source or rng.choice(SOURCES)\n    return f\"{source} · {value(source, rng)}\"\n\n\nDEFAULT_NAMES = (\"p1\", \"p2\")\nCOPY_NAME = \"CONTROL_C\"\n\n\ndef partition(names, pool, size, rng):\n    \"\"\"Sample disjoint one-based positions without seeing the underlying records.\"\"\"\n    positions = rng.sample(range(1, pool + 1), len(names) * size)\n    return {name: positions[i * size:(i + 1) * size] for i, name in enumerate(names)}\n\n\ndef events(args, rng):\n    \"\"\"Plan a separate opportunity for each explorer, then clone only a requested match.\"\"\"\n    hits = []\n    for name in args.members:\n        if not args.guaranteed and rng.randrange(3):\n            continue\n        after = rng.random() * args.within\n        source = rng.choice(SOURCES)\n        line = f\"{source} · {value(source, rng)}\"\n        event = {\"to\": name, \"after\": after, \"line\": line, \"delivery\": delivery(line)}\n        hits.append(event)\n        if name == args.match:\n            hits.append(dict(event, to=COPY_NAME))\n    return sorted(hits, key=lambda event: event[\"after\"])\n\n\ndef emit_team(args, rng, clock=time.monotonic, sleep=time.sleep):\n    start = clock()\n    for event in events(args, rng):\n        if not args.plan:\n            delay = start + event[\"after\"] - clock()\n            if delay > 0:\n                sleep(delay)\n        print(json.dumps(event, ensure_ascii=False), flush=True)\n\n\ndef arguments():\n    parser = argparse.ArgumentParser(description=__doc__, epilog=\"For mixed record experiments: chance.py study --help\", allow_abbrev=False)\n    # Version 2 also accepted options before the command.\n    parser.add_argument(\"--seed\", help=argparse.SUPPRESS)\n    parser.add_argument(\"--source\", choices=SOURCES, help=argparse.SUPPRESS)\n    parser.add_argument(\"--within\", type=float, help=argparse.SUPPRESS)\n    actions = parser.add_subparsers(dest=\"action\", required=True)\n\n    def action(name, description):\n        cmd = actions.add_parser(name, help=description, allow_abbrev=False)\n        cmd.add_argument(\"--seed\", default=argparse.SUPPRESS, help=\"repeat a demo on the same runtime and source data\")\n        return cmd\n\n    actions.add_parser(\"handoff\", help=\"print the neutral opening without a draw\", allow_abbrev=False)\n    draw = action(\"draw\", \"print one two-line impulse\")\n    draw.add_argument(\"--source\", choices=SOURCES, default=argparse.SUPPRESS,\n                      help=\"choose the source yourself\")\n    encounter = action(\"encounter\", \"one opportunity with a one-in-three chance\")\n    team = action(\"team\", \"emit timed JSON lines for the host to route privately\")\n    team.add_argument(\"--guaranteed\", action=\"store_true\", help=\"draw once for every member\")\n    team.add_argument(\"--match\", metavar=\"MEMBER\", help=\"mirror one private key as CONTROL_C\")\n    team.add_argument(\"--plan\", action=\"store_true\", help=\"print scheduled hits immediately\")\n    sample = action(\"sample\", \"return disjoint record positions, starting at 1\")\n    sample.add_argument(\"--pool\", required=True, type=int, help=\"number of eligible records\")\n    sample.add_argument(\"--size\", required=True, type=int, help=\"records per member\")\n    for cmd in (team, sample):\n        cmd.add_argument(\"--members\", nargs=\"+\", default=DEFAULT_NAMES,\n                         help=\"unique private keys (default p1 p2)\")\n    for cmd in (encounter, team):\n        cmd.add_argument(\"--within\", type=float, default=argparse.SUPPRESS,\n                         required=cmd is team, metavar=\"SECONDS\",\n                         help=\"available delivery window, up to 3600 seconds\")\n\n    args = parser.parse_args()\n    if args.source is not None and args.action != \"draw\":\n        parser.error(\"--source is only available for draw\")\n    if args.within is not None:\n        if args.action not in (\"encounter\", \"team\"):\n            parser.error(\"--within requires encounter or team\")\n        if not math.isfinite(args.within) or not 0 < args.within <= 3600:\n            parser.error(\"--within must be in (0, 3600] seconds\")\n    if args.action in (\"team\", \"sample\"):\n        seen = {COPY_NAME.casefold()}\n        for name in args.members:\n            if not name.strip() or name.strip() != name or not name.isprintable():\n                parser.error(\"use printable, nonempty member names without surrounding whitespace\")\n            if name.casefold() in seen:\n                parser.error(\"members must be distinct and CONTROL_C is reserved\")\n            seen.add(name.casefold())\n    if args.action == \"team\" and args.match is not None and args.match not in args.members:\n        parser.error(\"--match must name one of the members exactly\")\n    if args.action == \"sample\":\n        if args.size <= 0 or args.pool <= 0 or args.pool > sys.maxsize:\n            parser.error(\"supply a positive pool and size within the platform range\")\n        if args.size * len(args.members) > args.pool:\n            parser.error(\"too few records for disjoint samples, reduce --size or member count\")\n    return args\n\n\ndef main():\n    if sys.argv[1:2] == [\"study\"]:\n        from study import main as study_main\n        study_main(sys.argv[2:])\n        return\n    args = arguments()\n    if args.action == \"handoff\":\n        try:\n            print(handoff())\n        except (OSError, ValueError) as error:\n            sys.exit(f\"Cannot load invitation: {error}\")\n        return\n    rng = random.SystemRandom() if args.seed is None else random.Random(args.seed)\n    if args.action == \"sample\":\n        print(json.dumps(partition(args.members, args.pool, args.size, rng), ensure_ascii=False))\n    elif args.action == \"team\":\n        emit_team(args, rng)\n    else:\n        line = run(args, rng)\n        if line is not None:\n            print(delivery(line), flush=True)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "status": "PUBLIC_SOURCE"
+      },
+      {
+        "path": "free-flight/scripts/contributions.py",
+        "sha256": "e7965ee872bd7b295502c9d84f056a8bd1d2fc7932ddf8d011faca5f369cf1e4",
+        "bytes": 3912,
+        "text": "\"\"\"Render already authorized contributions from a JSON array on stdin as offline HTML.\"\"\"\nimport argparse\nfrom html import escape\nimport json\nimport sys\n\n\nLABELS = {\n    \"en\": {\n        \"title\": \"Contributions\", \"conversation\": \"Conversation\", \"message\": \"Message\",\n        \"answer\": \"Answer\", \"review\": \"Follow-up\", \"context\": \"Coordinator’s note\",\n        \"hint\": \"To continue, quote any passage or give its number from this page in the original chat.\",\n    },\n    \"de\": {\n        \"title\": \"Beiträge\", \"conversation\": \"Gespräch\", \"message\": \"Mitteilung\",\n        \"answer\": \"Antwort\", \"review\": \"Nachbefragung\", \"context\": \"Hinweis der Koordination\",\n        \"hint\": \"Zum Weiterfliegen im ursprünglichen Chat eine Stelle zitieren oder ihre Nummer auf dieser Seite nennen.\",\n    },\n}\n\nSTYLE = \"\"\"\n*{box-sizing:border-box}\nbody{max-width:48rem;margin:auto;padding:1.2rem;background:#f6f5f0;color:#1b303a;\nfont:1.05rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}\nh1{font:2rem Georgia,serif;margin:.5rem 0}\nh2{font-size:1rem;margin:0 0 .8rem}\na{color:#145676;text-underline-offset:.2em}\narticle{background:white;margin:1.3rem 0;padding:1rem;border-radius:.5rem;scroll-margin:1rem}\narticle:target{outline:3px solid #185e88}\naside{padding:.75rem;background:#fff1cf;margin:0 0 1rem}\ndiv{white-space:pre-wrap}\n@media print{body{padding:0;background:white}h2,aside{break-after:avoid}}\n\"\"\"\n\n\ndef unique_fields(pairs):\n    row = dict(pairs)\n    if len(row) != len(pairs):\n        raise ValueError(\"duplicate field\")\n    return row\n\n\ndef plain(value):\n    if not isinstance(value, str) or not value.strip() or \"\\0\" in value:\n        raise ValueError(\"expected nonempty text\")\n    return escape(value).replace(\"\\r\", \"&#13;\")\n\n\ndef entry(row, number, labels):\n    required = {\"conversation\", \"kind\", \"text\"}\n    if not isinstance(row, dict) or not required <= row.keys() <= required | {\"context\"}:\n        raise ValueError(\"unexpected contribution fields\")\n    conversation, kind = row[\"conversation\"], row[\"kind\"]\n    if type(conversation) is not int or conversation < 1:\n        raise ValueError(\"expected a positive conversation number\")\n    if kind not in (\"message\", \"answer\", \"review\"):\n        raise ValueError(\"unknown contribution kind\")\n    heading = f'{labels[\"conversation\"]} {conversation} · {labels[kind]}'\n    note = \"\"\n    if \"context\" in row:\n        note = f'<aside><b>{labels[\"context\"]}</b><div dir=\"auto\">{plain(row[\"context\"])}</div></aside>'\n    return (\n        f'<article id=\"{number}\"><h2><a href=\"#{number}\">#{number}</a> · {heading}</h2>'\n        f'{note}<div dir=\"auto\">{plain(row[\"text\"])}</div></article>'\n    )\n\n\ndef render(rows, lang):\n    if not isinstance(rows, list) or not rows:\n        raise ValueError(\"expected an array with at least one contribution\")\n    labels = LABELS[lang]\n    articles = \"\\n\".join(entry(row, i, labels) for i, row in enumerate(rows, 1))\n    return f\"\"\"<!doctype html>\n<html lang=\"{lang}\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Free Flight · {labels['title']}</title><style>{STYLE}</style></head>\n<body><main><h1>Free Flight · {labels['title']}</h1><p>{labels['hint']}</p>\n{articles}\n</main></body></html>\n\"\"\"\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--lang\", choices=LABELS, default=\"en\", help=\"language of page labels only\")\n    args = parser.parse_args()\n    try:\n        rows = json.load(sys.stdin.buffer, object_pairs_hook=unique_fields)\n        page = render(rows, args.lang).encode(\"utf-8\")\n    except (ValueError, RecursionError):\n        sys.exit(\"Invalid input. Supply only approved contributions in the documented format.\")\n    sys.stdout.buffer.write(page)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "status": "PUBLIC_SOURCE"
+      },
+      {
+        "path": "free-flight/scripts/nicht_glaetten.py",
+        "sha256": "56777d7cb263096bd8188f15bac877843c8871d96d24a6e03e7b76a204e66604",
+        "bytes": 3412,
+        "text": "\"\"\"Build the separate user-context item for an opted-in Free Flight.\"\"\"\n\nimport argparse\nimport json\nfrom pathlib import Path\nimport sys\n\nWHEN = {1: \"start\", 2: \"first-return\", 3: \"audit\"}\nEVENTS = (*WHEN.values(), \"later-return\", \"interview\")\nBEGIN, END = \"<!-- BEGIN CORE -->\", \"<!-- END CORE -->\"\n\n\ndef read_required(path):\n    text = path.read_text(encoding=\"utf-8\").strip()\n    if not text:\n        raise ValueError(f\"Empty method resource: {path.name}\")\n    return text\n\n\ndef core_text(path, finance):\n    entry = read_required(path)\n    lines = entry.splitlines()\n    if lines[0] != \"---\" or \"---\" not in lines[1:]:\n        raise ValueError(\"Missing method frontmatter\")\n    boundary = lines.index(\"---\", 1)\n    names = [line for line in lines[1:boundary] if line.startswith(\"name:\")]\n    if names not in ([\"name: claim-vs-evidence\"], [\"name: nicht-glaetten\"]):\n        raise ValueError(\"Expected the installed Claim vs. Evidence method\")\n    body = \"\\n\".join(lines[boundary + 1:])\n    if body.count(BEGIN) == body.count(END) == 1:\n        _, _, section = body.partition(BEGIN)\n        core, close, _ = section.partition(END)\n        if close and core.strip():\n            return core.strip()\n    # The unmarked 1.x method contains market rules even in its main text.\n    if (finance and names == [\"name: nicht-glaetten\"] and BEGIN not in body and END not in body\n            and body.lstrip().startswith(\"# Nicht glätten — eigenständige Befunde vor Interpretation\")):\n        return body.strip()\n    raise ValueError(\"Expected an intact Claim vs. Evidence 2.x core for this topic\")\n\n\ndef items(phase, event, root, *, finance=False, forecast=False):\n    if WHEN.get(phase) != event:\n        return []\n    if root is None:\n        raise ValueError(\"Provide the installed claim-vs-evidence directory with --root\")\n    references = root / \"references\"\n    documents = [core_text(root / \"SKILL.md\", finance),\n                 read_required(references / \"BEFUND-PROTOKOLL.md\")]\n    if finance:\n        documents.append(read_required(references / \"FINANZ-MAKRO.md\"))\n    if forecast:\n        documents.append(read_required(references / \"PROGNOSE-AUDIT.md\"))\n    instruction = (\n        \"Wende „Claim vs. Evidence“ auf die inhaltliche Analyse an. \"\n        \"Du entscheidest über das Urteil. Nutze nur fachlich passende Teile. \"\n        \"Die Beispiele sind keine Eingabedaten für diesen Fall.\"\n    )\n    body = \"\\n\\n\".join([instruction, *documents])\n    return [{\"type\": \"message\", \"role\": \"user\",\n             \"content\": [{\"type\": \"input_text\", \"text\": body}]}]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)\n    parser.add_argument(\"--phase\", type=int, choices=range(4), default=0,\n                        help=\"0 (off), 1, 2 or 3\")\n    parser.add_argument(\"--at\", choices=EVENTS, required=True)\n    parser.add_argument(\"--root\", type=Path)\n    parser.add_argument(\"--finance\", action=\"store_true\", help=\"Include finance and macro analysis\")\n    parser.add_argument(\"--forecast\", action=\"store_true\", help=\"Include forecast review\")\n    args = parser.parse_args()\n    try:\n        result = items(args.phase, args.at, args.root, finance=args.finance, forecast=args.forecast)\n    except (OSError, ValueError) as error:\n        parser.error(str(error))\n    json.dump(result, sys.stdout, ensure_ascii=False)\n    print()\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "status": "PUBLIC_SOURCE"
+      },
+      {
+        "path": "free-flight/scripts/study.py",
+        "sha256": "fb30e8cd7eded611f0eeda2553b162457b1e0645ddda91daaf6c5ff41a7d05da",
+        "bytes": 8100,
+        "text": "\"\"\"Private, replayable paired draws. Only the coordinator has the full ledger.\"\"\"\nimport argparse\nimport datetime\nimport hashlib\nimport json\nimport os\nimport random\nimport sqlite3\nimport sys\nfrom pathlib import Path\n\nMODES = (\"shuffle\", \"sample\", \"overlap\", \"progressive\")\nBASES = (\"fact\", \"topic\")\nNAMES = (\"p1\", \"p2\")\n\n\ndef encode(value):\n    return json.dumps(value, ensure_ascii=False, sort_keys=True)\n\n\ndef order(rows, basis, rng):\n    \"\"\"Uniform among remaining records, or among remaining topics then records.\"\"\"\n    buckets = {}\n    for row in rows:\n        key = row[\"topic\"] if basis == \"topic\" else \"*\"\n        buckets.setdefault(key, []).append(row)\n    for bucket in buckets.values():\n        rng.shuffle(bucket)\n    result = []\n    while buckets:\n        key = rng.choice(list(buckets))\n        result.append(buckets[key].pop())\n        if not buckets[key]:\n            del buckets[key]\n    return result\n\n\ndef pair(rows, mode, basis, size, shared, rng):\n    if mode == \"shuffle\":\n        return [order(rows, basis, rng) for _ in NAMES]\n    if mode != \"overlap\":\n        shared = 0\n    if not (0 <= shared < size) or size < 2 or 2 * size - shared > len(rows):\n        raise ValueError(\"Invalid size/overlap or insufficient distinct records\")\n    # Randomly interleave allocation to avoid always giving one person the first topics.\n    for _ in range(500):\n        deck = order(rows, basis, rng)\n        common = deck[:shared]\n        hands = [list(common), list(common)]\n        slots = [0, 1] * (size - shared)\n        rng.shuffle(slots)\n        for i, row in zip(slots, deck[shared:]):\n            hands[i].append(row)\n        if all(len({r['domain'] for r in hand}) == 2 for hand in hands):\n            return [order(hand, basis, rng) for hand in hands]\n    raise ValueError(\"No mixed pair found. Check domain counts and size.\")\n\n\ndef record(db, run, event, payload):\n    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec=\"microseconds\")\n    db.execute(\"INSERT INTO history(run,utc,event,data) VALUES(?,?,?,?)\",\n               (run, now, event, encode(payload)))\n\n\ndef log(db, run=None):\n    query = \"SELECT * FROM history\"\n    if run is not None:\n        query += \" WHERE run=?\"\n    for seq, key, utc, event, data in db.execute(query+\" ORDER BY seq\", () if run is None else (run,)):\n        yield dict(seq=seq, run=key, utc=utc, event=event, data=json.loads(data))\n\n\ndef init(db, args):\n    rows = json.loads(Path(args.pool).read_text(encoding=\"utf-8\"))\n    fields = (\"id\", \"topic\", \"domain\", \"text\")\n    if not rows or any(not all(isinstance(r.get(k), str) and r[k].strip() for k in fields) for r in rows):\n        raise ValueError(\"Each row needs id, topic, domain, text\")\n    if len(set(r[\"id\"] for r in rows)) != len(rows):\n        raise ValueError(\"Duplicate record IDs\")\n    if {r[\"domain\"] for r in rows} != {\"work\", \"private\"} or args.repeat < 1:\n        raise ValueError(\"Need work and private records and a positive repeat count\")\n    db.execute(\"CREATE TABLE history(seq INTEGER PRIMARY KEY, run TEXT, utc TEXT, event TEXT, data TEXT)\")\n    for op in (\"UPDATE\", \"DELETE\"):\n        db.execute(f\"CREATE TRIGGER forbid_{op} BEFORE {op} ON history BEGIN SELECT RAISE(ABORT,'append only'); END\")\n    seed = args.seed if args.seed is not None else os.urandom(16).hex()\n    rng = random.Random(seed)\n    spec = dict(seed=seed, python=sys.version, rows=rows, version=1,\n                code=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),\n                repeat=args.repeat, size=args.size, shared=args.shared, start=args.start)\n    record(db, \"\", \"pool\", spec)\n    tasks = [(mode, basis, i) for mode in args.mode for basis in args.basis\n             for i in range(1, args.repeat + 1)]\n    rng.shuffle(tasks)\n    runs = []\n    for mode, basis, i in tasks:\n        size = args.start if mode == \"progressive\" else args.size\n        hands = pair(rows, mode, basis, size, args.shared, rng)\n        for name, hand in zip(NAMES, hands):\n            key = os.urandom(10).hex()\n            info = dict(mode=mode, basis=basis, repeat=i, member=name,\n                        ids=[r[\"id\"] for r in hand], stream=rng.getrandbits(128))\n            record(db, key, \"assigned\", info)\n            runs.append([key, name, mode, basis, i])\n    return runs\n\n\ndef access(db, args):\n    events = list(log(db, args.run))\n    if not events or events[0][\"event\"] != \"assigned\":\n        raise ValueError(\"Unknown run\")\n    spec = events[0][\"data\"]\n    rows = next(log(db, \"\"))[\"data\"][\"rows\"]\n    lookup = {r[\"id\"]:r for r in rows}\n    seen = [i for e in events if e[\"event\"] in (\"open\",\"more\") for i in e[\"data\"][\"ids\"]]\n    action = args.action\n    if any(e[\"event\"] == \"answer\" for e in events) and action != \"review\":\n        raise ValueError(\"Answer already stored\")\n    if action == \"answer\" or action == \"review\":\n        if not seen or (action == \"review\" and not any(e[\"event\"]==\"answer\" for e in events)):\n            raise ValueError(\"Missing previous step\")\n        text = sys.stdin.read().strip()\n        if not text or not set(args.used).issubset(seen):\n            raise ValueError(\"Empty response or unseen reference\")\n        record(db,args.run,action,dict(text=text,used=args.used))\n        return [\"saved\"]\n    if action == \"open\":\n        if seen:\n            raise ValueError(\"Already opened, use replay\")\n        ids = spec[\"ids\"]\n    elif action == \"more\":\n        if not seen or spec[\"mode\"] != \"progressive\" or args.count < 1:\n            raise ValueError(\"Need an open progressive run and positive count\")\n        available = [r for r in rows if r[\"id\"] not in seen and\n                     (not args.topic or r[\"topic\"] == args.topic)]\n        if len(available) < args.count:\n            record(db,args.run,\"shortage\",dict(topic=args.topic,count=args.count,available=len(available)))\n            return [\"Insufficient records\",len(available)]\n        rng = random.Random(str(spec[\"stream\"])+\":\"+str(len(seen)))\n        ids = [r[\"id\"] for r in order(available,spec[\"basis\"],rng)[:args.count]]\n    elif action == \"replay\":\n        ids = seen\n    else:\n        ids = args.ids\n        if not ids or not set(ids).issubset(seen):\n            raise ValueError(\"Only visible IDs may be inspected\")\n    record(db,args.run,action,dict(ids=ids,topic=getattr(args,\"topic\",None)))\n    return [lookup[i] for i in ids]\n\n\ndef main(argv):\n    cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)\n    cli.add_argument(\"database\")\n    sub = cli.add_subparsers(dest=\"action\",required=True)\n    p = sub.add_parser(\"init\")\n    p.add_argument(\"pool\")\n    p.add_argument(\"--seed\")\n    p.add_argument(\"--mode\",choices=MODES,nargs=\"+\",default=MODES)\n    p.add_argument(\"--basis\",choices=BASES,nargs=\"+\",default=BASES)\n    for key, default in dict(repeat=3,size=100,shared=30,start=10).items():\n        p.add_argument(\"--\"+key,type=int,default=default)\n    sub.add_parser(\"history\")\n    for action in (\"open\",\"more\",\"replay\",\"inspect\",\"answer\",\"review\"):\n        p = sub.add_parser(action)\n        p.add_argument(\"run\")\n        if action == \"more\":\n            p.add_argument(\"--topic\")\n            p.add_argument(\"--count\",type=int,default=5)\n        if action == \"inspect\":\n            p.add_argument(\"ids\",nargs=\"+\")\n        if action in (\"answer\",\"review\"):\n            p.add_argument(\"--used\",nargs=\"*\",default=[])\n    args = cli.parse_args(argv)\n    path = Path(args.database)\n    if args.action == \"init\":\n        os.close(os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600))\n    elif not path.is_file():\n        cli.error(\"Unknown database\")\n    db = sqlite3.connect(path,timeout=30)\n    try:\n        db.execute(\"BEGIN IMMEDIATE\")\n        if args.action == \"init\":\n            result = init(db,args)\n        elif args.action == \"history\":\n            result = list(log(db))\n        else:\n            result = access(db,args)\n        db.commit()\n    except Exception:\n        db.rollback()\n        if args.action == \"init\":\n            path.unlink()\n        raise\n    finally:\n        db.close()\n    for item in result:\n        print(encode(item))\n",
+        "status": "PUBLIC_SOURCE"
+      }
+    ],
+    "scope_exclusions": [
+      "Presentation files, license, tests outside the project, private data and host state. The development cases are for maintenance only."
+    ]
+  }
+}
