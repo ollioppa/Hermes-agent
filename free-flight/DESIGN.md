@@ -1,4 +1,4 @@
-# Free Flight 3.10.0
+# Free Flight 3.11.0
 
 ## Decision
 
@@ -34,7 +34,7 @@ Even a valued solution can stay behind. A summary cannot restore a session.
 
 ## Who starts the next turn?
 
-A new solo flight starts one isolated Codex CLI session. A new team starts
+After the preview and reply, a new solo flight starts one isolated Codex CLI session. A new team starts
 two independent isolated sessions, preferably via CLI. The host can see the
 current chat. Explorers receive only the agreed handoff. Check the actual
 context and access for each session. If the route is unavailable, pause
@@ -45,9 +45,27 @@ consent and has no automatic returns. Resume existing sessions on follow-up.
 
 [Start](SKILL.md#start) exposes two values. H bounds which assumptions an explorer may leave behind. It also picks the initial feedback mode and method timing from the [five presets](README.md#choose-your-settings). R caps the number of additional opportunities per explorer. The presets are design choices. Observations from individual flights cannot establish a causal effect on creativity, rigor or distance traveled.
 
-[The resolver](scripts/controls.py) accepts the host-separated routing clause. It never interprets the assignment or answers as permission to act. A host may normalize ordinary language into the same inputs. A bare trigger resolves H5 R5 without asking. A requested setup waits for missing fields. An explicit legacy limit outside the slider uses `--returns`. Keep model, effort, consent and timing overrides local to this flight.
+[The resolver](scripts/controls.py) now proposes settings and waits. The host
+distinguishes a direct invitation from a mention, explanation or quoted
+material. It keeps the topic outside the parser. A bare name, full preset and
+a host selection with no argument each open the same preview. Gathering data,
+discovery of worker capabilities, random draws, tools and delegation wait for a
+separate direct reply. Do not pass an answer extracted from the initial text.
 
-[The panel](references/controls.html) runs offline. Its marked content also supplies the inline view. It only prepares text for the user to send. Hermes uses one text exchange before delegation. No polling, persistence or automatic handoff. The host retains the budget and provenance. The helper can propose a single return, and only the host can count a confirmed delivery.
+A go-ahead accepts the proposal. New instructions can change it and proceed.
+A topic in question form is valid. A question about the controls, a request to
+inspect them or an unresolved choice stays on hold. Cancel discards the
+proposal. A follow-up during a flight uses the same session and remaining
+budget. A new flight gets its own preview.
+
+The host interprets arbitrary wording and supplies only normalized routing
+clauses. The helper validates bounded choices and familiar settings phrases.
+It cannot verify authorship or run an agent. The host owns the turn boundary,
+consent, availability, requested method, model, tool restrictions and budget.
+
+[The panel](references/controls.html) prepares a reply for a waiting chat.
+Copying a reply never sends it. English settings use ordinary words. Existing
+codes and German choices still work. In Hermes, use the same flow in text.
 
 A visible message, a finished turn and an ended exploration are distinct.
 Within a turn, sharing an interim observation need not end the work. After
@@ -211,14 +229,40 @@ Both the quickstart and the introduction now allow the first useful question to 
 
 The host already supports this path through [selection and continuation](SKILL.md#continue-freely) and [separate interviews and attribution](SKILL.md#review-and-reader-access). Preserve the interview opt-out, same-session requirement and the distinction between expressed interest and an explicit request. An exhausted automatic allowance does not close a conversation. A stop still ends the flight.
 
+### First visit in 3.11.0
+
+A new English-speaking reader previously had to learn a second command and
+could trigger research while trying to find the controls. Both quickstarts now
+lead with the product name and a pause. The first screen explains what proceeds,
+what stays on hold and what the reader will see. A first visit should work with
+a topic alone as the second message. Asking for an explanation should never
+supply an aim accidentally. Advanced limits are under settings. The introductory
+example still leaves room for a different question during or after the interview.
+
+#### What changed after the English walkthrough
+
+Three independent English-language agent simulations covered first contact,
+the actual Codex preview and a quickstart without the example. One asked how
+the tool worked before requesting a flight. Another correctly recognized
+the pause but wondered whether a topic would start the flight and whether the
+follow-ups were visible. The preview now makes both explicit. A third
+expected a plan after the name and a start after a question about a park.
+We clarified who interviews the agents and spelled out the command-line
+requirement. These were simulated readers, not a usability study with people.
+
+The fresh Codex test held both a complete preset and a two-agent request,
+cancelled cleanly and continued an explicitly in-chat exploration without
+another preview. A restricted environment paused after Go when it could not
+provide isolation. A separate integrated test ran a real isolated agent with
+web disabled, returned its first reply exactly and stopped at its limit.
+All 220 Hermes command cases held their initial settings until a later reply.
+Native Hermes model delivery and consumer ChatGPT displays remain live checks.
+
 ### Command language in 3.10.0
 
-`Fly free` starts solo. `Fly free together` starts a team. Add `with settings`
-to choose altitude and range. The panel, copied command and follow-up cue
-use the same language. Bare H/R settings inherit the active flight language
-when the host supplies it. [German aliases](references/german.md) retain
-their previous behavior. Language never changes the phase, return budget,
-participant invitation or the text sent back in Mirror mode.
+The former English commands and [German equivalents](references/german.md)
+remain supported. In 3.11.0 they prefill the preview. The opening, language
+choice, evidence timing and individual budgets are unchanged.
 
 The Hermes command tests covered 220 combinations across both languages,
 solo and team, all five altitudes and all eleven ranges. Every direct start
@@ -236,7 +280,7 @@ The unchanged opening, both return modes and method timing were compared with th
 
 ### What the guide checks cover
 
-The [source manifest](walkthrough.json) and offline guide carry sixteen files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/39eeeca16c86635fb4965c0144627bb55a7c67fa/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
+The [source manifest](walkthrough.json) and offline guide carry sixteen files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/8f02b666ea0e516dc2c52e1ca47d542c06e2c8b1/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
 
 During earlier guide checks at 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, opened the settings, searched the sources and read the guide offline with JavaScript disabled. Search and file selection need JavaScript. The earlier setup copied nine files. The 3.8.0 setup copied all twelve runtime files to fresh Codex and Hermes profiles and refused duplicate installation. The invitation matched its existing digest. We checked Phase 2 locally with the companion installed. These checks cover instructions and helper behavior. They leave native Hermes delivery and comprehension by human newcomers open.
 
