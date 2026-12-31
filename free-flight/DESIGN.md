@@ -24,6 +24,8 @@ for the host. Never give that copy to an explorer.
 | 2a · Select | The reader can notice a fragment, a discarded idea or a connection nobody has stated. | Interest alone authorizes no elaboration, forwarding, persistent record or further turn. Keep all other material accessible. |
 | 3 · Discuss | On request, address a chosen question with its author or bring specified people into dialogue. | Share only authorized material. A participant who has seen it can no longer be independent of it. |
 
+An interview can be the first place an agent voices an assumption. Comparing interviews may give the reader a question of their own. An explicit follow-up can also produce a new idea in the original session, even with no automatic returns left. Preserve who said what and when. A later idea does not show that the author had it in mind earlier. The interview itself adds no automatic returns.
+
 The reader may return to any moment or leave the thought alone. Continuing
 with the same author retains history, including later objections. Exploring
 an earlier possibility is possible there. To remove the influence of prior
@@ -64,7 +66,7 @@ There is no background process.
 - Keep the ordinary team review separate. Wait for requested exploration to
   finish, then ask privately about the work already done and only afterwards
   about influences and uncertainty. Respect opt-outs. Solo review is on request,
-  including preset or explicit Phase 3 unless declined.
+  and included with preset or explicit Phase 3 unless declined.
   Never turn a reader's passing remark into a review question.
 - A stop or a switch to execution cancels pending exploration and review.
   A short factual detour alone keeps the invitation active.
@@ -201,6 +203,12 @@ Seven blind readings used a fresh AI agent for each passage. Each saw the introd
 | [Quickstart](README.md#quickstart) | A reader could not tell whether interim ideas survive. Another was unsure which setup requires the CLI. One read a promise of different answers into the draft. | “Including interim ideas” restores visibility. The setup line separates solo CLI from the team option. The line “may question it or reach the same conclusion” allowed the last reader to describe both outcomes along with exact returns and early stopping. |
 
 The library case now follows the purpose. A seating request can keep attention on chairs. A broader aim lets a reader return to a remark about people who leave at the door. The [selection instructions](README.md#choose-what-to-follow) keep a passing interest separate from a request to continue. [Settings](README.md#choose-your-settings), [recovery](README.md#if-a-flight-cannot-start) and the [optional check](README.md#optional-evidence-check) retain the open or fixed aim, solo exception, interview and three timings. The default H5 flight leaves the method off.
+
+### Where the next question can come from
+
+Both the quickstart and the introduction now allow the first useful question to emerge during the interview or later. The introduction also identifies the reader as a possible source. The [library example](README.md#choose-what-to-follow) separates counting early exits, questioning what a short visit means, and checking the view from the entrance. The last suggestion follows a reader’s question. It would be misleading to credit it to the original reply or the interview. The example is illustrative. We checked both openings at 375 and 1366 pixels and ran the numbered example. Entry 3 records the interview and entry 4 the later reply.
+
+The host already supports this path through [selection and continuation](SKILL.md#continue-freely) and [separate interviews and attribution](SKILL.md#review-and-reader-access). Preserve the interview opt-out, same-session requirement and the distinction between expressed interest and an explicit request. An exhausted automatic allowance does not close a conversation. A stop still ends the flight.
 
 ### What the guide checks cover
 
