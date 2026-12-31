@@ -2,7 +2,7 @@
   "kind": "complete-walkthrough",
   "version": 2,
   "title": "Free Flight",
-  "product_contract": "The host applies two ceilings, keeps each author in a separate conversation and leaves selection to the reader.",
+  "product_contract": "The host applies two ceilings and keeps authors separate. The reader can follow a shared remark or a new question that emerges in the interview or afterwards.",
   "target_commit": "081f44801d6382df685473264fc5f4b3d1547f0b",
   "authority": "Public skill and supporting files at the named revision. See inventory for file digests.",
   "side_effect_boundary": "Interactive reading only. No project code or live tasks run here.",
@@ -185,7 +185,7 @@
       "purpose": "A mirror sends only the latest complete reply. H3 and H4 send only the literal “und jetzt?” by default. Check the author and remaining returns every time.",
       "handoff": "A mirror sends only the latest complete reply. H3 and H4 send only the literal “und jetzt?” by default. Check the author and remaining returns every time.",
       "artifact": "The same author can continue, change direction or finish.",
-      "limit": "A follow-up never resets the allowance. A stop is never echoed. A chosen limit of zero keeps only the isolated start.",
+      "limit": "R0 skips automatic returns. Interviews and explicit follow-ups remain possible. A follow-up never resets the allowance. A stop ends the flight.",
       "values": [
         "free-flight/SKILL.md:172-194",
         "free-flight/SKILL.md:128-143",
@@ -350,8 +350,8 @@
     {
       "id": "selection",
       "title": "What belongs to the reader?",
-      "purpose": "The host keeps shareable contributions in order, including interim observations. The reader chooses what deserves more attention.",
-      "handoff": "The host keeps shareable contributions in order, including interim observations. The reader chooses what deserves more attention.",
+      "purpose": "Keep shared contributions in order, including interim observations, interview replies and later exchanges. The reader decides what to pursue.",
+      "handoff": "Keep shared contributions in order, including interim observations, interview replies and later exchanges. The reader decides what to pursue.",
       "artifact": "The chosen passage can be revisited with its author, even after it was dropped.",
       "limit": "Interest alone starts no work. The optional local renderer reads supplied records. It cannot retrieve a lost conversation.",
       "values": [
@@ -416,13 +416,14 @@
     },
     {
       "id": "review",
-      "title": "Who reviews the work?",
-      "purpose": "Interview each team member separately unless declined. A Phase 3 check includes an interview even for solo unless declined.",
-      "handoff": "Interview each team member separately unless declined. A Phase 3 check includes an interview even for solo unless declined.",
-      "artifact": "Original words and later explanations remain distinguishable.",
-      "limit": "A recollection cannot establish why an idea emerged. Solo review is on request, including a Phase 3 request unless declined.",
+      "title": "What can the interview lead to?",
+      "purpose": "Interview team members separately unless declined. An assumption may surface for the first time here. A reader can later ask a new question in the same session.",
+      "handoff": "Interview team members separately unless declined. An assumption may surface for the first time here. A reader can later ask a new question in the same session.",
+      "artifact": "The original reply, the interview and any later contributions remain distinct. A new connection may be the reader’s own.",
+      "limit": "A later account cannot establish what caused an earlier choice. Solo interviews are by request and included in Phase 3 unless declined. No automatic returns are added.",
       "values": [
-        "free-flight/SKILL.md:240-257"
+        "free-flight/SKILL.md:240-257",
+        "free-flight/SKILL.md:195-208"
       ],
       "source_units": [
         {
@@ -434,6 +435,22 @@
           "end_line": 257,
           "file": "free-flight/SKILL.md",
           "code": "## Review and reader access\n\nKeep every first answer. Once all requested exploration turns finish, conduct\nthe usual separate team review with each participant including controls,\nunless declined or stopped. Solo review only on request or for Phase 3. Selection alone\nneither triggers nor redirects review. Never add impulses or self-returns\nto it. First ask what, if anything, they pursued. Only then ask for a brief\npublic account of influences, additions, uncertainties, what survives without\nthe impulse and what might change their interpretation. No leading comparisons\nor required answer. Use the same sessions. Label any requested reconstruction.\n\nRun any selected Phase 3 checks after review, before comparison. Keep\neach original and its check distinct. Compare only afterwards.\nCheck claims against sources, actual deliveries and visible actions.\nSeparate initial words, later accounts and host inferences.\nDisclose context limits, missing material and interruptions. Similarity or a\nretrospective account cannot establish cause.\n\n",
+          "source_sha256": "289a05eff6bd700c1e6dd263facd432a51728ca819761ed2cafb2ef1518347fe",
+          "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
+          "provenance": "SOURCE_EXTRACTION",
+          "execution_status": "NOT_EXECUTED_HERE",
+          "source_binding": "BOUND",
+          "artifact_binding": "UNKNOWN"
+        },
+        {
+          "id": "review:free-flight/SKILL.md:195-208",
+          "stage_id": "review",
+          "name": "free-flight/SKILL.md:195-208",
+          "signature": "free-flight/SKILL.md:195-208",
+          "line": 195,
+          "end_line": 208,
+          "file": "free-flight/SKILL.md",
+          "code": "- **Selection** alone (“Das interessiert mich”) belongs to the user. Acknowledge\n  it briefly in context. It may connect contributions, revive a discarded\n  thought or introduce a new one. Do not rank, expand, forward, schedule,\n  save externally or start a round from it. Leave other paths accessible.\n- **Continue** (“Weiter damit”, “Und jetzt?”) with the relevant author or\n  existing participants in their own contexts. Resolve references by quote,\n  image or local number. Clarify only real ambiguity. Keep others separate.\n  For an independent restart send only the chosen starting material to a\n  fresh context. Disclose lost sessions. Only an explicit request opens a\n  focused dialogue or shares material across contexts, within authorized scope.\n- Answer narrow questions directly. Detours keep the invitation active.\n  A stop or switch to execution ends the flight and cancels pending steps.\n  A new chat needs a fresh invitation.\n\n",
           "source_sha256": "289a05eff6bd700c1e6dd263facd432a51728ca819761ed2cafb2ef1518347fe",
           "evidence_note": "Verbatim source excerpt. The guide does not execute this file.",
           "provenance": "SOURCE_EXTRACTION",
@@ -453,7 +470,7 @@
       "purpose": "H1 selects the opening, H2 the first return if available, H3 and H4 the separate check. H5 leaves the method off. Explicit timing overrides these defaults.",
       "handoff": "H1 selects the opening, H2 the first return if available, H3 and H4 the separate check. H5 leaves the method off. Explicit timing overrides these defaults.",
       "artifact": "The helper prepares the selected context. The host must deliver it once at the agreed event.",
-      "limit": "With zero returns Phase 2 needs clarification. Phase 3 is a separate check. Missing capability blocks that choice.",
+      "limit": "At R0 the H2 preset skips Phase 2. Resolve an explicit Phase 2 conflict before launch. The separate Phase 3 check can still follow an interview. A missing dependency blocks the selected check.",
       "values": [
         "free-flight/SKILL.md:114-125",
         "free-flight/references/nicht-glaetten.md:1-26",
@@ -741,21 +758,21 @@
         "x": 370,
         "y": 135,
         "context": {
-          "purpose": "The host keeps shareable contributions in order, including interim observations. The reader chooses what deserves more attention.",
-          "handoff": "The host keeps shareable contributions in order, including interim observations. The reader chooses what deserves more attention.",
+          "purpose": "Keep shared contributions in order, including interim observations, interview replies and later exchanges. The reader decides what to pursue.",
+          "handoff": "Keep shared contributions in order, including interim observations, interview replies and later exchanges. The reader decides what to pursue.",
           "artifact": "The chosen passage can be revisited with its author, even after it was dropped."
         }
       },
       {
         "id": "review",
         "stage_id": "review",
-        "title": "Who reviews the work?",
+        "title": "What can the interview lead to?",
         "x": 720,
         "y": 135,
         "context": {
-          "purpose": "Interview each team member separately unless declined. A Phase 3 check includes an interview even for solo unless declined.",
-          "handoff": "Interview each team member separately unless declined. A Phase 3 check includes an interview even for solo unless declined.",
-          "artifact": "Original words and later explanations remain distinguishable."
+          "purpose": "Interview team members separately unless declined. An assumption may surface for the first time here. A reader can later ask a new question in the same session.",
+          "handoff": "Interview team members separately unless declined. An assumption may surface for the first time here. A reader can later ask a new question in the same session.",
+          "artifact": "The original reply, the interview and any later contributions remain distinct. A new connection may be the reader’s own."
         }
       },
       {
@@ -929,7 +946,7 @@
       "stage_id": "returns",
       "title": "What comes back?",
       "condition": "A mirror sends only the latest complete reply. H3 and H4 send only the literal “und jetzt?” by default. Check the author and remaining returns every time.",
-      "consequence": "A follow-up never resets the allowance. A stop is never echoed. A chosen limit of zero keeps only the isolated start."
+      "consequence": "R0 skips automatic returns. Interviews and explicit follow-ups remain possible. A follow-up never resets the allowance. A stop ends the flight."
     },
     {
       "stage_id": "guard",
@@ -940,20 +957,20 @@
     {
       "stage_id": "selection",
       "title": "What belongs to the reader?",
-      "condition": "The host keeps shareable contributions in order, including interim observations. The reader chooses what deserves more attention.",
+      "condition": "Keep shared contributions in order, including interim observations, interview replies and later exchanges. The reader decides what to pursue.",
       "consequence": "Interest alone starts no work. The optional local renderer reads supplied records. It cannot retrieve a lost conversation."
     },
     {
       "stage_id": "review",
-      "title": "Who reviews the work?",
-      "condition": "Interview each team member separately unless declined. A Phase 3 check includes an interview even for solo unless declined.",
-      "consequence": "A recollection cannot establish why an idea emerged. Solo review is on request, including a Phase 3 request unless declined."
+      "title": "What can the interview lead to?",
+      "condition": "Interview team members separately unless declined. An assumption may surface for the first time here. A reader can later ask a new question in the same session.",
+      "consequence": "A later account cannot establish what caused an earlier choice. Solo interviews are by request and included in Phase 3 unless declined. No automatic returns are added."
     },
     {
       "stage_id": "timing",
       "title": "When is evidence checked?",
       "condition": "H1 selects the opening, H2 the first return if available, H3 and H4 the separate check. H5 leaves the method off. Explicit timing overrides these defaults.",
-      "consequence": "With zero returns Phase 2 needs clarification. Phase 3 is a separate check. Missing capability blocks that choice."
+      "consequence": "At R0 the H2 preset skips Phase 2. Resolve an explicit Phase 2 conflict before launch. The separate Phase 3 check can still follow an interview. A missing dependency blocks the selected check."
     },
     {
       "stage_id": "chance",

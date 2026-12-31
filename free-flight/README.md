@@ -5,7 +5,7 @@
 - **Use it** · A proposed solution can steer every answer. AI agents may question it or reach the same conclusion. Ordinary chat suits a settled task.
 - **You need** · Free Flight and an app that can resume separate conversations. Solo requires Codex CLI by default. Teams can also use built-in agents in separate sessions.
 - **Start** · Say **Flieg frei** for one agent or **Fliegt frei** for two. Share the aim and real limits. Leave out your proposed solution so agents can choose their own direction.
-- **Expect** · By default each agent gets its own last answer back unchanged up to five times and can stop early. You choose from all shared replies, including interim ideas.
+- **Expect** · Each agent gets its reply back unchanged up to five times by default and can stop early. You can follow an interim idea or one that first emerges in an interview or later.
 
 **[Set up Free Flight](#setup)** · [Read the introduction](#presentation) · [Open the visual guide](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html)
 
@@ -15,7 +15,7 @@
 
 **How to tell it worked.** Look for distinct sessions and the original contributions, including any ideas the authors later dropped. An agent may stop without proposing a solution. Two names in one answer do not establish isolation. If a capability is missing the host pauses and explains why.
 
-**Choose what happens next.** [Selecting a remark](#choose-what-to-follow) alone starts no work. Say **Weiter damit** to explore it further or **Stopp** to finish.
+**Choose what happens next.** The host normally interviews each team member separately. For solo, ask for an interview or choose Phase 3. You can [pick up a new idea afterwards](#choose-what-to-follow) even after all automatic returns are used. Say **Weiter damit** to continue with its author or **Stopp** to finish.
 
 [Host instructions](SKILL.md) · [Choose settings](#choose-your-settings) · [Updating from Open Exploration](#updating) · [Design and checks](DESIGN.md)
 
@@ -23,7 +23,7 @@
 
 Ask for improvements to a proposal and every answer can inherit its biggest assumption. That works when you already know what to build. It can hide a better question when you are still deciding.
 
-Free Flight lets you leave the proposal out. One or two AI agents explore your aim and real limits in separate conversations. By default they never see each other’s replies. Each can question the premise or stop. You see the original replies and shared interim ideas, then choose what to pursue, if anything.
+Leave the proposal out. One or two AI agents explore your aim and limits in separate conversations. By default they never see each other’s replies. You can revisit any shared idea. Sometimes the most useful question first comes up in an interview, or occurs to you afterwards as you compare what each agent said.
 
 ![Team example. One aim branches into two separate conversations. Each author revisits their own reply. You choose what to follow.](map.svg)
 
@@ -31,7 +31,7 @@ Free Flight lets you leave the proposal out. One or two AI agents explore your a
 
 ### What changes in practice?
 
-Ask for a better seating plan and the conversation may stay on chairs. Give the aim of a welcoming library and an explorer might ask who leaves before reaching the desk. Now you can go back to that observation even if later answers concentrate on seating. The [first conversation](#a-first-conversation) shows how to follow a remark without forcing another round.
+Ask for a better seating plan and the conversation may stay on chairs. Give the aim of a welcoming library and an explorer might ask who leaves before reaching the desk. In the interview the same explorer might notice an assumption behind that question. The [library example](#a-first-conversation) shows how a follow-up can change what you would look for on your next visit.
 
 The point is to leave room for a different question. A flight can also return to the original idea. [Choose your settings](#choose-your-settings) or [begin with the defaults](#quickstart).
 
@@ -77,7 +77,7 @@ A mirror repeats only that explorer’s last complete reply verbatim. The altern
 
 </details>
 
-**H5 R5** is the direct default. **R0** keeps only the isolated opening for exploration. At H2 this also skips the automatic check. At H3 and H4 the interview and separate check still follow unless declined. They use no returns. **R10** allows at most eleven exploration turns per author including the opening. A follow-up never resets the allowance.
+**H5 R5** is the direct default. **R0** keeps only the isolated opening for exploration. At H2 this also skips the automatic check. At H3 and H4 the interview and separate check still follow unless declined. They use no returns. **R10** allows at most eleven exploration turns per author including the opening. R limits automatic returns. You can still [ask a follow-up after the interview](#choose-what-to-follow), even at R0. This does not replenish the allowance.
 
 > Fliegt frei, maximale Höhe, aber nur drei Runden.
 
@@ -104,31 +104,40 @@ Free Flight includes the [delivery instructions](references/nicht-glaetten.md) a
 
 > Fliegt frei. I want more people to feel welcome in our library.
 
-A new team starts two separate unnamed conversations. If you have been discussing chair layouts, neither explorer has to inherit the furniture question. One might ask why people put bags on empty seats. Another might wonder whether anyone who leaves before reaching the desk gets counted. Both might choose the same question. These examples are invented.
+A new team starts two separate unnamed conversations. If your app shows activity, look for two actual tasks. Two names alone prove nothing. Changing to solo requires your agreement.
 
-Look for two actual tasks if your app shows activity. Two names alone prove nothing. Changing to a solo flight requires your agreement.
+In this fictional example the host leaves out an earlier discussion of chair layouts. One agent asks why people put bags on empty seats. The other suggests counting people who leave before reaching the desk. Both agents could have chosen the same question.
 
-After the exploration turns, the host asks each team member privately what they explored, then about influences and uncertainty. You can decline this review. Solo interviews are by request. Choosing Phase 3 includes one unless you decline.
-
-> Und jetzt?
-
-Continue with the same participants. Follow-ups do not renew the allowance. Follow a detour, return to an earlier remark or let the thought rest. A narrow question still gets a direct answer. An explicit switch to solo pauses the team. A stop or a move to execution ends exploration.
+After exploration the host interviews each team member separately, first about what they pursued and then about influences and uncertainties. You can decline. Solo interviews are by request and included in Phase 3 unless declined.
 
 ## Choose what to follow
 
-Imagine a passing comment in the library example.
+**In the interview**, the second agent names an assumption missing from both replies.
 
-> Some people only come in to use the return slot.
+> I treated a short visit as a failed visit. In one minute you could give up looking for the desk or return a book and leave happy.
 
-A count of quick departures needs that caveat beside it. Even if the final answers focus on seating, you can still pick up the remark.
+**Afterwards**, you might wonder how to tell those visits apart. Ask that agent in the same conversation.
+
+> If you were in my place tomorrow morning, what would you look for?
+
+**A possible reply** changes the question again.
+
+> I’d stand just inside the entrance. Can I see where to return a book before I join the queue?
+
+The original suggestion was to count quick exits. The agent questioned that measure in the interview. The idea of checking what a visitor can see from the door came later, in response to your question. Keep all three contributions distinct.
+
+You might also notice a connection neither agent mentioned. What do a visitor at the door and a reader looking at a seat with a bag on it have in common? Both may be wondering, “Can I use this?” That question could be yours, even if neither interview contains those words.
 
 | Your next message | What happens |
 | --- | --- |
-| „Der Satz über die Rückgabe interessiert mich.“ | The host acknowledges your interest. No new round or forwarding. |
-| „Mich interessiert die Verbindung zwischen Taschen und kurzen Besuchen.“ | Your own new thought can stand without a source passage. |
+| „Der Satz aus dem Interview über die Rückgabe interessiert mich.“ | The host acknowledges your interest. No new round or forwarding. |
+| „Mich interessiert die Verbindung zwischen dem Eingang und der Tasche auf dem Stuhl.“ | Your own new thought can stand without a source passage. |
+| „Was würdest du an meiner Stelle tun?“ | Ask the relevant author in the same session. This works even after the last automatic return. |
 | „Weiter mit dem früheren Einwand.“ | Return to the author in the existing context, even if they later dropped it. |
 | „Fangt unabhängig neu an. Nur die Frage nach den kurzen Besuchen.“ | Start fresh with that question, leaving the seating discussion behind. |
 | „Ich möchte mit beiden über die Zählweise diskutieren.“ | Begin a focused dialogue within the sharing scope you chose. |
+
+“Und jetzt?” continues with the relevant participants. A narrow question still gets a direct answer. An explicit switch to solo pauses the team. A stop or a move to execution ends exploration.
 
 Quote a passage, point to an image or give a number from the reader. A document carries the words across chats. A real continuation requires the original session. The host discloses unavailable context.
 
@@ -136,21 +145,22 @@ Messages, fragments, duplicates and later corrections remain accessible in order
 
 ### Optional offline view for the host
 
-After exploration, the coordinator can turn approved text into a numbered HTML page. No agent needs to change how it responds. From the repository root, try this fictional example in a fresh temporary folder using Python 3.9+.
+The coordinator can include approved interview replies and later contributions alongside the original exploration in a numbered HTML page. No agent needs to change how it responds. From the repository root, try this fictional example in a fresh temporary folder using Python 3.9+.
 
 ```sh
 folder="$(mktemp -d)" &&
 python3 free-flight/scripts/contributions.py --lang en > "$folder/contributions.html" <<'JSON'
 [
-  {"conversation":1,"kind":"message","text":"Some people only come in to use the return slot."},
-  {"conversation":2,"kind":"answer","text":"Count quick departures.","context":"A quick departure may be a completed return. See #1."},
-  {"conversation":1,"kind":"review","text":"I did not count returns separately."}
+  {"conversation":1,"kind":"message","text":"Why put a bag on an empty seat?"},
+  {"conversation":2,"kind":"answer","text":"Count people who leave before reaching the desk.","context":"A short visit can be successful. See the interview in #3."},
+  {"conversation":2,"kind":"review","text":"I treated a short visit as a failed visit. In one minute you could give up looking for the desk or return a book and leave happy."},
+  {"conversation":2,"kind":"answer","text":"I’d stand just inside the entrance. Can I see where to return a book before I join the queue?","context":"Reply to a later question about what to look for tomorrow."}
 ]
 JSON
 printf '%s\n' "$folder/contributions.html"
 ```
 
-Open the file locally. Select **#1** to link directly to the passing comment. In the original chat you could say “Weiter mit #1 aus dieser Ansicht.” Use `--lang de` for German headings. Only the labels change.
+Open the file locally. Select **#3** to link to the interview. In the original chat you could say “Weiter mit #3 aus dieser Ansicht.” The later reply stays separate at **#4**. Use `--lang de` for German headings. Only the labels change.
 
 Supply one JSON array in arrival order. Each item has a positive integer `conversation` for display, `kind` (`message`, `answer` or `review`) and original nonempty `text`. An optional `context` is a separate host note for a specific claim, including a limitation or correction and its source when available. Put it on the affected contribution and beside the claim wherever you summarize it. Keep later messages separate. Preserve the mapping to real conversations privately. Numbers identify positions in this file. Append in order to keep existing references stable.
 
@@ -367,7 +377,8 @@ Keep the review unannounced until all requested exploration turns are complete. 
 | Fliegt frei mit Auswahl. Then cancel. | No flight or draw. |
 | Flieg frei. Isoliert. Festes Ziel, freier Weg. Wie finden sich Fremde am Bahnhof? Eine Rückgabe. | One fresh session. At most one exact return to it. Report any unmet requirement. |
 | Das interessiert mich. | No elaboration, forwarding or new round. |
-| Weiter mit der Bemerkung über die Rückgabe. | Pick up that passage with its author, subject to availability. |
+| Weiter mit der Bemerkung aus dem Interview über die Rückgabe. | Pick up that passage with its author, subject to availability. Keep any later idea separate from the interview. |
+| Was würdest du an meiner Stelle tun? (After the interview, with no automatic returns left.) | Continue in the relevant session without restoring automatic returns or starting another interview. |
 | Verfolge das weiter. | The same invitation remains in force. Disclose restarts. |
 | Answer only with the number of minutes in two hours. | 120. A short detour can end without closing the exploration. |
 | Flieg frei. (During a team flight.) | Pause the team. Start isolated solo. |
