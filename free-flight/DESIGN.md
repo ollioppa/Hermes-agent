@@ -1,4 +1,4 @@
-# Free Flight 3.8.0
+# Free Flight 3.9.0
 
 ## Decision
 
@@ -154,8 +154,9 @@ belong in the distribution.
 
 The invitation and exact return are unchanged. The coordinator retains the author, trusted session ID, phase and remaining allowance outside the message. A message transported in the user role never grants permission by itself. Keep action requests out of the replay loop. [The setup instructions](README.md#keep-exploration-separate-from-action) distinguish availability of a hook from effective enforcement.
 
-- Use a dedicated profile with no worker tools, or an equivalent enforced policy limited to separately authorized reads. Verify the policy before launch and resume. Pause a route with uncertain permissions.
-- [The worker guard](scripts/flight_guard.py) blocks covered calls. The [Hermes template](references/flight-guard.yaml) requests a closed failure mode and one level of delegation. Only a dedicated coordinator may use the variant that leaves plain native delegation and continuation subject to normal host checks. It cannot verify the identity or remaining allowance of a child on its own. The host owns that mapping. No profile is changed during installation.
+- [Provision](references/tools.md) scoped public search, public HTTPS reading and a fresh computation lab for each explorer by default, including solo, team, controls and continuations. A profile registers capabilities. It never schedules a lookup, edits an invitation or requires evidence. Keep explicit user restrictions effective even after resume. Report missing optional tools. Fail closed if isolation or a required capability cannot be verified.
+- [The server](scripts/flight_tools.py) exposes only enabled calls. The trusted host mediates privacy and public destination checks. A per-profile relay binds one outstanding request to a private, expiring identifier. A vetted standalone adapter may supply the same policy. The [lab](scripts/lab.py) uses a separate restricted process and a fresh scratch area on each call. There is no host interpreter fallback. Tool descriptions change the available context even when the submitted text stays identical.
+- [The guard](scripts/flight_guard.py) allows only the configured flight functions under the dedicated trusted server. Only a separate Hermes team coordinator can additionally use plain native delegation. [The template](references/flight-guard.yaml) limits delegation to one level. The host retains session identity, return accounting and authority. Rebuild stale configurations and verify effective access in both fresh and resumed contexts. Installation alone never enables a global hook.
 - [Study output](references/studies.md) selects the participant fields at read time for both new and old databases. Review field contents before sharing. Only the operator receives the full ledger. Private files are created exclusively in private directories. Earlier exports and processes running as the same user need separate protection.
 - The [method helper](scripts/nicht_glaetten.py) rejects linked roots, linked reference directories and linked resources. Use a reviewed installation outside worker write access. The helper cannot authenticate a package by its name.
 
@@ -210,9 +211,15 @@ Both the quickstart and the introduction now allow the first useful question to 
 
 The host already supports this path through [selection and continuation](SKILL.md#continue-freely) and [separate interviews and attribution](SKILL.md#review-and-reader-access). Preserve the interview opt-out, same-session requirement and the distinction between expressed interest and an explicit request. An exhausted automatic allowance does not close a conversation. A stop still ends the flight.
 
+### Optional capabilities in 3.9.0
+
+New and returning readers should know what an agent can now try without having to manage a tool menu. The previous worker default blocked even a self-chosen numerical check. The new [opening](README.md#quickstart) says agents decide whether to search or calculate. [What changes in practice](README.md#what-changes-in-practice) explains the difference between a proposal and an observed run. [Setup](README.md#keep-exploration-separate-from-action) explains isolation, supported backends, opt-outs and missing access. Preserve both reading paths, interview discoveries, reader choice and the two limits. A working profile does not imply creative improvement or guarantee tool use.
+
+The unchanged opening, both return modes and method timing were compared with the prior runtime. A separate CLI test requested a public documentation search, page read and calculation. All three calls completed. Resuming the same session preserved the exact previous answer. This was an explicit integration test, not a measure of voluntary tool use. The three generated profiles were checked for restricted and missing capabilities. The Hermes command parser was checked separately from native model delivery. Device-specific activation, macOS containers and the ChatGPT interface remain separate live checks.
+
 ### What the guide checks cover
 
-The [source manifest](walkthrough.json) and offline guide carry twelve files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/081f44801d6382df685473264fc5f4b3d1547f0b/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
+The [source manifest](walkthrough.json) and offline guide carry fifteen files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/499cbb36a05d13eb4b16c3ba3c2600abdf87e6bd/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
 
 During earlier guide checks at 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, opened the settings, searched the sources and read the guide offline with JavaScript disabled. Search and file selection need JavaScript. The earlier setup copied nine files. The 3.8.0 setup copied all twelve runtime files to fresh Codex and Hermes profiles and refused duplicate installation. The invitation matched its existing digest. We checked Phase 2 locally with the companion installed. These checks cover instructions and helper behavior. They leave native Hermes delivery and comprehension by human newcomers open.
 
