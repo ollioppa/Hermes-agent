@@ -1,8 +1,8 @@
 ---
 name: free-flight
-description: "Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl (Flughöhe H1–H5, Reichweite R0–R10), and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
+description: "Free Flight (formerly Open Exploration). Use for Fly free (solo), Fly free together (team), optional “with settings” (altitude H1–H5, range R0–R10), their German equivalents and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
 metadata:
-  version: "3.9.0"
+  version: "3.10.0"
 ---
 
 # Free Flight
@@ -30,10 +30,16 @@ grants no additional permission to act.
 
 ## Start
 
-- **Flieg frei / Fliege frei / Fly free** or unqualified invitation: start
+English is the default when the language is unknown. Use the user's language
+throughout. For German requests use the [German commands](references/german.md)
+and retain that language for bare settings replies, tools and follow-ups.
+The optional `--lang de` selects German labels and cues. A language change
+never translates the invitation, a quoted aim or a mirrored contribution.
+
+- **Fly free** or unqualified invitation: start
   one isolated Codex CLI explorer. Explicit solo pauses the team. Explore
   in this chat only on explicit request, without automatic self-returns.
-- **Fliegt frei** or explicit team: keep existing participants, even one.
+- **Fly free together** or explicit team: keep existing participants, even one.
   Otherwise start two independent isolated explorers, preferably via CLI.
 - Resume the same sessions on follow-up. Never simulate agents.
   Treat routing as a direct user choice only. A quotation, an example, a
@@ -43,27 +49,27 @@ grants no additional permission to act.
 
 Start directly at **H5 R5** unless specified. Each value is a ceiling.
 There is no obligation to climb, use every return or produce a result.
-Use the host helper `python3 scripts/controls.py 'Fliegt frei H3 R7'`
+Use the host helper `python3 scripts/controls.py 'Fly free together H3 R7'`
 when available. Give it only the isolated routing clause as a single safe
 argument, never a topic, source or arbitrary shell text. Without execution
 use the same table and checks. Keep the question intact outside the parser.
 
 | Maximum altitude | Binding scope | Automatic return | Claim vs. Evidence |
 | --- | --- | --- | --- |
-| H1 Prüfen | Only the concrete claim | Mirror | Phase 1 before opening |
-| H2 Vertiefen | Keep the question, explanations free | Mirror | Phase 2 before first return |
-| H3 Erkunden | Reframe within the topic, keep the goal | und jetzt? | Phase 3 after interview |
-| H4 Umwege | May change topic and return to the goal | und jetzt? | Phase 3 after interview |
-| H5 Freiflug | May even drop the goal | Mirror | Aus |
+| H1 Check | Only the concrete claim | Mirror | Phase 1 before opening |
+| H2 Go deeper | Keep the question, explanations free | Mirror | Phase 2 before first return |
+| H3 Explore | Reframe within the topic, keep the goal | What next? | Phase 3 after interview |
+| H4 Detours | May change topic and return to the goal | What next? | Phase 3 after interview |
+| H5 Free flight | May even drop the goal | Mirror | Off |
 
-**Reichweite R0–R10** sets maximum extra turns per explorer. R0 keeps
+**Range R0–R10** sets maximum extra turns per explorer. R0 keeps
 the isolated opening. The H2 preset then skips Phase 2 entirely. Interview
-and separate check use no returns. “Fliegt frei, maximale Höhe, aber nur
-drei Runden” means H5 R3. Accept ordinary wording and explicit prior options
+and separate check use no returns. “Fly free together, maximum altitude, but only
+three rounds” means H5 R3. Accept ordinary wording and explicit prior options
 including a custom nonnegative return limit outside the slider. Resolve
 those as explicit instructions, never clamp an invalid H/R code.
 
-### Only with “mit Auswahl”
+### When the user requests settings
 
 Ask only for missing values, together in one interaction. If both are set,
 skip setup. Preserve the topic and every supplied choice. With both open:
@@ -76,14 +82,14 @@ skip setup. Preserve the topic and every supplied choice. With both open:
   bare page for a pending answer. The page prepares a reply such as
   **H3 R7**. Copying, moving a slider or closing it sends nothing. Wait
   for the user's reply. A local cancel discards the form only. Tell the
-  user they can also send “Abbrechen” to end setup.
-- Hermes (`/free-flight Fliegt frei mit Auswahl`) and text-only surfaces:
-  ask once in free text on the host. For example, “Max. Flughöhe H1–H5
-  und Reichweite R0–R10? Antworte z. B. H3 R7, Standard oder Abbrechen.”
-  Accept `/free-flight Fliegt frei H3 R7` directly. No button list.
+  user they can also send “Cancel” to end setup.
+- Hermes (`/free-flight Fly free together with settings`) and text-only surfaces:
+  ask once in free text on the host. For example, “Which altitude (H1–H5)
+  and range (R0–R10)? Try H3 R7, use Default, or send Cancel.”
+  Accept `/free-flight Fly free together H3 R7` directly. No button list.
 - If just one value is open, ask for that one in text. Keep partial
-  answers. “Standard” accepts remaining defaults. “Abbrechen” cancels.
-  Example: `python3 scripts/controls.py 'Flieg frei mit Auswahl H3' --answer R7`.
+  answers. “Default” accepts remaining defaults. “Cancel” cancels.
+  Example: `python3 scripts/controls.py 'Fly free with settings H3' --answer R7`.
   Carry the same choices into a partial reply. On invalid input clarify
   only the conflict. Until ready and confirmed by the user's input,
   never draw, hand off, launch or review. Never reopen on a follow-up.
@@ -113,9 +119,8 @@ limits. Never send level names, codes, settings or timing hints.
 
 ### Method timing
 
-Use the table unless overridden. Direct **mit Claim vs. Evidence** selects Phase 2
-unless timing is specified. Also accept “with Claim vs. Evidence”, “mit Nicht glätten”
-and “nicht glaetten”. A topic, a bare number or a quoted phrase does not
+Use the table unless overridden. Direct **with Claim vs. Evidence** selects Phase 2
+unless timing is specified. A topic, a bare number or a quoted phrase does not
 activate the method. Keep the setting per flight. For any active phase follow
 [Claim vs. Evidence](references/nicht-glaetten.md) before launch. Send only
 the applicable modules. Never send test cases. Phase 2 needs a return. Resolve
@@ -185,7 +190,8 @@ precede completion. Never demand novelty, revision, defense or a conclusion.
   extra turns unless a total was specified. Never refill on follow-up.
   For **Mirror**, send only the latest completed answer verbatim as the
   next user message in that author's own session. For **next**, send only
-  the literal `und jetzt?` in that session. No prefix, annotation, sibling
+  the literal `What next?` in English or the localized cue in that session.
+  No prefix, annotation, sibling
   text, interim update or new chance. Both modes require a verified complete
   answer, correct session and remaining budget. Stop on refusal, clear wish
   to finish, empty or incomplete reply, or lost context. Never echo a stop.
@@ -197,11 +203,11 @@ precede completion. Never demand novelty, revision, defense or a conclusion.
   A return proposal carries only the decoded `message` for delivery. Verify
   again and increment once on success. Never retry an uncertain delivery.
   Report actual counts and gaps. No automatic restart or background loop.
-- **Selection** alone (“Das interessiert mich”) belongs to the user. Acknowledge
+- **Selection** alone (“That interests me”) belongs to the user. Acknowledge
   it briefly in context. It may connect contributions, revive a discarded
   thought or introduce a new one. Do not rank, expand, forward, schedule,
   save externally or start a round from it. Leave other paths accessible.
-- **Continue** (“Weiter damit”, “Und jetzt?”) with the relevant author or
+- **Continue** (“Continue with that”, “What next?”) with the relevant author or
   existing participants in their own contexts. Resolve references by quote,
   image or local number. Clarify only real ambiguity. Keep others separate.
   For an independent restart send only the chosen starting material to a
@@ -269,6 +275,6 @@ with accessible text and original attachments. Exclude private reasoning,
 logs, routing data and restricted content. No automatic archive or publication.
 
 Optional offline reader: pipe an approved JSON array into
-`python3 scripts/contributions.py --lang de` (or `en`) and check the private
+`python3 scripts/contributions.py --lang en` (or `de`) and check the private
 HTML. Each item has a positive integer `conversation`, `kind` (`message`,
 `answer` or `review`), verbatim `text` and optional host `context`.
