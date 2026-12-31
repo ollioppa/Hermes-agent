@@ -132,30 +132,30 @@
   <div id="selector">
     <section>
       <div class="label">
-        <label for="ff-alt" data-de="Max. Flughöhe">Max. altitude</label>
+        <label for="ff-alt" data-de="Max. Flughöhe">Freedom to explore</label>
         <output for="ff-alt" id="ff-alt-val" hidden></output>
       </div>
       <div class="rail">
         <input class="cursor-interaction" id="ff-alt" type="range" min="1" max="5" step="1" value="5" aria-describedby="ff-alt-info">
       </div>
       <div class="scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-      <p id="ff-alt-info">Altitude sets the highest level allowed.</p>
+      <p id="ff-alt-info">Decide how far the agent may go beyond the original question.</p>
     </section>
     <section>
       <div class="label">
-        <label for="ff-dist" data-de="Reichweite">Range</label>
+        <label for="ff-dist" data-de="Reichweite">Extra turns per agent</label>
         <output for="ff-dist" id="ff-dist-val" hidden></output>
       </div>
       <div class="rail">
         <input class="cursor-interaction" id="ff-dist" type="range" min="0" max="10" step="1" value="5" aria-describedby="ff-dist-info">
       </div>
       <div class="scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
-      <p id="ff-dist-info">Range limits returns per agent. At zero, skip returns and the level 2 check. The interview and separate review are extra.</p>
+      <p id="ff-dist-info">The first reply, interview and separate review do not count as extra turns.</p>
     </section>
     <noscript>
-      <p class="note">Without JavaScript, type the settings directly in chat. H sets altitude and R sets range. Use <code>H5 R5</code> for the defaults or send “Cancel” to stop setup.</p>
+      <p class="note">Without JavaScript, tell the chat what you want in your own words. Say “Go” to accept the preview or “Cancel” to stop.</p>
     </noscript>
-    <div id="handoff" hidden>
+    <p id="ff-method" class="note" hidden></p>\n    <div id="handoff" hidden>
       <div class="short"><span id="format"></span><code tabindex="0" id="ff-code"></code></div>
       <div class="actions">
         <p id="status" role="status"></p>
@@ -169,7 +169,7 @@
       </div>
     </div>
     <details>
-      <summary class="cursor-interaction" id="settings-title" data-de="Einstellungen je Flughöhe">Settings by altitude</summary>
+      <summary class="cursor-interaction" id="settings-title" data-de="Einstellungen je Flughöhe">How the five levels work</summary>
       <table aria-labelledby="settings-title">
         <thead><tr><th scope="col" data-de="Spielraum">Freedom</th><th scope="col" data-de="Rückgabe">Return</th><th scope="col" data-de="Nicht glätten">Claim vs. Evidence</th></tr></thead>
         <tbody>
@@ -195,7 +195,7 @@
           </tr>
         </tbody>
       </table>
-      <p class="note" data-de="Modell und Denkstufe nach Systemstandard. Interview und separate Prüfung zählen nicht zur Reichweite.">Model and reasoning use system defaults. The interview and separate review do not count toward the range.</p>
+      <p class="note" data-de="Modell und Denkstufe nach Systemstandard. Interview und separate Prüfung zählen nicht zur Reichweite.">A mirror gives each agent its own reply unchanged. The interview and separate review do not use extra turns.</p>
     </details>
   </div>
   <div id="cancelled" hidden>
@@ -228,10 +228,11 @@
     english = (locale || (/^#de$/i.test(root.dataset.preset) ? 'de' : defaultLang)).toLowerCase() !== 'de'
     root.lang = english ? 'en' : 'de'
     for (const element of translations) element.textContent = text(element.dataset.de, englishLabels.get(element))
-    const alias = mode ? (mode.toLowerCase() === 'team'
-      ? text('Fliegt frei ', 'Fly free together ') : text('Flieg frei ', 'Fly free ')) : ''
-    prefix = (hermes ? '/free-flight ' : '') + alias
-    find('#format').textContent = (hermes ? 'Hermes · ' : '') + text('Kurzform', 'Short form')
+    const team = mode && mode.toLowerCase() === 'team'
+    const name = hermes ? '/free-flight ' : mode ? 'Free Flight. ' : ''
+    const legacy = mode ? (team ? 'Fliegt frei ' : 'Flieg frei ') : ''
+    prefix = text((hermes ? '/free-flight ' : '') + legacy, name + (team ? 'Two agents. ' : ''))
+    find('#format').textContent = (hermes ? 'Hermes · ' : '') + text('Kurzform', 'Your reply')
     find('details').open = false
     find('#selector').hidden = false
     find('#cancelled').hidden = true
@@ -265,23 +266,28 @@
       }
     })
     const level = h + ' · ' + row.querySelector('b').textContent
-    const limit = r === 0 ? text('Keine Rückgabe', 'No returns') :
-      text('Bis zu ' + r + (r === 1 ? ' Rückgabe' : ' Rückgaben'), 'Up to ' + r + (r === 1 ? ' return' : ' returns'))
+    const limit = r === 0 ? text('Keine Rückgabe', 'No extra turns') :
+      text('Bis zu ' + r + (r === 1 ? ' Rückgabe' : ' Rückgaben'), 'Up to ' + r + (r === 1 ? ' more turn' : ' more turns'))
     find('#ff-alt-val').textContent = level
     find('#ff-dist-val').textContent = limit
     altitude.setAttribute('aria-valuetext', level)
     distance.setAttribute('aria-valuetext', limit + text(' je Agent', ' per agent'))
-    const allowed = h === 1 ? text('Stufe 1', 'Level 1') : text('Stufen 1–', 'Levels 1–') + h
-    find('#ff-alt-info').textContent = allowed + text(' erlaubt · ', ' allowed · ') + row.querySelector('.ff-scope').textContent
+    const allowed = h === 1 ? 'Stufe 1' : 'Stufen 1–' + h
+    find('#ff-alt-info').textContent = text(allowed + ' erlaubt · ', '') + row.querySelector('.ff-scope').textContent
     find('#ff-dist-info').textContent = r === 0 ?
       (h === 3 || h === 4 ?
         text('Nach der Erstantwort folgen Interview und Prüfung, sofern gewünscht.',
-             'The opening can still be followed by the interview and check.') :
-        text('Nach der Erstantwort entfällt die automatische Rückgabe.', 'No automatic return after the opening.')) :
+             'The first answer can still be followed by an interview and a check.') :
+        text('Nach der Erstantwort entfällt die automatische Rückgabe.', 'The agent answers once.')) :
       text('Je Agent höchstens ' + (r + 1) + ' Antworten in der Erkundung inklusive Start. Früherer Stopp möglich.',
-           'Up to ' + (r + 1) + ' replies per agent in exploration including the start. Agents may stop earlier.')
-    command.textContent = prefix + 'H' + h + ' R' + r
-    status.textContent = text('Kurzform im Chat einfügen und senden.', 'Paste the short form into the chat and send it.')
+           'Up to ' + (r + 1) + ' replies per agent including the first. Agents may stop earlier.')
+    const scope = ['Check my claim', 'Stay with my question', 'Reframe within the topic',
+                   'Allow detours', 'Go anywhere'][h - 1]
+    command.textContent = prefix + text('H' + h + ' R' + r, scope + '. ' + limit + '.')
+    find('#ff-method').hidden = h === 5 || (h === 2 && r === 0)
+    find('#ff-method').textContent = text('Für diese Wahl wird Claim vs. Evidence benötigt.',
+      'This choice requires the separate Claim vs. Evidence method.')
+    status.textContent = text('Kurzform im Chat einfügen und senden.', 'Send this reply in the waiting chat to start.')
   }
 
   find('#copy').addEventListener('click', async () => {
@@ -293,7 +299,7 @@
       if (value !== command.textContent || find('#selector').hidden) return
       command.focus()
       window.getSelection().selectAllChildren(command)
-      status.textContent = text('Kurzform markiert. Bitte manuell kopieren.', 'Short form selected. Copy it manually.')
+      status.textContent = text('Kurzform markiert. Bitte manuell kopieren.', 'Reply selected. Copy it manually.')
     }
   })
   find('#cancel').addEventListener('click', () => {

@@ -2,7 +2,9 @@
 
 [Routes](#choose-a-route) · [Profiles](#provision-a-dedicated-profile) · [Web](#public-web-relay) · [Lab](#calculation-and-verification)
 
-Host only. Do this before the first turn and recheck on resume. A normal
+Host only. Show the controls first and wait for the user's next message.
+Only after a direct go-ahead or their own clear instructions, prepare the
+chosen tools before the first explorer turn. Recheck on resume. A normal
 flight offers the public web and a scratch lab, including at R0. Neither
 feature is an assignment. The existing opening, choices, chance events,
 mirrors, interviews and stop rules stay unchanged. Tool schemas are visible

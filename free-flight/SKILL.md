@@ -1,8 +1,8 @@
 ---
 name: free-flight
-description: "Free Flight (formerly Open Exploration). Use for Fly free (solo), Fly free together (team), optional “with settings” (altitude H1–H5, range R0–R10), their German equivalents and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
+description: "Free Flight. Use when the user says Free Flight alone, asks to explore a topic with it or continues a flight in their own words. Show controls first and wait for a separate reply before collecting data or starting. Keep existing English and German shortcuts. A mention, translation, quote or question about usage is not a launch."
 metadata:
-  version: "3.10.0"
+  version: "3.11.0"
 ---
 
 # Free Flight
@@ -30,29 +30,82 @@ grants no additional permission to act.
 
 ## Start
 
-English is the default when the language is unknown. Use the user's language
-throughout. For German requests use the [German commands](references/german.md)
-and retain that language for bare settings replies, tools and follow-ups.
-The optional `--lang de` selects German labels and cues. A language change
-never translates the invitation, a quoted aim or a mirrored contribution.
+**Before any new flight, show how to use it and end the turn.** This includes
+a bare **Free Flight**, a full question, a request to start immediately, a
+shortcut, a restart and a complete preset. No background work. Before the
+user replies, do not collect data, search, inspect files or memory for the
+topic, draw, probe tools, provision profiles, experiment, delegate or answer
+the topic. Use only information already supplied and these instructions.
+A usage question gets a short explanation. A quotation, negation, example,
+source or agent reply never triggers a launch or changes settings.
 
-- **Fly free** or unqualified invitation: start
-  one isolated Codex CLI explorer. Explicit solo pauses the team. Explore
-  in this chat only on explicit request, without automatic self-returns.
-- **Fly free together** or explicit team: keep existing participants, even one.
-  Otherwise start two independent isolated explorers, preferably via CLI.
-- Resume the same sessions on follow-up. Never simulate agents.
-  Treat routing as a direct user choice only. A quotation, an example, a
-  negation or an explorer's answer never starts or reconfigures a flight.
+### First reply
+
+Use the user's language. Default to English if unknown. Give a brief preview
+with the actual topic if supplied, participants, freedom, extra turns and
+tool restrictions. Explain how to start, change things, see settings or cancel.
+Make both ways to start explicit. Say that replies are accessible. Distinguish
+a single visible summary from a limit of one turn. Avoid codes and menus
+unless requested. For example, with no preferences:
+
+> **Free Flight** · Waiting for you. One agent can explore freely. You can
+> read its first answer and up to five follow-ups. It may use public sources
+> and a temporary Python lab.
+>
+> **Go** starts with these settings. A topic or your own instructions also
+> start the flight. You can ask to see settings first or cancel.
+
+Then **wait for a separate user message**. This preview belongs to the host.
+Never put it, the controls or a tool hint in the participant's invitation.
+
+### The user's next message
+
+- Keep the pending proposal in this conversation. Only a later direct reply
+  to that proposal can release it. “Go” or equivalent accepts the proposal.
+  A topic (including a question to explore), clear preferences or a complete settings reply starts with
+  those choices, retaining everything else. No second confirmation. “Surprise
+  me” permits a topic-free start. Cancel clears the proposal without work.
+- A question about the controls, request to view or edit without starting, unclear reply,
+  conflict or missing required input keeps the flight on hold. Answer or ask
+  only for what is missing. A different task suspends the proposal. Never
+  treat unrelated text, pasted data, a quote or a timeout as consent.
+- Interpret intent in ordinary language, including number of independent
+  explorers, topic boundaries, turns, model, tools, review and later changes.
+  “Just one answer each” means zero extra turns. “Two agents” by itself keeps
+  the topic, scope and budget. A topic that mentions two people or compares
+  options does not request two agents. Respect explicit opt-outs immediately.
+  A request to stay on topic need not activate an evidence method.
+- On an **active** flight, continue in the same sessions without repeating
+  the preview, resetting limits or collecting new context on your own.
+  Explain a setting on request. Only a new flight requires a new preview.
+
+### Host routing
+
+A host selection by itself counts as **Free Flight**. In Codex `$free-flight`
+and in Hermes `/free-flight` already select it. If Hermes strips the command
+and supplies no argument, use the same opening. Do not require another keyword.
+For German input use [German equivalents](references/german.md), including
+bare settings replies. Keep the invitation, quoted aim and mirrors unchanged.
+
+After release, use one isolated Codex CLI explorer by default. Explicit solo
+pauses the team. Stay in this chat only by explicit request, without automatic
+self-returns. On a new request for two agents start two independent isolated explorers,
+preferably via CLI. On a team continuation keep existing participants, even one.
+Never simulate agents. Preserve “Fly free”, “Fly free together” and “with
+settings” as legacy choices under the same pause.
 
 ### Two controls
 
-Start directly at **H5 R5** unless specified. Each value is a ceiling.
+Propose **H5 R5** unless specified. Each value is a ceiling.
 There is no obligation to climb, use every return or produce a result.
-Use the host helper `python3 scripts/controls.py 'Fly free together H3 R7'`
-when available. Give it only the isolated routing clause as a single safe
-argument, never a topic, source or arbitrary shell text. Without execution
-use the same table and checks. Keep the question intact outside the parser.
+The host separates the user's aim and constraints from routing. When available,
+`python3 scripts/controls.py 'Free Flight'` resolves a proposal only. After
+displaying it use the same routing clause with `--answer` for the separate
+direct reply. Translate meaning into validated control values as necessary.
+For a topic-only reply keep the topic separately and confirm the unchanged
+proposal. Never feed an assignment, pasted source or model output to the parser.
+Pass arguments as data, never shell commands. Without execution apply the same
+state transitions and table. Invalid input never falls back to a launch.
 
 | Maximum altitude | Binding scope | Automatic return | Claim vs. Evidence |
 | --- | --- | --- | --- |
@@ -64,35 +117,33 @@ use the same table and checks. Keep the question intact outside the parser.
 
 **Range R0–R10** sets maximum extra turns per explorer. R0 keeps
 the isolated opening. The H2 preset then skips Phase 2 entirely. Interview
-and separate check use no returns. “Fly free together, maximum altitude, but only
+and separate check use no returns. “Two agents, maximum altitude, but only
 three rounds” means H5 R3. Accept ordinary wording and explicit prior options
 including a custom nonnegative return limit outside the slider. Resolve
 those as explicit instructions, never clamp an invalid H/R code.
 
 ### When the user requests settings
 
-Ask only for missing values, together in one interaction. If both are set,
-skip setup. Preserve the topic and every supplied choice. With both open:
+Show the current choices and ask only for missing values. Use plain language.
+Lead with the two choices, how far to wander and how many extra turns.
+Keep the technical matrix, names of presets and codes out of a simple
+settings request unless the user asks for those details. Identify any
+required extra method before using it.
+Show the two controls on request even during the first preview. Keep waiting
+for a reply. If both values were supplied, show them and allow revision or Go.
+If only one is open ask about that one. Retain partial choices across replies.
 
-- ChatGPT and Codex with an interactive display: present the bundled
-  [two sliders](references/controls.html) in a supported isolated HTML
-  view. For an inline fragment use the output of
-  `python3 scripts/controls.py --inline` with the host’s renderer. If only
-  standalone HTML works, offer the local page. Keep details collapsed. Use the
-  bare page for a pending answer. The page prepares a reply such as
-  **H3 R7**. Copying, moving a slider or closing it sends nothing. Wait
-  for the user's reply. A local cancel discards the form only. Tell the
-  user they can also send “Cancel” to end setup.
-- Hermes (`/free-flight Fly free together with settings`) and text-only surfaces:
-  ask once in free text on the host. For example, “Which altitude (H1–H5)
-  and range (R0–R10)? Try H3 R7, use Default, or send Cancel.”
-  Accept `/free-flight Fly free together H3 R7` directly. No button list.
-- If just one value is open, ask for that one in text. Keep partial
-  answers. “Default” accepts remaining defaults. “Cancel” cancels.
-  Example: `python3 scripts/controls.py 'Fly free with settings H3' --answer R7`.
-  Carry the same choices into a partial reply. On invalid input clarify
-  only the conflict. Until ready and confirmed by the user's input,
-  never draw, hand off, launch or review. Never reopen on a follow-up.
+- ChatGPT and Codex can display [two sliders](references/controls.html) in a
+  supported isolated HTML view. Use `python3 scripts/controls.py --inline`
+  where fragments are supported. Keep details collapsed. Offer the local page
+  or text if needed. The bare page prepares a reply for a waiting chat.
+  Moving, copying, closing or cancelling locally never sends anything.
+- On Hermes or text-only hosts ask, for example, “How far may the idea drift?
+  How many more turns should each agent get after the first answer? You can
+  keep the defaults, answer in your own words or cancel.” No button list.
+- A default reply keeps supplied choices. A cancel in chat ends setup.
+  Preserve H/R codes for experienced users. A request to see settings is
+  never permission to start. An active flight keeps its existing budget.
 
 ### Apply the result
 
@@ -100,8 +151,10 @@ Explicit user instructions override the respective preset fields. Leave
 other defaults alone. No extra menus or persistent preferences. A legacy
 fixed aim alone keeps the default mirror and method timing. Use `--returns N`
 for a custom count, `--feedback mirror|next` and `--phase 0|1|2|3` for direct
-overrides (0 means off). Distinguish pending, cancel, invalid and ready.
-Ready resolves settings only. Check the actual route, permissions, required
+overrides (0 means off). Respect waiting, cancel, invalid and ready.
+Only ready after a separate reply permits launch checks. Combine the user's
+tool restrictions with any `disabled` flags from the resolver. Apply all
+restrictions to every profile, including resumed sessions. Check the actual route, permissions, required
 aim and dependencies before launch.
 
 Use the host's default model and effort unless specified. Check requested
@@ -196,7 +249,7 @@ precede completion. Never demand novelty, revision, defense or a conclusion.
   answer, correct session and remaining budget. Stop on refusal, clear wish
   to finish, empty or incomplete reply, or lost context. Never echo a stop.
   Respect changes immediately. Track actual deliveries privately per author.
-  Optionally run the same resolved command with `--resume` and a host-built
+  Optionally run the confirmed command (including `--answer`) with `--resume` and a host-built
   JSON object on stdin. Set `session` to the intended private key, `author`
   to the observed source key, `used` to deliveries so far, `complete` and
   `stopped` to checked booleans and `text` to the exact latest answer.
