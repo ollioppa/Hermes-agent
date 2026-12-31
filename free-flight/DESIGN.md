@@ -1,4 +1,4 @@
-# Free Flight 3.7.0
+# Free Flight 3.8.0
 
 ## Decision
 
@@ -39,30 +39,32 @@ context and access for each session. If the route is unavailable, pause
 and explain. Direct exploration in the current chat requires explicit
 consent and has no automatic returns. Resume existing sessions on follow-up.
 
-The optional setup in [Start](SKILL.md#start) resolves freedom, extra turns,
-model and optional method timing in one interaction. Honor supplied values, host capabilities and
-cancellation. No setup step for a bare trigger. Record neither permanent
-preferences nor a new system of profiles. Model selection belongs to the
-host. Keep model names out of the participant invitation.
+### Two independent limits
+
+[Start](SKILL.md#start) exposes two values. H bounds which assumptions an explorer may leave behind. It also picks the initial feedback mode and method timing from the [five presets](README.md#choose-your-settings). R caps the number of additional opportunities per explorer. The presets are design choices. Observations from individual flights cannot establish a causal effect on creativity, rigor or distance traveled.
+
+[The resolver](scripts/controls.py) accepts the host-separated routing clause. It never interprets the assignment or answers as permission to act. A host may normalize ordinary language into the same inputs. A bare trigger resolves H5 R5 without asking. A requested setup waits for missing fields. An explicit legacy limit outside the slider uses `--returns`. Keep model, effort, consent and timing overrides local to this flight.
+
+[The panel](references/controls.html) runs offline. Its marked content also supplies the inline view. It only prepares text for the user to send. Hermes uses one text exchange before delegation. No polling, persistence or automatic handoff. The host retains the budget and provenance. The helper can propose a single return, and only the host can count a confirmed delivery.
 
 A visible message, a finished turn and an ended exploration are distinct.
 Within a turn, sharing an interim observation need not end the work. After
 a finished turn, further activity needs a new opportunity from the host.
 There is no background process.
 
-- A new flight authorizes up to five automatic self-returns per explorer.
+- By default a new flight authorizes up to five automatic self-returns per explorer.
   The first contribution is separate. This allows six exploration turns
   for solo and twelve across a new pair. Each explorer has an independent
   limit. A stop by one leaves the other's limit unchanged.
-- Return only that explorer's last completed answer verbatim to its own
-  session. Preserve interim messages separately. Stop conditions take
+- Use only the last complete reply verbatim for a mirror or the literal
+  `und jetzt?` for H3 and H4 by default. Keep the same session. Preserve interim messages separately. Stop conditions take
   priority. Follow-ups do not renew the limit. An explicit zero skips the
   returns and preserves isolation. Count a requested total inclusive of
   the start only when the user asks for a total.
 - Keep the ordinary team review separate. Wait for requested exploration to
   finish, then ask privately about the work already done and only afterwards
   about influences and uncertainty. Respect opt-outs. Solo review is on request,
-  including a request for Phase 3.
+  including preset or explicit Phase 3 unless declined.
   Never turn a reader's passing remark into a review question.
 - A stop or a switch to execution cancels pending exploration and review.
   A short factual detour alone keeps the invitation active.
@@ -72,13 +74,13 @@ There is no background process.
 This setting controls a single delivery per explorer. The phase numbers
 refer to delivery times, independent of the four possibilities above.
 The host strips routing choices from the handoff. The question, invitation
-and every self-return keep their original wording.
+and every mirrored reply keep their original wording.
 
 | Choice | First exposure | What stays free of the method |
 | --- | --- | --- |
 | Aus (default) | Never, even for market questions | The entire flight |
 | Phase 1 | Before the first answer | The invitation itself stays unchanged |
-| Phase 2 | Immediately before the first exact self-return | The entire first turn |
+| Phase 2 | Immediately before the first return in either mode | The entire first turn |
 | Phase 3 | In a separate check by the original author | All exploration and interview turns |
 
 “Mit Claim vs. Evidence” and the German alias “mit Nicht glätten” select Phase 2 by default. A topic or a number alone
@@ -161,7 +163,8 @@ The local suite exercised public and private field separation, export modes, exi
 
 Run `python3 -B tests/test_free_flight.py -v` from the collection root.
 Check the fixed opening digest, chance and study contracts and safe rendering.
-Exercise all four settings at all five events. Check the inactive route without
+Exercise all 55 slider combinations, early stops and conflicting choices.
+Check all four method settings at all five events. Check the inactive route without
 the method and confirm an invalid installation produces no partial payload.
 Check host behavior separately using the [conversation cases](README.md#check-it-yourself).
 Compare the installed text with the embedded version. Inspect both guide
@@ -197,12 +200,14 @@ Seven blind readings used a fresh AI agent for each passage. Each saw the introd
 | [Introduction](README.md#presentation) | “Explorers” left the identity of the participants open. A later reader asked whether they see each other’s work. | “One or two AI agents” and “By default they never see each other’s replies” made separation explicit. A fresh reader explained why leaving out the proposal matters and who chooses from the replies. |
 | [Quickstart](README.md#quickstart) | A reader could not tell whether interim ideas survive. Another was unsure which setup requires the CLI. One read a promise of different answers into the draft. | “Including interim ideas” restores visibility. The setup line separates solo CLI from the team option. The line “may question it or reach the same conclusion” allowed the last reader to describe both outcomes along with exact returns and early stopping. |
 
-The library case now follows the purpose. A seating request can keep attention on chairs. A broader aim lets a reader return to a remark about people who leave at the door. The [selection instructions](README.md#choose-what-to-follow) keep a passing interest separate from a request to continue. [Settings](README.md#choose-your-settings), [recovery](README.md#if-a-flight-cannot-start) and the [optional check](README.md#optional-evidence-check) retain the open or fixed aim, solo exception, interview and three timings. The default remains off.
+The library case now follows the purpose. A seating request can keep attention on chairs. A broader aim lets a reader return to a remark about people who leave at the door. The [selection instructions](README.md#choose-what-to-follow) keep a passing interest separate from a request to continue. [Settings](README.md#choose-your-settings), [recovery](README.md#if-a-flight-cannot-start) and the [optional check](README.md#optional-evidence-check) retain the open or fixed aim, solo exception, interview and three timings. The default H5 flight leaves the method off.
 
 ### What the guide checks cover
 
-The [source manifest](walkthrough.json) and offline guide carry ten files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/fdb93dfb6b1f1b7688c67956c85481c2ee48e721/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
+The [source manifest](walkthrough.json) and offline guide carry twelve files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/081f44801d6382df685473264fc5f4b3d1547f0b/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
 
-At 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, opened the settings, searched the sources and read the guide offline with JavaScript disabled. Search and file selection need JavaScript. The manual setup copied nine files into an empty directory and refused a repeat. The invitation matched its existing digest. We checked Phase 2 locally with the companion installed. These checks cover instructions and helper behavior. They leave native Hermes delivery and comprehension by human newcomers open.
+During earlier guide checks at 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, opened the settings, searched the sources and read the guide offline with JavaScript disabled. Search and file selection need JavaScript. The earlier setup copied nine files. The 3.8.0 setup copied all twelve runtime files to fresh Codex and Hermes profiles and refused duplicate installation. The invitation matched its existing digest. We checked Phase 2 locally with the companion installed. These checks cover instructions and helper behavior. They leave native Hermes delivery and comprehension by human newcomers open.
+
+For 3.8.0 the two sliders ran at widths of 320, 390, 510 and 736 pixels in both color schemes. The narrow layout was also exercised with H3 R7 and a Hermes command. The source picker, search and stage excerpts ran at phone and desktop widths. The older browser engine required a compatible way to clear the source list. Five isolated Codex cases covered H1 to H4 at R1 and H5 at R0. They yielded fifteen complete replies across ten resumptions. Hermes component checks compared direct and prompted settings across 110 solo and team cases. These checks leave native Hermes model delivery and the ChatGPT app's own renderer unverified.
 
 The offline page uses content hashes for its own script and stylesheet. Regenerate those hashes and the embedded inventory after edits. The hashes restrict active page content. They do not authenticate downloads or activate host hooks.

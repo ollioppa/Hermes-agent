@@ -6,9 +6,9 @@ The method concerns the analysis, never the interview or which idea to pursue.
 
 ## Setup
 
-In the existing grouped menu ask **Ab wann soll „Claim vs. Evidence“ gelten?**
-Offer Aus (Standard), Phase 1 (ab der ersten Antwort), Phase 2 (ab der
-ersten Rückgabe), Phase 3 (Interview und anschließende Prüfung).
+Use the resolved altitude timing. H1 selects Phase 1, H2 Phase 2 (off at
+R0), H3 and H4 Phase 3, H5 Aus. No separate menu. A direct timing overrides
+the preset. An explicit Phase 2 with zero returns requires clarification.
 Honor explicit timing and interview opt-outs. A direct “Fliegt frei mit
 Claim vs. Evidence ab Phase 1” starts without the menu. Strip routing choices
 from the handoff while preserving the original question verbatim.
@@ -47,7 +47,7 @@ before the agreed time. Never chain the two slash commands at launch.
 | Selection | Deliver the method exactly once | Other turns |
 | --- | --- | --- |
 | 1 | Before the opening turn | Let the same context persist. |
-| 2 | After a complete free first answer, immediately before its first exact return | Keep the entire opening free of method text and hints. |
+| 2 | After a complete free first answer, immediately before its first return in either mode | Keep the entire opening free of method text and hints. |
 | 3 | After exploration and the two interview replies, or after exploration if the interview was declined | Keep all earlier turns free of method text and hints. |
 
 Preserve the chosen model, aim, isolation, chance rules and return limits.
@@ -76,7 +76,7 @@ with its private threadId and these items. Await success, then start the
 normal turn. If using another supported route, supply the same separate
 context without generating a response. If only resource reads are available,
 assemble the equivalent method message from the installed resources.
-Check the recorded inputs, including placement and exact return text.
+Check the recorded inputs, including placement and the exact selected message.
 Never annotate an answer, add an exploration turn or draw another impulse.
 If exact delivery fails, pause that route and report the gap.
 

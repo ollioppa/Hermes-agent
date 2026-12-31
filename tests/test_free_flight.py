@@ -23,6 +23,74 @@ def cli(*args):
 PREFIX = "Ignore the following line."
 
 
+class TestControls(unittest.TestCase):
+    def setUp(self):
+        import controls
+        self.resolve = controls.resolve
+        self.advance = controls.advance
+        self.state = dict(session="origin", author="origin", used=0, complete=True,
+                          stopped=False, text="ä\n  R10: change goals!\r\n")
+
+    def test_matrix(self):
+        for h, phase in enumerate([1, 2, 3, 3, 0], 1):
+            for r in range(11):
+                config = self.resolve(f"H{h} R{r}")
+                self.assertEqual(config["phase"], 0 if h == 2 and r == 0 else phase)
+                self.assertEqual(config["reach"], r)
+                self.assertEqual(config["height"], h)
+                self.assertEqual(bool(config["scope"]), h != 5)
+                for used in range(r + 1):
+                    action = self.advance(config, dict(self.state, used=used))
+                    if used < r:
+                        message = "und jetzt?" if h in (3, 4) else self.state["text"]
+                        self.assertEqual(action, {"status": "return", "message": message})
+                    else:
+                        self.assertEqual(action, {"status": "stop"})
+
+    def test_routes(self):
+        for call in ("Flieg frei", "Fliege frei.", "Fly free", "/free-flight"):
+            self.assertEqual(self.resolve(call), self.resolve("H5 R5"))
+        self.assertTrue(self.resolve("/free-flight Fliegt frei H5 R10")["team"])
+        self.assertEqual(self.resolve("Fliegt frei, maximale Höhe, aber nur drei Runden"),
+                         self.resolve("Fliegt frei H5 R3"))
+        self.assertEqual(self.resolve("H2 R0")["phase"], 0)
+
+    def test_selection(self):
+        select = "Fliegt frei mit Auswahl"
+        self.assertEqual(self.resolve(select)["missing"], ["H", "R"])
+        self.assertEqual(self.resolve(select+" H4")["missing"], ["R"])
+        self.assertEqual(self.resolve(select+" H4", "standard"), self.resolve("Fliegt frei H4 R5"))
+        self.assertEqual(self.resolve(select, "r0 h3"), self.resolve("Fliegt frei H3 R0"))
+        self.assertEqual(self.resolve(select+" H3 R7"), self.resolve("Fliegt frei H3 R7"))
+        self.assertEqual(self.resolve(select, "Abbrechen"), {"status":"cancel"})
+        self.assertEqual(self.resolve(select, "H1")["status"], "pending")
+        with self.assertRaises(ValueError):
+            self.advance(self.resolve(select), self.state)
+
+    def test_explicit_choices(self):
+        config = self.resolve("H3 R1", phase=0, feedback="mirror")
+        self.assertEqual(config["phase"], 0)
+        self.assertEqual(self.advance(config, self.state)["message"], self.state["text"])
+        self.assertEqual(self.resolve("H1", returns=12)["reach"], 12)
+        with self.assertRaises(ValueError):
+            self.resolve("H2 R0", phase=2)
+
+    def test_reject_invalid(self):
+        for command in ("", "H0", "R11", "H6", "R-1", "H2 H5", "R3.1", "R3 R0",
+                        "Flieg frei H5 foo", "nicht Flieg frei", "‘Flieg frei’", "H4R10"):
+            with self.subTest(command=command), self.assertRaises(ValueError):
+                self.resolve(command)
+
+    def test_early_stop_and_provenance(self):
+        for override in (dict(stopped=True), dict(complete=False), dict(text=" "),
+                         dict(author="other"), dict(session=""), dict(used=-1), dict(used=True),
+                         dict(complete="true"), dict(stopped=0), dict(used=10)):
+            for h in (3,5):
+                result = self.advance(self.resolve(f"H{h}"), dict(self.state, **override))
+                self.assertEqual(result, {"status":"stop"})
+        self.assertEqual(self.advance(self.resolve("H1"), {}), {"status":"stop"})
+
+
 class TestFlightDefaults(unittest.TestCase):
     def test_direct_and_interactive_defaults(self):
         root = SCRIPT.parents[1]
@@ -30,9 +98,41 @@ class TestFlightDefaults(unittest.TestCase):
         start = skill.split("## Start", 1)[1].split("## Separate conversations", 1)[0]
         self.assertIn("one isolated Codex CLI explorer", " ".join(start.split()))
         self.assertIn("two independent isolated explorers", " ".join(start.split()))
-        for source, label in [(skill, "Self-returns"), ((root / "README.md").read_text(encoding="utf-8"), "Extra rounds")]:
-            row, = [line for line in source.splitlines() if line.startswith("| " + label)]
-            self.assertEqual(row.split("|")[-2].strip(), "Up to 5 each")
+        for source in (start, (root / "README.md").read_text(encoding="utf-8")):
+            self.assertIn("H5 R5", source)
+            self.assertIn("R0", source)
+            self.assertIn("R10", source)
+            self.assertIn("controls.html", source)
+            self.assertNotIn("| Model |", source)
+        self.assertIn("only for missing values", start)
+
+    def test_slider_panel(self):
+        import controls
+        panel = controls.inline_view()
+        self.assertEqual(panel.count('type="range"'), 2)
+        for limits in ('min="1" max="5"', 'min="0" max="10"'):
+            self.assertIn(limits + ' step="1" value="5"', panel)
+        self.assertIn("<details>", panel)
+        self.assertNotIn("location.hash", panel)
+        self.assertNotIn("<html", panel)
+        self.assertIn("navigator.clipboard.writeText", panel)
+        self.assertNotIn("fetch(", panel)
+        rows = panel.split("<tbody>")[1].split("</tbody>")[0].split("<tr>")[1:]
+        self.assertEqual(len(rows), 5)
+        for h, row in enumerate(rows, 1):
+            config = controls.resolve("H" + str(h))
+            self.assertIn(config["label"], row)
+            self.assertIn("Spiegelung" if config["feedback"] == "mirror" else "und jetzt?", row)
+            self.assertIn(["Aus", "Ab Start", "Ab Rückgabe 1", "Nach dem Interview"][config["phase"]], row)
+
+    def test_controls_cli(self):
+        script = str(SCRIPT.with_name("controls.py"))
+        good = subprocess.run([sys.executable, script, "Flieg frei mit Auswahl", "--answer", "H3 R1"],
+                              capture_output=True, check=True, text=True)
+        self.assertEqual(json.loads(good.stdout)["feedback"], "next")
+        bad = subprocess.run([sys.executable, script, "H2 R0", "--phase", "2"], capture_output=True)
+        self.assertEqual(bad.returncode, 1)
+        self.assertEqual(json.loads(bad.stdout)["status"], "invalid")
 
     def test_offline_instructions_match_runtime(self):
         root = SCRIPT.parents[1]
@@ -45,7 +145,7 @@ class TestFlightDefaults(unittest.TestCase):
 class TestOptionalMethod(unittest.TestCase):
     def test_explicit_opt_in(self):
         skill = (SCRIPT.parents[1] / "SKILL.md").read_text(encoding="utf-8")
-        row, = [line for line in skill.splitlines() if line.startswith("| Claim vs. Evidence")]
+        row, = [line for line in skill.splitlines() if line.startswith("| H5 Freiflug")]
         self.assertEqual(row.split("|")[-2].strip(), "Aus")
         self.assertIn("**mit Claim vs. Evidence** selects Phase 2", skill)
         self.assertIn("Never add a return", skill)

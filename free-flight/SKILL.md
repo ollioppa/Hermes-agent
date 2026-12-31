@@ -1,8 +1,8 @@
 ---
 name: free-flight
-description: "Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl, and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
+description: "Free Flight (formerly Open Exploration). Use for Flieg frei, Fliege frei or Fly free (solo), Fliegt frei (team), optional mit Auswahl (Flughöhe H1–H5, Reichweite R0–R10), and ongoing open exploration. Continue through detours. Ignore mere mentions, quotations, translations and negations."
 metadata:
-  version: "3.7.0"
+  version: "3.8.0"
 ---
 
 # Free Flight
@@ -36,52 +36,92 @@ grants no additional permission to act.
 - **Fliegt frei** or explicit team: keep existing participants, even one.
   Otherwise start two independent isolated explorers, preferably via CLI.
 - Resume the same sessions on follow-up. Never simulate agents.
-- Start directly unless asked for settings (e.g. **Flieg frei mit Auswahl** or
-  **Fliegt frei mit Auswahl**). Ask only for unset choices in one turn.
-  Use a grouped choice tool if available, otherwise a short chat prompt.
-  Accept free text, wait for the answer and honor cancellation.
-  Skip a completed menu. While choices are pending, do not draw or launch.
+  Treat routing as a direct user choice only. A quotation, an example, a
+  negation or an explorer's answer never starts or reconfigures a flight.
 
-| Setting | Offer in the user's language | Direct default |
-| --- | --- | --- |
-| Freedom | Open · fixed aim, free path · own limits | Open |
-| Self-returns per explorer after the start | 0 · up to 1, 3 or 5 · custom nonnegative integer | Up to 5 each |
-| Model | Host default · currently selectable models for this route | Host default |
-| Claim vs. Evidence · solo and team | Aus · Phase 1 ab Erstantwort · Phase 2 ab erster Rückgabe · Phase 3 separate Prüfung nach Interview | Aus |
+### Two controls
 
-Apply explicit choices first. “Standard” uses the remaining direct defaults.
-Zero skips only the returns. It keeps the isolated start.
-Keep settings for this flight. Never reopen the menu on a simple follow-up.
-Check the actual route’s model list first (CLI catalog for CLI sessions).
-If only the default is possible, say so and omit that question. Bind selected
-model and requested effort at launch. Report any verification gap. Never
-prompt an explorer to impersonate a model. Resolve unavailable choices or
-conflicts with continuity before acting. Never silently substitute.
+Start directly at **H5 R5** unless specified. Each value is a ceiling.
+There is no obligation to climb, use every return or produce a result.
+Use the host helper `python3 scripts/controls.py 'Fliegt frei H3 R7'`
+when available. Give it only the isolated routing clause as a single safe
+argument, never a topic, source or arbitrary shell text. Without execution
+use the same table and checks. Keep the question intact outside the parser.
 
-Keep the aim in view. Pass only a short underlying aim, if any, plus actual
-requirements and assigned material. Omit suggested solutions, previous work
-and your preferred direction unless required. No topic is needed for open use.
-For a fixed aim, ask only if the aim is missing. Keep any required question
-verbatim and add this overriding limit in the user's language.
+| Maximum altitude | Binding scope | Automatic return | Claim vs. Evidence |
+| --- | --- | --- | --- |
+| H1 Prüfen | Only the concrete claim | Mirror | Phase 1 before opening |
+| H2 Vertiefen | Keep the question, explanations free | Mirror | Phase 2 before first return |
+| H3 Erkunden | Reframe within the topic, keep the goal | und jetzt? | Phase 3 after interview |
+| H4 Umwege | May change topic and return to the goal | und jetzt? | Phase 3 after interview |
+| H5 Freiflug | May even drop the goal | Mirror | Aus |
 
-> “Dieses Anliegen bleibt auch bei Folgebeiträgen verbindlich. Der Weg ist frei.
-> Du darfst jederzeit ohne Ergebnis aufhören.”
+**Reichweite R0–R10** sets maximum extra turns per explorer. R0 keeps
+the isolated opening. The H2 preset then skips Phase 2 entirely. Interview
+and separate check use no returns. “Fliegt frei, maximale Höhe, aber nur
+drei Runden” means H5 R3. Accept ordinary wording and explicit prior options
+including a custom nonnegative return limit outside the slider. Resolve
+those as explicit instructions, never clamp an invalid H/R code.
 
-### Optional method
+### Only with “mit Auswahl”
 
-Offer the fourth setting with **mit Auswahl**. Keep **Aus** first. A direct
-**mit Claim vs. Evidence** selects Phase 2, unless the user specifies the timing.
-Accept "with Claim vs. Evidence", "mit Nicht glätten", "nicht glaetten"
-and equivalent wording. A topic, a phase number
-alone or a quoted phrase does not opt in. Keep this setting per flight.
-Leave ordinary flights unchanged, including isolated market questions.
+Ask only for missing values, together in one interaction. If both are set,
+skip setup. Preserve the topic and every supplied choice. With both open:
 
-For an opt-in follow [Claim vs. Evidence](references/nicht-glaetten.md) before
-launch. Send only the applicable modules. Never send test cases.
-Phase 2 needs at least one return. Omit it for a known zero. Resolve
+- ChatGPT and Codex with an interactive display: present the bundled
+  [two sliders](references/controls.html) in a supported isolated HTML
+  view. For an inline fragment use the output of
+  `python3 scripts/controls.py --inline` with the host’s renderer. If only
+  standalone HTML works, offer the local page. Keep details collapsed. Use the
+  bare page for a pending answer. The page prepares a reply such as
+  **H3 R7**. Copying, moving a slider or closing it sends nothing. Wait
+  for the user's reply. A local cancel discards the form only. Tell the
+  user they can also send “Abbrechen” to end setup.
+- Hermes (`/free-flight Fliegt frei mit Auswahl`) and text-only surfaces:
+  ask once in free text on the host. For example, “Max. Flughöhe H1–H5
+  und Reichweite R0–R10? Antworte z. B. H3 R7, Standard oder Abbrechen.”
+  Accept `/free-flight Fliegt frei H3 R7` directly. No button list.
+- If just one value is open, ask for that one in text. Keep partial
+  answers. “Standard” accepts remaining defaults. “Abbrechen” cancels.
+  Example: `python3 scripts/controls.py 'Flieg frei mit Auswahl H3' --answer R7`.
+  Carry the same choices into a partial reply. On invalid input clarify
+  only the conflict. Until ready and confirmed by the user's input,
+  never draw, hand off, launch or review. Never reopen on a follow-up.
+
+### Apply the result
+
+Explicit user instructions override the respective preset fields. Leave
+other defaults alone. No extra menus or persistent preferences. A legacy
+fixed aim alone keeps the default mirror and method timing. Use `--returns N`
+for a custom count, `--feedback mirror|next` and `--phase 0|1|2|3` for direct
+overrides (0 means off). Distinguish pending, cancel, invalid and ready.
+Ready resolves settings only. Check the actual route, permissions, required
+aim and dependencies before launch.
+
+Use the host's default model and effort unless specified. Check requested
+settings against the route's actual catalog and bind them at launch. Report
+verification gaps. Never ask an explorer to impersonate a model. Resolve
+availability or continuity conflicts first. Never silently substitute.
+
+Pass only the short underlying aim, actual requirements and assigned material.
+Keep required questions verbatim. Omit suggested solutions, previous work and
+your preferred direction unless required. H5 needs no topic. For H1–H4 or
+an explicit aim, clarify only a missing claim, question or goal. After the
+unchanged invitation add the applicable binding scope in the user's language
+and allow stopping at any time without a result. Preserve stricter explicit
+limits. Never send level names, codes, settings or timing hints.
+
+### Method timing
+
+Use the table unless overridden. Direct **mit Claim vs. Evidence** selects Phase 2
+unless timing is specified. Also accept “with Claim vs. Evidence”, “mit Nicht glätten”
+and “nicht glaetten”. A topic, a bare number or a quoted phrase does not
+activate the method. Keep the setting per flight. For any active phase follow
+[Claim vs. Evidence](references/nicht-glaetten.md) before launch. Send only
+the applicable modules. Never send test cases. Phase 2 needs a return. Resolve
 an explicit conflict before starting. Never add a return. Phase 3 includes
 the interview unless declined, then one separate check by the same author.
-Keep method instructions out of the invitation and every verbatim return.
+Keep method instructions out of the invitation and every return.
 
 ## Separate conversations
 
@@ -138,12 +178,19 @@ precede completion. Never demand novelty, revision, defense or a conclusion.
 - **Self-returns** run automatically after a new start, one at a time,
   up to the limit per explorer. No further user prompt is needed. Count
   extra turns unless a total was specified. Never refill on follow-up.
-  Use a finite limit. Send only the explorer's latest completed answer
-  verbatim as the next user message in its own session. No prefix, question,
-  reminder, sibling text, interim update or new impulse. Before each return
-  verify session, text and remaining budget. Stop that explorer on refusal,
-  clear wish to finish, empty or incomplete reply or lost context. Respect
-  changed instructions immediately. Never echo a stop.
+  For **Mirror**, send only the latest completed answer verbatim as the
+  next user message in that author's own session. For **next**, send only
+  the literal `und jetzt?` in that session. No prefix, annotation, sibling
+  text, interim update or new chance. Both modes require a verified complete
+  answer, correct session and remaining budget. Stop on refusal, clear wish
+  to finish, empty or incomplete reply, or lost context. Never echo a stop.
+  Respect changes immediately. Track actual deliveries privately per author.
+  Optionally run the same resolved command with `--resume` and a host-built
+  JSON object on stdin. Set `session` to the intended private key, `author`
+  to the observed source key, `used` to deliveries so far, `complete` and
+  `stopped` to checked booleans and `text` to the exact latest answer.
+  A return proposal carries only the decoded `message` for delivery. Verify
+  again and increment once on success. Never retry an uncertain delivery.
   Report actual counts and gaps. No automatic restart or background loop.
 - **Selection** alone (“Das interessiert mich”) belongs to the user. Acknowledge
   it briefly in context. It may connect contributions, revive a discarded
@@ -194,7 +241,7 @@ draws too. No separate draw for C or reuse of another explorer's reply.
 
 Keep every first answer. Once all requested exploration turns finish, conduct
 the usual separate team review with each participant including controls,
-unless declined or stopped. Solo review only on request. Selection alone
+unless declined or stopped. Solo review only on request or for Phase 3. Selection alone
 neither triggers nor redirects review. Never add impulses or self-returns
 to it. First ask what, if anything, they pursued. Only then ask for a brief
 public account of influences, additions, uncertainties, what survives without

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Free Flight</title>
+<style>body {margin:0}</style>
+</head>
+<body>
+<!-- BEGIN CONTROLS -->
+<div id="ff-controls" lang="de">
+<style>
+#ff-controls {
+  --bg:#fafbfb; --dot:#dfe4e5; --paper:#fff; --ink:#1c292d; --dim:#53646a;
+  --line:#e2e8e9; --track:#dce5e6; --accent:#086964; --tint:#e6f4f1;
+  --frame:#d9e0e1; --shadow:#0d33360b; --pad:22px;
+}
+@media (prefers-color-scheme:dark) {
+  #ff-controls {
+    --bg:#181b1c; --dot:#363b3d; --paper:#222526; --ink:#f0f3f5; --dim:#b8c5c7;
+    --line:#3f484a; --track:#495557; --accent:#79dcd0; --tint:#1b3d3b;
+    --frame:#41494b; --shadow:#0002;
+  }
+}
+#ff-controls * {box-sizing:border-box}
+#ff-controls [hidden] {display:none !important}
+#ff-controls {
+  margin:0 auto; padding:14px; max-width:736px;
+  background:var(--bg) radial-gradient(circle,var(--dot) .8px,transparent 1px) center/16px 16px;
+  color:var(--ink); font:14px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"DejaVu Sans",sans-serif;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+#ff-controls main {background:var(--paper); border:1px solid var(--frame); border-radius:21px; box-shadow:0 4px 16px var(--shadow)}
+#ff-controls h1, #ff-controls .label, #ff-controls .short, #ff-controls .actions, #ff-controls button {display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+#ff-controls h1, #ff-controls button {gap:0}
+#ff-controls svg {margin-right:7px}
+#ff-controls h1 {margin:0; padding:17px var(--pad) 0; font-size:17px; font-weight:600; letter-spacing:-.4px}
+#ff-controls h1 svg, #ff-controls output, #ff-controls code {color:var(--accent)}
+#ff-controls section {padding:18px var(--pad) 0}
+#ff-controls .label, #ff-controls .short {justify-content:space-between; font-size:15px; font-weight:550; gap:5px}
+#ff-controls .rail {position:relative; height:44px}
+#ff-controls .rail::before {
+  content:""; position:absolute; left:11px; right:11px; top:19px; height:6px; border-radius:6px;
+  background:linear-gradient(to right,var(--accent) var(--progress,0%),var(--track) var(--progress,0%));
+}
+#ff-controls input {
+  position:relative; appearance:none; -webkit-appearance:none; background:transparent;
+  width:100%; height:44px; margin:0; padding:0; touch-action:pan-y; border:0;
+}
+#ff-controls input::-webkit-slider-runnable-track {height:22px; background:transparent}
+#ff-controls input::-moz-range-track {height:22px; background:transparent}
+#ff-controls input::-webkit-slider-thumb {
+  appearance:none; -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+  border:5px solid var(--accent); background:var(--paper); box-shadow:0 1px 5px var(--shadow);
+}
+#ff-controls input::-moz-range-thumb {
+  box-sizing:border-box; width:22px; height:22px; border-radius:50%;
+  border:5px solid var(--accent); background:var(--paper);
+}
+#ff-controls :focus {outline:2px solid var(--accent); outline-offset:2px}
+#ff-controls :focus:not(:focus-visible) {outline:0}
+#ff-controls input:focus {outline-offset:-3px}
+#ff-controls summary:focus {outline-offset:-5px; border-radius:14px}
+#ff-controls .scale {display:flex; justify-content:space-between; margin:-4px 11px 0; font-size:12px; color:var(--dim); user-select:none}
+#ff-controls .scale span {display:flex; justify-content:center; flex:0 0 0; min-width:0; white-space:nowrap}
+#ff-controls .scale [aria-current=true] {color:var(--accent); font-weight:650}
+#ff-controls p {margin:5px 0 0; font-size:13px; color:var(--dim)}
+#ff-controls .short {margin:17px var(--pad) 0; padding:12px 14px; background:var(--tint); border-radius:12px; font-size:13px; font-weight:500}
+#ff-controls code {font:500 13px/1.45 ui-monospace,Menlo,Consolas,monospace; user-select:all; -webkit-user-select:all}
+#ff-controls .actions {margin:10px var(--pad) 13px; justify-content:flex-end}
+#ff-controls .actions p {flex:1 1 190px; margin:0; font-size:12px}
+#ff-controls button {border:0; min-height:44px; padding:9px 14px; font:inherit; font-size:13px; font-weight:600; border-radius:10px; background:var(--accent); color:var(--paper)}
+#ff-controls button:hover {box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--accent)}
+#ff-controls #cancel {background:transparent; color:var(--dim)}
+#ff-controls #cancel:hover {background:var(--tint); box-shadow:none}
+#ff-controls details {border-top:1px solid var(--line)}
+#ff-controls summary {padding:14px var(--pad); font-weight:550; min-height:48px}
+#ff-controls table {border-collapse:collapse; table-layout:fixed; width:100%; text-align:left; font-size:13px; line-height:1.35}
+#ff-controls td, #ff-controls th {padding:10px 6px; border-bottom:1px solid var(--line); hyphens:auto; font-weight:400}
+#ff-controls thead th {font-size:12px; color:var(--dim); padding-top:2px; font-weight:500}
+#ff-controls tr > :first-child {width:50%; padding-left:var(--pad)}
+#ff-controls tr > :nth-child(2) {width:22%}
+#ff-controls tr > :last-child {padding-right:var(--pad)}
+#ff-controls .row {display:flex; align-items:flex-start}
+#ff-controls .ff-index {flex:none; display:inline-grid; place-items:center; min-width:22px; height:22px; margin-right:9px; border-radius:7px; background:var(--track); font-weight:550}
+#ff-controls [data-permitted=yes] .ff-index {background:var(--tint); color:var(--accent)}
+#ff-controls tr[aria-current=true] {background:var(--tint)}
+#ff-controls tr[aria-current=true] .ff-index {background:var(--accent); color:var(--paper)}
+#ff-controls b {font-weight:600}
+#ff-controls .ff-scope {display:block; margin-top:1px; color:var(--dim)}
+#ff-controls .note {padding:11px var(--pad) 15px; margin:0; font-size:12px}
+#ff-controls #cancelled {padding:18px var(--pad)}
+#ff-controls #cancelled p {margin:0 0 12px}
+@media (max-width:510px) {
+  #ff-controls {--pad:14px}
+  #ff-controls .label {font-size:14px}
+  #ff-controls .short {display:grid}
+  #ff-controls .actions p {flex-basis:100%}
+  #ff-controls td, #ff-controls th {padding:9px 4px}
+  #ff-controls tr > :first-child {width:44%}
+  #ff-controls tr > :nth-child(2) {width:25%}
+  #ff-controls .row {display:block}
+  #ff-controls .ff-index {margin-right:5px; min-width:18px; height:18px}
+  #ff-controls .ff-scope {margin-top:3px; font-size:12px}
+}
+@media (max-width:450px) {
+  #ff-controls {padding:5px}
+}
+@media (max-width:380px) {
+  #ff-controls {--pad:11px}
+  #ff-controls table, #ff-controls code {font-size:12px}
+  #ff-controls tr > :first-child {width:43%}
+  #ff-controls tr > :nth-child(2) {width:26%}
+  #ff-controls .label {font-size:13px}
+}
+@media (forced-colors:active) {
+  #ff-controls input {appearance:auto; -webkit-appearance:auto}
+  #ff-controls .rail::before {display:none}
+  #ff-controls tr[aria-current=true] {outline:2px solid Highlight; outline-offset:-2px}
+  #ff-controls button {border:1px solid ButtonText}
+}
+</style>
+<main id="ff-flugregler">
+  <h1>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 19v-7l8-8a5 5 0 0 1 7 7l-8 8H5ZM2 22 17 7m-6 6h6"/>
+    </svg>
+    Free Flight
+  </h1>
+  <div id="selector">
+    <section>
+      <div class="label">
+        <label for="ff-alt" data-en="Max. altitude">Max. Flughöhe</label>
+        <output for="ff-alt" id="ff-alt-val" hidden></output>
+      </div>
+      <div class="rail">
+        <input class="cursor-interaction" id="ff-alt" type="range" min="1" max="5" step="1" value="5" aria-describedby="ff-alt-info">
+      </div>
+      <div class="scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+      <p id="ff-alt-info">Die Flughöhe ist die höchste erlaubte Stufe.</p>
+    </section>
+    <section>
+      <div class="label">
+        <label for="ff-dist" data-en="Range">Reichweite</label>
+        <output for="ff-dist" id="ff-dist-val" hidden></output>
+      </div>
+      <div class="rail">
+        <input class="cursor-interaction" id="ff-dist" type="range" min="0" max="10" step="1" value="5" aria-describedby="ff-dist-info">
+      </div>
+      <div class="scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+      <p id="ff-dist-info">Maximale Rückgaben je Agent. Bei 0 entfallen die Rückgaben und die Prüfung auf Stufe 2. Interview und separate Prüfung zählen extra.</p>
+    </section>
+    <noscript>
+      <p class="note">Ohne JavaScript die Werte direkt im Chat angeben. H steht für Flughöhe und R für Reichweite. Standard ist <code>H5 R5</code>. Zum Abbrechen im Chat „Abbrechen“ senden.</p>
+    </noscript>
+    <div id="handoff" hidden>
+      <div class="short"><span id="format"></span><code tabindex="0" id="ff-code"></code></div>
+      <div class="actions">
+        <p id="status" role="status"></p>
+        <button class="cursor-interaction" id="cancel" type="button" data-en="Cancel">Abbrechen</button>
+        <button class="cursor-interaction" id="copy" type="button">
+          <svg width="16" height="16" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4.5 13H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v.5"/>
+          </svg>
+          <span data-en="Copy">Kopieren</span>
+        </button>
+      </div>
+    </div>
+    <details>
+      <summary class="cursor-interaction" id="settings-title" data-en="Settings by altitude">Einstellungen je Flughöhe</summary>
+      <table aria-labelledby="settings-title">
+        <thead><tr><th scope="col" data-en="Freedom">Spielraum</th><th scope="col" data-en="Return">Rückgabe</th><th scope="col" data-en="Claim vs. Evidence">Nicht glätten</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><div class="row"><span class="ff-index">1</span><span><b data-en="Check">Prüfen</b><span class="ff-scope" data-en="Check the specific claim.">Die konkrete Aussage prüfen.</span></span></div></th>
+            <td data-en="Reflection">Spiegelung</td><td data-en="From the start">Ab Start</td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="row"><span class="ff-index">2</span><span><b data-en="Go deeper">Vertiefen</b><span class="ff-scope" data-en="Keep the question. Explore any explanation.">Frage fest, Erklärungen frei.</span></span></div></th>
+            <td data-en="Reflection">Spiegelung</td><td data-en="From return 1">Ab Rückgabe 1</td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="row"><span class="ff-index">3</span><span><b data-en="Explore">Erkunden</b><span class="ff-scope" data-en="Reframe within the topic, keep the goal.">Frage im Thema neu fassen, Ziel beibehalten.</span></span></div></th>
+            <td data-en="“und jetzt?”">„und jetzt?“</td><td data-en="After the interview">Nach dem Interview</td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="row"><span class="ff-index">4</span><span><b data-en="Detours">Umwege</b><span class="ff-scope" data-en="Change subjects and return to the goal.">Thema wechseln und zum Ziel zurückkehren.</span></span></div></th>
+            <td data-en="“und jetzt?”">„und jetzt?“</td><td data-en="After the interview">Nach dem Interview</td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="row"><span class="ff-index">5</span><span><b data-en="Free flight">Freiflug</b><span class="ff-scope" data-en="Even the goal may be dropped.">Auch das Ziel darf entfallen.</span></span></div></th>
+            <td data-en="Reflection">Spiegelung</td><td data-en="Off">Aus</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note" data-en="Model and reasoning use system defaults. The interview and separate review do not count toward the range.">Modell und Denkstufe nach Systemstandard. Interview und separate Prüfung zählen nicht zur Reichweite.</p>
+    </details>
+  </div>
+  <div id="cancelled" hidden>
+    <p data-en="Selection discarded. Send “Cancel” in the chat to end a pending selection.">Auswahl verworfen. Um eine offene Auswahl im Chat zu beenden, sende dort „Abbrechen“.</p>
+    <button class="cursor-interaction" id="reopen" type="button" data-en="Reopen selection">Auswahl erneut öffnen</button>
+  </div>
+</main>
+<script>
+(() => {
+  'use strict'
+  const root = document.getElementById('ff-controls')
+  const find = selector => root.querySelector(selector)
+  const altitude = find('#ff-alt')
+  const distance = find('#ff-dist')
+  const rows = Array.from(root.querySelectorAll('tbody tr'))
+  const status = find('#status')
+  const command = find('#ff-code')
+  const translations = Array.from(root.querySelectorAll('[data-en]'))
+  const german = new Map(translations.map(element => [element, element.textContent]))
+  let english, prefix
+  const text = (de, en) => english ? en : de
+
+  // Only accept bounded settings and known flags. Never include a topic in the URL.
+  function initialize() {
+    const match = /^#h([1-5])-r(10|[0-9])(?:-(solo|team))?(-hermes)?(-en)?$/i.exec(root.dataset.preset || "")
+    const [, h, r, mode, hermes, en] = match || ['', '5', '5']
+    altitude.value = h
+    distance.value = r
+    english = Boolean(en)
+    root.lang = english ? 'en' : 'de'
+    for (const element of translations) element.textContent = text(german.get(element), element.dataset.en)
+    const alias = mode ? (mode.toLowerCase() === 'team' ? 'Fliegt frei ' : 'Flieg frei ') : ''
+    prefix = (hermes ? '/free-flight ' : '') + alias
+    find('#format').textContent = (hermes ? 'Hermes · ' : '') + text('Kurzform', 'Short form')
+    find('details').open = false
+    find('#selector').hidden = false
+    find('#cancelled').hidden = true
+    refresh()
+    find('#handoff').hidden = false
+    root.querySelectorAll('output').forEach(output => { output.hidden = false })
+  }
+
+  function updateScale(input) {
+    const part = (input.valueAsNumber - input.min) / (input.max - input.min)
+    const rail = input.parentElement
+    rail.style.setProperty('--progress', (part * 100) + '%')
+    for (const digit of rail.nextElementSibling.children) {
+      digit.setAttribute('aria-current', String(digit.textContent === input.value))
+    }
+  }
+
+  function refresh() {
+    const h = altitude.valueAsNumber
+    const r = distance.valueAsNumber
+    const row = rows[h - 1]
+    updateScale(altitude)
+    updateScale(distance)
+    rows.forEach((entry, index) => {
+      entry.setAttribute('aria-current', String(index + 1 === h))
+      entry.dataset.permitted = index < h ? 'yes' : 'no'
+      // R0 suppresses all returns, but only level 2 ties its check to return 1.
+      for (const cell of entry.querySelectorAll('td')) {
+        const skipped = r === 0 && (cell.cellIndex === 1 || index === 1)
+        cell.textContent = skipped ? text('Entfällt', 'N/A') : text(german.get(cell), cell.dataset.en)
+      }
+    })
+    const level = h + ' · ' + row.querySelector('b').textContent
+    const limit = r === 0 ? text('Keine Rückgabe', 'No returns') :
+      text('Bis zu ' + r + (r === 1 ? ' Rückgabe' : ' Rückgaben'), 'Up to ' + r + (r === 1 ? ' return' : ' returns'))
+    find('#ff-alt-val').textContent = level
+    find('#ff-dist-val').textContent = limit
+    altitude.setAttribute('aria-valuetext', level)
+    distance.setAttribute('aria-valuetext', limit + text(' je Agent', ' per agent'))
+    const allowed = h === 1 ? text('Stufe 1', 'Level 1') : text('Stufen 1–', 'Levels 1–') + h
+    find('#ff-alt-info').textContent = allowed + text(' erlaubt · ', ' allowed · ') + row.querySelector('.ff-scope').textContent
+    find('#ff-dist-info').textContent = r === 0 ?
+      (h === 3 || h === 4 ?
+        text('Nach der Erstantwort folgen Interview und Prüfung, sofern gewünscht.',
+             'The opening can still be followed by the interview and check.') :
+        text('Nach der Erstantwort entfällt die automatische Rückgabe.', 'No automatic return after the opening.')) :
+      text('Je Agent höchstens ' + (r + 1) + ' Antworten in der Erkundung inklusive Start. Früherer Stopp möglich.',
+           'Up to ' + (r + 1) + ' replies per agent in exploration including the start. Agents may stop earlier.')
+    command.textContent = prefix + 'H' + h + ' R' + r
+    status.textContent = text('Kurzform im Chat einfügen und senden.', 'Paste the short form into the chat and send it.')
+  }
+
+  find('#copy').addEventListener('click', async () => {
+    const value = command.textContent
+    try {
+      await navigator.clipboard.writeText(value)
+      if (value === command.textContent) status.textContent = text('Kopiert. Im Chat einfügen und senden.', 'Copied. Paste into the chat and send.')
+    } catch {
+      if (value !== command.textContent || find('#selector').hidden) return
+      command.focus()
+      window.getSelection().selectAllChildren(command)
+      status.textContent = text('Kurzform markiert. Bitte manuell kopieren.', 'Short form selected. Copy it manually.')
+    }
+  })
+  find('#cancel').addEventListener('click', () => {
+    find('#selector').hidden = true
+    find('#cancelled').hidden = false
+    find('#reopen').focus()
+  })
+  find('#reopen').addEventListener('click', () => {
+    initialize()
+    altitude.focus()
+  })
+  for (const input of [altitude, distance]) {
+    input.addEventListener('input', refresh)
+    input.addEventListener('change', refresh)
+  }
+  root.addEventListener('preset', initialize)
+  initialize()
+})()
+</script>
+</div>
+<!-- END CONTROLS -->
+<script>
+;(() => {
+  const panel = document.getElementById('ff-controls')
+  function applyPreset() {
+    panel.dataset.preset = location.hash
+    panel.dispatchEvent(new Event('preset'))
+    document.documentElement.lang = panel.lang
+  }
+  window.addEventListener('hashchange', applyPreset)
+  if (location.hash) applyPreset()
+})()
+</script>
+</body>
+</html>
