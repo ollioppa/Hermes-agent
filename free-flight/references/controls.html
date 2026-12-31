@@ -155,7 +155,8 @@
     <noscript>
       <p class="note">Without JavaScript, tell the chat what you want in your own words. Say “Go” to accept the preview or “Cancel” to stop.</p>
     </noscript>
-    <p id="ff-method" class="note" hidden></p>\n    <div id="handoff" hidden>
+    <p id="ff-method" class="note" hidden></p>
+    <div id="handoff" hidden>
       <div class="short"><span id="format"></span><code tabindex="0" id="ff-code"></code></div>
       <div class="actions">
         <p id="status" role="status"></p>
@@ -232,7 +233,7 @@
     const name = hermes ? '/free-flight ' : mode ? 'Free Flight. ' : ''
     const legacy = mode ? (team ? 'Fliegt frei ' : 'Flieg frei ') : ''
     prefix = text((hermes ? '/free-flight ' : '') + legacy, name + (team ? 'Two agents. ' : ''))
-    find('#format').textContent = (hermes ? 'Hermes · ' : '') + text('Kurzform', 'Your reply')
+    find('#format').textContent = (hermes ? 'Hermes · ' : '') + text('Kurzform', mode || hermes ? 'Your opening message' : 'Your reply')
     find('details').open = false
     find('#selector').hidden = false
     find('#cancelled').hidden = true
@@ -287,7 +288,7 @@
     find('#ff-method').hidden = h === 5 || (h === 2 && r === 0)
     find('#ff-method').textContent = text('Für diese Wahl wird Claim vs. Evidence benötigt.',
       'This choice requires the separate Claim vs. Evidence method.')
-    status.textContent = text('Kurzform im Chat einfügen und senden.', 'Send this reply in the waiting chat to start.')
+    status.textContent = text('Kurzform im Chat einfügen und senden.', prefix ? 'Send this to see the plan. Then reply to start.' : 'Send this reply in the waiting chat to start.')
   }
 
   find('#copy').addEventListener('click', async () => {

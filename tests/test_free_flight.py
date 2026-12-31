@@ -238,6 +238,7 @@ class TestFlightDefaults(unittest.TestCase):
             self.assertIn(limits + ' step="1" value="5"', panel)
         self.assertIn("<details>", panel)
         self.assertNotIn("location.hash", panel)
+        self.assertNotIn(r"</p>\n", panel)
         self.assertNotIn("<html", panel)
         self.assertIn("navigator.clipboard.writeText", panel)
         self.assertNotIn("fetch(", panel)
