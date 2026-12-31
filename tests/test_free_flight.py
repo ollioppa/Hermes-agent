@@ -231,6 +231,44 @@ class TestOptionalMethod(unittest.TestCase):
 
 
 class TestFlightSecurity(unittest.TestCase):
+    def test_scoped_tools(self):
+        for codex, prefix in [(True, "mcp__flight__"), (False, "mcp__flight__"), (False, "mcp_flight_")]:
+            def allowed(name, *flags):
+                argv = [sys.executable, "-IBS", str(SCRIPT.with_name("flight_guard.py"))]
+                event = dict(tool_name=name, hook_event_name="PreToolUse" if codex else "pre_tool_call")
+                result = subprocess.run(argv + (["--codex"] if codex else []) + list(flags),
+                                        input=json.dumps(event), text=True, capture_output=True)
+                return json.loads(result.stdout) == {} and not result.returncode
+            for tool in ("web_search", "web_open", "python"):
+                self.assertTrue(allowed(prefix + tool))
+                self.assertFalse(allowed(prefix + tool, "--offline" if tool != "python" else "--no-lab"))
+            for name in ("web_search", "exec_command", "terminal", "mcp__other__python", prefix+"python_more"):
+                self.assertFalse(allowed(name))
+
+    def test_server_contract(self):
+        import flight_tools as tools
+        for url in ("file:///tmp/x", "http://example.org", "https://127.0.0.1/", "https://[::1]",
+                    "https://local/", "https://a.local/", "https://user@a.example/", "https://example.org:8080/"):
+            with self.assertRaises(ValueError):
+                tools.validate("web_open", {"url": url})
+        tools.validate("web_open", {"url": "https://www.example.org/page"})
+        for tool, args in [("web_search", {"query": ""}), ("python", {"code": "q", "shell": True}),
+                           ("python", {"code": "x"*100000}), ("terminal", {"code": "q"})]:
+            with self.assertRaises(ValueError):
+                tools.validate(tool, args)
+        with tempfile.TemporaryDirectory() as d:
+            for host in ("codex", "hermes", "hermes-team"):
+                root = Path(d)/host
+                command = [sys.executable, "-IBS", str(SCRIPT.with_name("flight_tools.py")),
+                           "prepare", str(root), "--host", host, "--no-lab"]
+                subprocess.run(command, check=True, capture_output=True)
+                conf = (root/("config.toml" if host=="codex" else "config.yaml")).read_text()
+                self.assertIn("web_search", conf)
+                self.assertIn("web_open", conf)
+                self.assertNotIn('"python"', conf)
+                self.assertEqual(root.stat().st_mode & 0o777, 0o700)
+                self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
+
     def test_tool_boundary(self):
         def hook(body, *args):
             return subprocess.run([sys.executable, "-I", "-B", str(SCRIPT.with_name("flight_guard.py")), *args],

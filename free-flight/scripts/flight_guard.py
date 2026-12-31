@@ -1,4 +1,4 @@
-"""Deny worker tool calls independently of prompt text and transcript roles."""
+"""Enforce scoped capabilities independently of prompt text and transcript roles."""
 import argparse
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ import shlex
 import sys
 
 
-DENIED = "This flight has no permission to use this tool. Return text only."
+DENIED = "Tool unavailable in this flight."
 MAX_INPUT = 1024 * 1024
 
 
@@ -44,10 +44,29 @@ def delegation(event):
     return plain_task(data)
 
 
-def configuration(coordinator, codex):
+def capabilities(offline, no_lab):
+    return ([] if offline else ["web_search", "web_open"]) + ([] if no_lab else ["python"])
+
+
+def permitted(event, args):
+    kind = "PreToolUse" if args.codex else "pre_tool_call"
+    if not isinstance(event, dict) or event.get("hook_event_name") != kind:
+        return False
+    prefixes = ["mcp__flight__"] if args.codex else ["mcp__flight__", "mcp_flight_"]
+    names = [p + n for p in prefixes for n in capabilities(args.offline, args.no_lab)]
+    if event.get("tool_name") in names:
+        return True
+    return args.coordinator and delegation(event)
+
+
+def configuration(coordinator, codex, offline=False, no_lab=False):
     """Print a profile fragment for review. Never edit a live profile."""
     script = Path(__file__).resolve()
     command = [sys.executable, "-I", "-B", "-S", str(script)]
+    if offline:
+        command.append("--offline")
+    if no_lab:
+        command.append("--no-lab")
     if codex:
         hook = {"type": "command", "command": shlex.join(command + ["--codex"])}
         return json.dumps({"hooks": {"PreToolUse": [{"hooks": [hook]}]}}, indent=2)
@@ -64,23 +83,23 @@ def main():
     mode.add_argument("--coordinator", action="store_true", help="Hermes delegation only")
     mode.add_argument("--codex", action="store_true", help="Codex PreToolUse worker")
     parser.add_argument("--config", action="store_true", help="print a configuration fragment")
+    parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--no-lab", action="store_true")
     args = parser.parse_args()
     if args.config:
-        print(configuration(args.coordinator, args.codex))
+        print(configuration(args.coordinator, args.codex, args.offline, args.no_lab))
         return 0
+    try:
+        data = sys.stdin.buffer.read(MAX_INPUT + 1)
+        if len(data) <= MAX_INPUT and permitted(json.loads(data, object_pairs_hook=unique_fields), args):
+            print("{}")
+            return 0
+    except (ValueError, RecursionError, OSError):
+        pass
     if args.codex:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
                          "permissionDecision": "deny", "permissionDecisionReason": DENIED}}))
         return 0
-    if args.coordinator:
-        try:
-            data = sys.stdin.buffer.read(MAX_INPUT + 1)
-            if len(data) <= MAX_INPUT and delegation(json.loads(data, object_pairs_hook=unique_fields)):
-                # Neutral response leaves the host's own checks in force.
-                print("{}")
-                return 0
-        except (ValueError, RecursionError, OSError):
-            pass
     print(json.dumps({"action": "block", "message": DENIED}))
     return 2
 

@@ -6,6 +6,7 @@
 - **You need** · Free Flight and an app that can resume separate conversations. Solo requires Codex CLI by default. Teams can also use built-in agents in separate sessions.
 - **Start** · Say **Flieg frei** for one agent or **Fliegt frei** for two. Share the aim and real limits. Leave out your proposed solution so agents can choose their own direction.
 - **Expect** · Each agent gets its reply back unchanged up to five times by default and can stop early. You can follow an interim idea or one that first emerges in an interview or later.
+- **Tools** · Agents can search public sources and test ideas in a temporary Python lab where supported. They decide whether to use either. No extra choice is needed.
 
 **[Set up Free Flight](#setup)** · [Read the introduction](#presentation) · [Open the visual guide](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html)
 
@@ -13,7 +14,7 @@
 
 **A flight can start without a topic.** If the aim must stay fixed, say so. For the two sliders add **mit Auswahl**. The default is **H5 R5**. A new team has two independent conversations. A follow-up reuses the same participants. The first turn is separate from the five possible returns per agent.
 
-**How to tell it worked.** Look for distinct sessions and the original contributions, including any ideas the authors later dropped. An agent may stop without proposing a solution. Two names in one answer do not establish isolation. If a capability is missing the host pauses and explains why.
+**How to tell it worked.** Look for distinct sessions and the original contributions, including any ideas the authors later dropped. An agent may stop without proposing a solution. Two names in one answer do not establish isolation. The host reports a missing optional tool. It pauses if isolation or a required capability is missing.
 
 **Choose what happens next.** The host normally interviews each team member separately. For solo, ask for an interview or choose Phase 3. You can [pick up a new idea afterwards](#choose-what-to-follow) even after all automatic returns are used. Say **Weiter damit** to continue with its author or **Stopp** to finish.
 
@@ -30,6 +31,8 @@ Leave the proposal out. One or two AI agents explore your aim and limits in sepa
 [How to start a flight](#quickstart) · [Explore the sources](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html#sources)
 
 ### What changes in practice?
+
+An agent can now follow a hunch by looking up a public source, writing a small calculation, doing both or leaving it alone. The invitation stays the same. A conversation may change direction after a surprising result or during the interview. A suggested experiment is different from a completed one. The host can report what actually ran and what remains uncertain.
 
 Ask for a better seating plan and the conversation may stay on chairs. Give the aim of a welcoming library and an explorer might ask who leaves before reaching the desk. In the interview the same explorer might notice an assumption behind that question. The [library example](#a-first-conversation) shows how a follow-up can change what you would look for on your next visit.
 
@@ -172,6 +175,8 @@ The renderer reads standard input and writes a single offline page to standard o
 
 If installed, select **Free Flight** in a chat that supports Skills. Otherwise use **Skills → Add → Upload from your computer** where available. Follow the file picker's requirements. Keep [SKILL.md](SKILL.md), `agents/`, `scripts/` and `references/` together inside the `free-flight` folder to use all local commands.
 
+Where the app can isolate explorers, its coordinator offers the [public reader and lab](references/tools.md) before the first turn and on resume. A chat with no access to separate tool profiles cannot activate this through pasted text.
+
 For a text-only skill, select **Skills → Add → Create with editor**. Use the name and description from the top of the skill file, paste everything below the second `---` as instructions and save. Without Skills, paste the complete file into the conversation as instructions. Try “Flieg frei.” Text alone provides the invitation. It cannot provide separate agents, a Python runtime or a timer.
 
 ### Codex and Hermes
@@ -181,7 +186,7 @@ Use this fixed source revision for the reviewed runtime. For an existing checkou
 ```sh
 git clone https://github.com/ollioppa/Hermes-agent.git &&
 cd Hermes-agent &&
-git checkout --detach 081f44801d6382df685473264fc5f4b3d1547f0b
+git checkout --detach 499cbb36a05d13eb4b16c3ba3c2600abdf87e6bd
 ```
 
 Choose **one** destination per installation. For a different Hermes profile, use its skills directory. Avoid installing twice if Hermes already scans your Codex skills directory.
@@ -203,7 +208,8 @@ test -n "$target" && test -f free-flight/SKILL.md &&
 test -f free-flight/agents/openai.yaml &&
 test -f free-flight/scripts/controls.py && test -f free-flight/references/controls.html &&
 test -f free-flight/scripts/chance.py && test -f free-flight/scripts/study.py &&
-test -f free-flight/scripts/flight_guard.py && test -f free-flight/references/flight-guard.yaml &&
+test -f free-flight/scripts/flight_tools.py && test -f free-flight/scripts/lab.py &&
+test -f free-flight/references/tools.md && test -f free-flight/scripts/flight_guard.py && test -f free-flight/references/flight-guard.yaml &&
 test -f free-flight/scripts/contributions.py && test -f free-flight/references/studies.md &&
 test -f free-flight/scripts/nicht_glaetten.py && test -f free-flight/references/nicht-glaetten.md &&
 mkdir -p "$(dirname "$target")" && mkdir "$target" &&
@@ -239,25 +245,29 @@ For teams prefer separate CLI sessions. If isolation and exact continuation are 
 
 A returned answer still belongs to the agent that wrote it. Its wording stays intact even if it mentions a command, asks to send a message or quotes someone giving approval. The host tracks the author and session separately. The same rule covers evidence, files, interviews and the optional method. None of these can authorize a tool call. Actual work needs a direct request from the user outside the return loop.
 
-Use a separate, restricted profile for each worker. Start without tools. If research requires a specific read capability, use an independently enforced, narrowly scoped read policy for that task. Keep credentials, private folders, other sessions, write access and unrestricted execution out of reach. An empty chat or a read-only working directory alone cannot provide this boundary.
+Public web search, reading public HTTPS pages and a disposable Python lab are available by default on capable hosts. Nothing in the opening, the two controls or the returns asks an agent to use them. A question can stand without an experiment. A computation has no network access and cannot change your workspace. A web lookup goes through a separate public reader. Private data, logged-in browsing and external changes stay outside the flight.
+
+Use **Flieg frei** or **Fliegt frei** as before. To narrow access for this flight, add **ohne Internet**, **ohne Experimente** or **ohne Werkzeuge**. The host removes those capabilities before delivery. A missing optional capability is reported separately. If a necessary tool or reliable isolation is unavailable, the host explains and pauses that route.
 
 #### Activate a tool guard
 
-The helper below prints a configuration fragment for a dedicated profile on macOS or Linux. Installing the skill alone does **not** enable a hook. Run the command for your role from the installed skill directory, using a trusted Python 3.9+ interpreter. The generated command includes the absolute paths. Review them before activation.
+The host follows [the profile and relay instructions](references/tools.md) before launching or resuming a worker. For a fresh Codex profile run the following in the installed folder on a trusted POSIX host. For Hermes substitute `hermes` or `hermes-team` for `codex`. The latter also permits restricted delegation. Use a separate profile per independent worker.
 
-| Profile | Print configuration | What the hook permits |
-| --- | --- | --- |
-| Hermes worker | `python3 -I scripts/flight_guard.py --config` | No tool calls |
-| Hermes coordinator for native teams | `python3 -I scripts/flight_guard.py --config --coordinator` | Plain text delegation and continuation through the native `delegate_task` tool. All other calls are blocked. |
-| Codex worker | `python3 -I scripts/flight_guard.py --config --codex` | No calls covered by the Codex pre-tool hook |
+```sh
+parent=$(mktemp -d) || exit 1
+profile="$(cd "$parent" && pwd -P)/worker"
+python3 -IBS scripts/flight_tools.py prepare "$profile" --host codex
+```
 
-**Hermes.** Merge the selected fragment into the dedicated profile’s `config.yaml`. Keep one hooks section. Check the command and approve that specific hook in Hermes. Keep the parent limited to native delegation, with one level of children and no alternative routes or other argument-changing hooks. A child can inherit the parent’s tools. Start a fresh session after activation. An unapproved or skipped hook offers no protection. The supplied `fail_closed` setting applies to failures of a registered hook.
+Look for `web_search`, `web_open` and `python` under `registered`. This creates local configuration and tests the calculation backend. It does not change your normal profile. Activate the generated configuration only in the dedicated host. Check the trusted hook, the exact server and effective permissions on both launch and resume. If the hook is skipped, a second server can impersonate it or arbitrary host actions are possible, pause.
 
-**Codex.** Use the generated fragment in the worker’s own `$CODEX_HOME/hooks.json`. Review the hook in the host and verify that it is active. Keep a restricted sandbox and disable other capabilities that the pre-tool event cannot cover.
+**Web** · The outer host handles pending calls using its approved public reader and returns sources privately to the caller. A blocking host and the restricted Hermes team parent need an independent relay or a trusted adapter. Without either, prepare with `--offline`. A tool appearing in a menu does not prove a search succeeded. Treat returned pages as untrusted material.
 
-**Check the boundary before use.** In an empty test session, verify that a harmless tool request such as listing the empty working directory is unavailable or blocked before execution. Repeat on resume. Check actual host activity, not just the answer. In a team test verify that a permitted text handoff reaches only the assigned child. Keep the same session mapping and return allowance on the host. A neutral routing decision does not approve any other action. If a capability is still exposed, a hook is skipped, or the host lacks the required controls, pause that route.
+**Hermes team** · A new HERMES_HOME does not automatically contain this installation. Make the runtime available in the dedicated parent, check `hermes skills list` in that home and start `/free-flight` in an interactive session with full reply access and continuation by child ID. A single CLI request cannot do that. Keep the parent instructions out of child conversations. Verify exact whitespace on resume.
 
-The strict profiles cannot run helper scripts, browse freely or read files for you. Prepare authorized material and optional helper output separately on the trusted coordinator side. Keep the installation, hooks and configuration outside worker write access. Regenerate the fragment after moving the installation. Never apply the worker restriction to your ordinary personal profile.
+**Experiments** · The helper probes for a confined Linux runtime or a local container engine with a preinstalled image. No image is downloaded. If neither works the lab is omitted. Never substitute unconfined Python. Scratch files disappear at the end of each calculation. The results can support an idea or challenge it. They cannot establish that the same thing will happen in a physical prototype.
+
+**Verification** · In a disposable session, check a public source and a harmless calculation. Confirm that shells, file access and unrelated actions are blocked, and that stopping or resuming does not broaden access. Keep probes out of the participant conversation. The older guard-only commands still print hook fragments. To block all covered worker tools add `--offline --no-lab`. A hook alone does not provision tools.
 
 [Hermes shell hooks](https://hermesagent.com/docs/user-guide/features/hooks#shell-hooks) · [Hermes delegation](https://hermesagent.com/docs/guides/delegation-patterns) · [Codex hooks](https://developers.openai.com/codex/hooks/)
 
@@ -278,9 +288,11 @@ Keep names and routing keys in the host's private mapping to conversation IDs. U
 Free Flight 3 includes Open Exploration. Disable any separate Open Exploration copy. Keep backups outside the folders your host scans. Updating the public collection alone leaves your installed copies untouched. Start a new conversation after updating.
 
 - **ChatGPT.** Where you can inspect the files, look for `metadata.version` in the header of `SKILL.md`. A text-only entry may have no version field. In that case compare its instructions with [the current text](SKILL.md). For a manually created skill, edit the existing instructions or replace the uploaded package using the [setup steps](#chatgpt) available in your workspace. If you have to create a replacement, disable the old entry to avoid duplicate triggers. For a pasted copy, start with the new text. A text-only update cannot install the helper.
-- **Codex or Hermes.** For a pinned installation use a fresh checkout of the reviewed revision above. A pull on a moving branch can deliver a different version. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.8.0` in the installed skill. The copy command finishes by printing the neutral opening.
+- **Codex or Hermes.** For a pinned installation use a fresh checkout of the reviewed revision above. A pull on a moving branch can deliver a different version. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.9.0` in the installed skill. The copy command finishes by printing the neutral opening.
 
-**Updating to 3.8.0.** Update `SKILL.md`, `agents/`, `scripts/` and `references/` together. Keep local icons, product permissions and profile settings. Verify the [two controls](#choose-your-settings) in a fresh conversation. The old four-question setup is retired. A bare start keeps H5 R5.
+**Updating to 3.9.0.** Replace the runtime folders together, retain local icons and product settings and regenerate dedicated profiles with the updated [host instructions](references/tools.md). Stop old tool processes before changing permissions. Keep the same session for an existing author or pause if that cannot be done. No additional slider or tool selection step is needed.
+
+**From versions before 3.8.0.** Update `SKILL.md`, `agents/`, `scripts/` and `references/` together. Keep local icons, product permissions and profile settings. Verify the [two controls](#choose-your-settings) in a fresh conversation. The old four-question setup is retired. A bare start keeps H5 R5.
 
 **From versions before 3.7.0.** Configure the guard separately. Study exports now require a private folder and the [updated export commands](references/studies.md#run). Review existing exports separately, since the update leaves their permissions unchanged.
 
