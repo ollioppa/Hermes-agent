@@ -150,10 +150,10 @@
         <input class="cursor-interaction" id="ff-dist" type="range" min="0" max="10" step="1" value="5" aria-describedby="ff-dist-info">
       </div>
       <div class="scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
-      <p id="ff-dist-info">Maximale Rückgaben je Agent. Bei 0 bleibt nur die Erstantwort. Dann entfallen alle Rückgaben und die Prüfung auf Stufe 2.</p>
+      <p id="ff-dist-info">Maximale Rückgaben je Agent. Bei 0 entfallen die Rückgaben und die Prüfung auf Stufe 2. Interview und separate Prüfung zählen extra.</p>
     </section>
     <noscript>
-      <p class="note">Ohne JavaScript die Werte direkt im Chat angeben. H steht für Flughöhe und R für Reichweite. Standard ist <code>H5 R5</code>. Zum Abbrechen das Fenster schließen.</p>
+      <p class="note">Ohne JavaScript die Werte direkt im Chat angeben. H steht für Flughöhe und R für Reichweite. Standard ist <code>H5 R5</code>. Zum Abbrechen im Chat „Abbrechen“ senden.</p>
     </noscript>
     <div id="handoff" hidden>
       <div class="short"><span id="format"></span><code tabindex="0" id="ff-code"></code></div>
@@ -182,7 +182,7 @@
             <td data-en="Reflection">Spiegelung</td><td data-en="From return 1">Ab Rückgabe 1</td>
           </tr>
           <tr>
-            <th scope="row"><div class="row"><span class="ff-index">3</span><span><b data-en="Explore">Erkunden</b><span class="ff-scope" data-en="Reframe the question, keep the goal.">Frage neu fassen, Ziel beibehalten.</span></span></div></th>
+            <th scope="row"><div class="row"><span class="ff-index">3</span><span><b data-en="Explore">Erkunden</b><span class="ff-scope" data-en="Reframe within the topic, keep the goal.">Frage im Thema neu fassen, Ziel beibehalten.</span></span></div></th>
             <td data-en="“und jetzt?”">„und jetzt?“</td><td data-en="After the interview">Nach dem Interview</td>
           </tr>
           <tr>
@@ -199,7 +199,7 @@
     </details>
   </div>
   <div id="cancelled" hidden>
-    <p data-en="Selection cancelled. Nothing was sent.">Auswahl abgebrochen. Es wurde nichts gesendet.</p>
+    <p data-en="Selection discarded. Send “Cancel” in the chat to end a pending selection.">Auswahl verworfen. Um eine offene Auswahl im Chat zu beenden, sende dort „Abbrechen“.</p>
     <button class="cursor-interaction" id="reopen" type="button" data-en="Reopen selection">Auswahl erneut öffnen</button>
   </div>
 </main>
@@ -263,7 +263,7 @@
       }
     })
     const level = h + ' · ' + row.querySelector('b').textContent
-    const limit = r === 0 ? text('Nur Start', 'Start only') :
+    const limit = r === 0 ? text('Keine Rückgabe', 'No returns') :
       text('Bis zu ' + r + (r === 1 ? ' Rückgabe' : ' Rückgaben'), 'Up to ' + r + (r === 1 ? ' return' : ' returns'))
     find('#ff-alt-val').textContent = level
     find('#ff-dist-val').textContent = limit
@@ -272,9 +272,12 @@
     const allowed = h === 1 ? text('Stufe 1', 'Level 1') : text('Stufen 1–', 'Levels 1–') + h
     find('#ff-alt-info').textContent = allowed + text(' erlaubt · ', ' allowed · ') + row.querySelector('.ff-scope').textContent
     find('#ff-dist-info').textContent = r === 0 ?
-      text('Je Agent nur die Erstantwort.', 'Only the initial reply per agent.') :
-      text('Je Agent höchstens ' + (r + 1) + ' Antworten inklusive Start. Früherer Stopp möglich.',
-           'Up to ' + (r + 1) + ' replies per agent including the start. Agents may stop earlier.')
+      (h === 3 || h === 4 ?
+        text('Nach der Erstantwort folgen Interview und Prüfung, sofern gewünscht.',
+             'The opening can still be followed by the interview and check.') :
+        text('Nach der Erstantwort entfällt die automatische Rückgabe.', 'No automatic return after the opening.')) :
+      text('Je Agent höchstens ' + (r + 1) + ' Antworten in der Erkundung inklusive Start. Früherer Stopp möglich.',
+           'Up to ' + (r + 1) + ' replies per agent in exploration including the start. Agents may stop earlier.')
     command.textContent = prefix + 'H' + h + ' R' + r
     status.textContent = text('Kurzform im Chat einfügen und senden.', 'Paste the short form into the chat and send it.')
   }
