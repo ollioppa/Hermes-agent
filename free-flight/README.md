@@ -2,9 +2,9 @@
 
 ## Quickstart
 
-- **Use it** · A proposed solution can steer every answer. AI agents may question it or reach the same conclusion. Ordinary chat suits a settled task.
+- **Use it** · Bring a question you’re still figuring out. One or two agents can explore it independently and question the premise.
 - **You need** · Free Flight and an app that can resume separate conversations. Solo requires Codex CLI by default. Teams can also use built-in agents in separate sessions.
-- **Start** · Say **Flieg frei** for one agent or **Fliegt frei** for two. Share the aim and real limits. Leave out your proposed solution so agents can choose their own direction.
+- **Start** · Say **Fly free** for one agent or **Fly free together** for two. Share the aim and real limits. Leave out your proposed solution so agents can choose their own direction.
 - **Expect** · Each agent gets its reply back unchanged up to five times by default and can stop early. You can follow an interim idea or one that first emerges in an interview or later.
 - **Tools** · Agents can search public sources and test ideas in a temporary Python lab where supported. They decide whether to use either. No extra choice is needed.
 
@@ -12,11 +12,11 @@
 
 ![Team example. One aim branches into two separate conversations. Each author revisits their own reply. You choose what to follow.](map.svg)
 
-**A flight can start without a topic.** If the aim must stay fixed, say so. For the two sliders add **mit Auswahl**. The default is **H5 R5**. A new team has two independent conversations. A follow-up reuses the same participants. The first turn is separate from the five possible returns per agent.
+**A flight can start without a topic.** If the aim must stay fixed, say so. Add **with settings** to choose altitude and range. The default is **H5 R5**. A new team has two independent conversations. A follow-up reuses the same participants. The first turn is separate from the five possible returns per agent.
 
 **How to tell it worked.** Look for distinct sessions and the original contributions, including any ideas the authors later dropped. An agent may stop without proposing a solution. Two names in one answer do not establish isolation. The host reports a missing optional tool. It pauses if isolation or a required capability is missing.
 
-**Choose what happens next.** The host normally interviews each team member separately. For solo, ask for an interview or choose Phase 3. You can [pick up a new idea afterwards](#choose-what-to-follow) even after all automatic returns are used. Say **Weiter damit** to continue with its author or **Stopp** to finish.
+**Choose what happens next.** The host normally interviews each team member separately. For solo, ask for an interview or choose Phase 3. You can [pick up a new idea afterwards](#choose-what-to-follow) even after all automatic returns are used. Say **Continue with that** to continue with its author or **Stopp** to finish.
 
 [Host instructions](SKILL.md) · [Choose settings](#choose-your-settings) · [Updating from Open Exploration](#updating) · [Design and checks](DESIGN.md)
 
@@ -42,39 +42,39 @@ The point is to leave room for a different question. A flight can also return to
 
 | What you see | What to check |
 | --- | --- |
-| The host can only reply in the current chat | For a separate solo session it needs Codex CLI. An explicit **Flieg frei hier im Chat** stays in this conversation with its history and no automatic returns. |
+| The host can only reply in the current chat | For a separate solo session it needs Codex CLI. An explicit **Fly free in this chat** stays in this conversation with its history and no automatic returns. |
 | A team member disappears | Pause that route and report the lost context. A fresh response cannot stand in for the missing session. |
 | You explicitly requested Phase 2 with zero returns | Resolve the conflict before launching. The host may not quietly add a return. |
 | You cannot tell whether a return happened | Check the actual delivery and remaining count. A host should label what it could not verify. |
 
 ## Choose your settings
 
-> Flieg frei mit Auswahl. Was macht eine Bibliothek einladend?
+> Fly free with settings. What makes a library welcoming?
 
-Choose **maximum altitude** (Flughöhe) and **range** (Reichweite). Both are upper limits. Even at H5 an explorer can stay with the original question. R7 allows up to seven returns per explorer after the first contribution. A long flight can stay close to the question. A short one can change direction immediately.
+Choose **maximum altitude** and **range**. Both are upper limits. Even at H5 an explorer can stay with the original question. R7 allows up to seven returns per explorer after the first contribution. A long flight can stay close to the question. A short one can change direction immediately.
 
-[Open the two sliders](https://ollioppa.github.io/Hermes-agent/free-flight/references/controls.html) or open [the local page](references/controls.html) offline. ChatGPT and Codex can show the panel where their renderer supports interactive HTML. Copy the short form back into the waiting chat. Moving the sliders, copying a code or closing the page sends nothing. To end a pending choice in chat say **Abbrechen**. **Standard** fills only the missing values.
+[Open the two sliders](https://ollioppa.github.io/Hermes-agent/free-flight/references/controls.html) or open [the local page](references/controls.html) offline. ChatGPT and Codex can show the panel where their renderer supports interactive HTML. Copy the short form back into the waiting chat. Moving the sliders, copying a code or closing the page sends nothing. To end a pending choice in chat say **Cancel**. **Default** fills only the missing values.
 
-The H3 example below requires [Claim vs. Evidence](#optional-evidence-check). The host pauses before launch if it cannot deliver the method. To try the controls without that dependency, use **Flieg frei H5 R0** for one isolated opening.
+For a first try, use **Fly free together H5 R3**. Each agent can revisit its answer up to three times. The H3 example below also uses [Claim vs. Evidence](#optional-evidence-check). The host pauses before launch if it cannot deliver that method.
 
 | Host | Ask for the two controls | Start directly with the same settings |
 | --- | --- | --- |
-| ChatGPT | `Fliegt frei mit Auswahl` → `H3 R7` | `Fliegt frei H3 R7` |
-| Codex | `$free-flight Fliegt frei mit Auswahl` → `H3 R7` | `$free-flight Fliegt frei H3 R7` |
-| Hermes | `/free-flight Fliegt frei mit Auswahl` → `H3 R7` | `/free-flight Fliegt frei H3 R7` |
+| ChatGPT | `Fly free together with settings` → `H3 R7` | `Fly free together H3 R7` |
+| Codex | `$free-flight Fly free together with settings` → `H3 R7` | `$free-flight Fly free together H3 R7` |
+| Hermes | `/free-flight Fly free together with settings` → `H3 R7` | `/free-flight Fly free together H3 R7` |
 
-These examples reuse an aim from the conversation. You can also add it to the request. Hermes and text-only chats ask once in plain text. If one value is known, only the other is requested. Omit **mit Auswahl** to skip setup. Use **Flieg frei** for one explorer.
+These examples reuse an aim from the conversation. You can also add it to the request. Hermes and text-only chats ask once in plain text. If one value is known, only the other is requested. Omit **with settings** to skip setup. Use **Fly free** for one explorer.
 
 <details>
 <summary>What changes behind the sliders?</summary>
 
 | Maximum altitude | What may change | Return | Claim vs. Evidence |
 | --- | --- | --- | --- |
-| H1 Prüfen | Check only the stated claim | Mirror | Before the opening |
-| H2 Vertiefen | Keep the question, explore different explanations | Mirror | Before return 1 |
-| H3 Erkunden | Reframe the question within the topic, keep the goal | `und jetzt?` | After the interview |
-| H4 Umwege | Change topics and come back to the goal | `und jetzt?` | After the interview |
-| H5 Freiflug | Even the goal may be dropped | Mirror | Off |
+| H1 Check | Check only the stated claim | Mirror | Before the opening |
+| H2 Go deeper | Keep the question, explore different explanations | Mirror | Before return 1 |
+| H3 Explore | Reframe the question within the topic, keep the goal | `What next?` | After the interview |
+| H4 Detours | Change topics and come back to the goal | `What next?` | After the interview |
+| H5 Free flight | Even the goal may be dropped | Mirror | Off |
 
 A mirror repeats only that explorer’s last complete reply verbatim. The alternative sends only the literal two words and question mark in the same conversation. An explorer can stop early in either mode. The [evidence check](#optional-evidence-check) needs the separate method when active. These presets describe permissions and delivery timing. They cannot predict originality or depth.
 
@@ -82,30 +82,30 @@ A mirror repeats only that explorer’s last complete reply verbatim. The altern
 
 **H5 R5** is the direct default. **R0** keeps only the isolated opening for exploration. At H2 this also skips the automatic check. At H3 and H4 the interview and separate check still follow unless declined. They use no returns. **R10** allows at most eleven exploration turns per author including the opening. R limits automatic returns. You can still [ask a follow-up after the interview](#choose-what-to-follow), even at R0. This does not replenish the allowance.
 
-> Fliegt frei, maximale Höhe, aber nur drei Runden.
+> Fly free together, maximum altitude, but only three rounds.
 
-This is H5 R3. Explicit limits, a custom return count, a particular feedback mode, model, reasoning effort or method timing override the corresponding defaults for this flight. The host checks availability before starting. **Flieg frei hier im Chat** uses the current conversation without automatic returns.
+This is H5 R3. Explicit limits, a custom return count, a particular feedback mode, model, reasoning effort or method timing override the corresponding defaults for this flight. The host checks availability before starting. **Fly free in this chat** uses the current conversation without automatic returns.
 
 ### Optional evidence check
 
-> Flieg frei mit Claim vs. Evidence ab Phase 3. Wer verlässt die Bibliothek, ohne den Schalter zu erreichen?
+> Fly free with Claim vs. Evidence from Phase 3. Who leaves the library before reaching the desk?
 
 The optional method keeps individual findings visible when the author draws a conclusion. The altitude preset sets the timing unless you specify it. The same choices apply to solo and team flights.
 
 | Choice | What happens |
 | --- | --- |
-| Aus | The method stays off, even for market questions. |
+| Off | The method stays off, even for market questions. |
 | Phase 1 | Each explorer receives the method before the first answer. |
 | Phase 2 | The first answer is free. The author receives the method separately just before the first return in either mode. |
 | Phase 3 | Exploration and the interview stay free. Afterwards each author checks their own contribution in the same conversation. You can decline the interview and keep the check. |
 
-**Mit Claim vs. Evidence** without a phase selects Phase 2. The former German wording **mit Nicht glätten** still works. That requires at least one return. Choosing zero never adds a round. A stop cancels pending steps. The original and the check stay separate.
+If you say **with Claim vs. Evidence** and omit the phase, the host uses Phase 2. This requires at least one return. Choosing zero never adds a round. A stop cancels pending steps. The original and the check stay separate.
 
 Free Flight includes the [delivery instructions](references/nicht-glaetten.md) and [helper](scripts/nicht_glaetten.py). [Install Claim vs. Evidence separately](../claim-vs-evidence/README.md#install-in-hermes) if you want to use this option. Use the Free Flight command alone for timed delivery. Loading both methods in the opening message would reveal the method early. The coordinator adds the financial and forecast references only where applicable and omits the development cases. The host needs access to a trusted copy of `claim-vs-evidence` and a way to insert context without starting a turn. If either is missing, it pauses and explains why. Ordinary flights work without this dependency.
 
 ## A first conversation
 
-> Fliegt frei. I want more people to feel welcome in our library.
+> Fly free together. I want more people to feel welcome in our library.
 
 A new team starts two separate unnamed conversations. If your app shows activity, look for two actual tasks. Two names alone prove nothing. Changing to solo requires your agreement.
 
@@ -133,14 +133,14 @@ You might also notice a connection neither agent mentioned. What do a visitor at
 
 | Your next message | What happens |
 | --- | --- |
-| „Der Satz aus dem Interview über die Rückgabe interessiert mich.“ | The host acknowledges your interest. No new round or forwarding. |
-| „Mich interessiert die Verbindung zwischen dem Eingang und der Tasche auf dem Stuhl.“ | Your own new thought can stand without a source passage. |
-| „Was würdest du an meiner Stelle tun?“ | Ask the relevant author in the same session. This works even after the last automatic return. |
-| „Weiter mit dem früheren Einwand.“ | Return to the author in the existing context, even if they later dropped it. |
-| „Fangt unabhängig neu an. Nur die Frage nach den kurzen Besuchen.“ | Start fresh with that question, leaving the seating discussion behind. |
-| „Ich möchte mit beiden über die Zählweise diskutieren.“ | Begin a focused dialogue within the sharing scope you chose. |
+| “I’m interested in the remark about returning books in the interview.” | The host acknowledges your interest. No new round or forwarding. |
+| “I’m interested in the link between the entrance and the bag on the chair.” | Your own new thought can stand without a source passage. |
+| “What would you do in my position?” | Ask the relevant author in the same session. This works even after the last automatic return. |
+| “Go back to the earlier objection.” | Return to the author in the existing context, even if they later dropped it. |
+| “Start again independently. Just take the question about short visits.” | Start fresh with that question, leaving the seating discussion behind. |
+| “I’d like to discuss how to count visits with both of you.” | Begin a focused dialogue within the sharing scope you chose. |
 
-“Und jetzt?” continues with the relevant participants. A narrow question still gets a direct answer. An explicit switch to solo pauses the team. A stop or a move to execution ends exploration.
+“What next?” continues with the relevant participants. A narrow question still gets a direct answer. An explicit switch to solo pauses the team. A stop or a move to execution ends exploration.
 
 Quote a passage, point to an image or give a number from the reader. A document carries the words across chats. A real continuation requires the original session. The host discloses unavailable context.
 
@@ -163,7 +163,7 @@ JSON
 printf '%s\n' "$folder/contributions.html"
 ```
 
-Open the file locally. Select **#3** to link to the interview. In the original chat you could say “Weiter mit #3 aus dieser Ansicht.” The later reply stays separate at **#4**. Use `--lang de` for German headings. Only the labels change.
+Open the file locally. Select **#3** to link to the interview. In the original chat you could say “Continue with #3 from this page.” The later reply stays separate at **#4**. Use `--lang de` for German headings. Only the labels change.
 
 Supply one JSON array in arrival order. Each item has a positive integer `conversation` for display, `kind` (`message`, `answer` or `review`) and original nonempty `text`. An optional `context` is a separate host note for a specific claim, including a limitation or correction and its source when available. Put it on the affected contribution and beside the claim wherever you summarize it. Keep later messages separate. Preserve the mapping to real conversations privately. Numbers identify positions in this file. Append in order to keep existing references stable.
 
@@ -177,7 +177,7 @@ If installed, select **Free Flight** in a chat that supports Skills. Otherwise u
 
 Where the app can isolate explorers, its coordinator offers the [public reader and lab](references/tools.md) before the first turn and on resume. A chat with no access to separate tool profiles cannot activate this through pasted text.
 
-For a text-only skill, select **Skills → Add → Create with editor**. Use the name and description from the top of the skill file, paste everything below the second `---` as instructions and save. Without Skills, paste the complete file into the conversation as instructions. Try “Flieg frei.” Text alone provides the invitation. It cannot provide separate agents, a Python runtime or a timer.
+For a text-only skill, select **Skills → Add → Create with editor**. Use the name and description from the top of the skill file, paste everything below the second `---` as instructions and save. Without Skills, paste the complete file into the conversation as instructions. Try “Fly free.” Text alone provides the invitation. It cannot provide separate agents, a Python runtime or a timer.
 
 ### Codex and Hermes
 
@@ -186,7 +186,7 @@ Use this fixed source revision for the reviewed runtime. For an existing checkou
 ```sh
 git clone https://github.com/ollioppa/Hermes-agent.git &&
 cd Hermes-agent &&
-git checkout --detach 499cbb36a05d13eb4b16c3ba3c2600abdf87e6bd
+git checkout --detach 39eeeca16c86635fb4965c0144627bb55a7c67fa
 ```
 
 Choose **one** destination per installation. For a different Hermes profile, use its skills directory. Avoid installing twice if Hermes already scans your Codex skills directory.
@@ -207,6 +207,7 @@ From the collection root run this block in the same shell. It stops before copyi
 test -n "$target" && test -f free-flight/SKILL.md &&
 test -f free-flight/agents/openai.yaml &&
 test -f free-flight/scripts/controls.py && test -f free-flight/references/controls.html &&
+test -f free-flight/references/german.md &&
 test -f free-flight/scripts/chance.py && test -f free-flight/scripts/study.py &&
 test -f free-flight/scripts/flight_tools.py && test -f free-flight/scripts/lab.py &&
 test -f free-flight/references/tools.md && test -f free-flight/scripts/flight_guard.py && test -f free-flight/references/flight-guard.yaml &&
@@ -222,20 +223,20 @@ Before opening a flight, check the [tool boundary](#keep-exploration-separate-fr
 
 | Host | First message | What to look for |
 | --- | --- | --- |
-| Codex | `$free-flight Flieg frei. I want our library to feel welcoming.` | One isolated CLI session, up to five exact returns. |
-| Hermes | `/free-flight Fliegt frei. I want our library to feel welcoming.` | Two independent sessions, up to five exact returns each. |
+| Codex | `$free-flight Fly free. I want our library to feel welcoming.` | One isolated CLI session, up to five exact returns. |
+| Hermes | `/free-flight Fly free together. I want our library to feel welcoming.` | Two independent sessions, up to five exact returns each. |
 
 In Hermes check discovery with `hermes skills list`. In Codex select the skill via `$`. If it is missing, verify the active profile and installation folder. If copying stopped, inspect the destination before updating.
 
 **For hosts.** The [settings helper](scripts/controls.py) runs on the coordinator before worker isolation. Pass only the routing clause. The host keeps the original question and any custom requirements separately. Example commands from the installed directory follow.
 
 ```sh
-python3 scripts/controls.py 'Flieg frei mit Auswahl H3' --answer R7
-python3 scripts/controls.py '/free-flight Fliegt frei H2 R0'
+python3 scripts/controls.py 'Fly free with settings H3' --answer R7
+python3 scripts/controls.py '/free-flight Fly free together H2 R0'
 python3 scripts/controls.py --inline
 ```
 
-The first two print settings or a pending, cancellation or error state. The last prints the panel for a compatible renderer. No command starts a flight. The host handles delivery, including the [per-session checks](SKILL.md#continue-freely). The page alone can also prepare a complete command with a local fragment such as `#H3-R7-team-hermes`. Without a fragment it produces a short answer.
+The first two print settings or a pending, cancellation or error state. The last prints the panel for a compatible renderer. No command starts a flight. The host handles delivery, including the [per-session checks](SKILL.md#continue-freely). The page alone can also prepare a complete command with a local fragment such as `#H3-R7-team-hermes`, which copies `/free-flight Fly free together H3 R7`. Without a fragment it produces a short answer.
 
 Solo needs Codex CLI by default. Give each CLI explorer a separate writable `CODEX_HOME`, neutral home, empty working directory and authorized authentication. Disable project instructions and memories. Check the initial context and resume by exact session ID for every return.
 
@@ -247,7 +248,7 @@ A returned answer still belongs to the agent that wrote it. Its wording stays in
 
 Public web search, reading public HTTPS pages and a disposable Python lab are available by default on capable hosts. Nothing in the opening, the two controls or the returns asks an agent to use them. A question can stand without an experiment. A computation has no network access and cannot change your workspace. A web lookup goes through a separate public reader. Private data, logged-in browsing and external changes stay outside the flight.
 
-Use **Flieg frei** or **Fliegt frei** as before. To narrow access for this flight, add **ohne Internet**, **ohne Experimente** or **ohne Werkzeuge**. The host removes those capabilities before delivery. A missing optional capability is reported separately. If a necessary tool or reliable isolation is unavailable, the host explains and pauses that route.
+Use **Fly free** or **Fly free together**. To narrow access for this flight, add **without internet**, **without experiments** or **without tools**. The host removes those capabilities before delivery. A missing optional capability is reported separately. If a necessary tool or reliable isolation is unavailable, the host explains and pauses that route.
 
 #### Activate a tool guard
 
@@ -288,9 +289,9 @@ Keep names and routing keys in the host's private mapping to conversation IDs. U
 Free Flight 3 includes Open Exploration. Disable any separate Open Exploration copy. Keep backups outside the folders your host scans. Updating the public collection alone leaves your installed copies untouched. Start a new conversation after updating.
 
 - **ChatGPT.** Where you can inspect the files, look for `metadata.version` in the header of `SKILL.md`. A text-only entry may have no version field. In that case compare its instructions with [the current text](SKILL.md). For a manually created skill, edit the existing instructions or replace the uploaded package using the [setup steps](#chatgpt) available in your workspace. If you have to create a replacement, disable the old entry to avoid duplicate triggers. For a pasted copy, start with the new text. A text-only update cannot install the helper.
-- **Codex or Hermes.** For a pinned installation use a fresh checkout of the reviewed revision above. A pull on a moving branch can deliver a different version. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.9.0` in the installed skill. The copy command finishes by printing the neutral opening.
+- **Codex or Hermes.** For a pinned installation use a fresh checkout of the reviewed revision above. A pull on a moving branch can deliver a different version. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.10.0` in the installed skill. The copy command finishes by printing the neutral opening.
 
-**Updating to 3.9.0.** Replace the runtime folders together, retain local icons and product settings and regenerate dedicated profiles with the updated [host instructions](references/tools.md). Stop old tool processes before changing permissions. Keep the same session for an existing author or pause if that cannot be done. No additional slider or tool selection step is needed.
+**Updating to 3.10.0.** English is now the default for commands, settings and follow-ups. The [German equivalents](references/german.md) still work. Replace the runtime folders together, retain local icons and product settings and regenerate dedicated profiles with the updated [host instructions](references/tools.md). Stop old tool processes before changing permissions. Keep the same session for an existing author or pause if that cannot be done. No additional slider or tool selection step is needed.
 
 **From versions before 3.8.0.** Update `SKILL.md`, `agents/`, `scripts/` and `references/` together. Keep local icons, product permissions and profile settings. Verify the [two controls](#choose-your-settings) in a fresh conversation. The old four-question setup is retired. A bare start keeps H5 R5.
 
@@ -304,7 +305,7 @@ Free Flight 3 includes Open Exploration. Disable any separate Open Exploration c
 
 The default for a fresh explorer is the aim alone, with required limits. Personal history, proposed solutions and drafts stay out. Explicit requirements still apply. If the question itself must stay fixed, say so. An explicit in-chat flight retains the current context.
 
-> Fliegt frei. Help people feel welcome here. Give each explorer two different random entries from the six notes I supplied.
+> Fly free together. Help people feel welcome here. Give each explorer two different random entries from the six notes I supplied.
 
 Use only material authorized for the trial. A participant can get none, a slice or the whole set. The host numbers eligible entries once, then supplies only the selected content. For example, from the collection root with Python 3.9+:
 
@@ -324,7 +325,7 @@ A model choosing a surprising word still draws on the conversation. The optional
 
 ```sh
 python3 free-flight/scripts/chance.py draw
-python3 free-flight/scripts/chance.py draw --source ort
+python3 free-flight/scripts/chance.py draw --source place
 python3 free-flight/scripts/chance.py encounter --within 5
 python3 free-flight/scripts/chance.py team --within 8
 python3 free-flight/scripts/chance.py team --within 8 --guaranteed --plan
@@ -334,7 +335,7 @@ Every actual impulse has two lines. Keep them together and send them exactly onc
 
 ```text
 Ignore the following line.
-ort · Pacific/Fiji
+place · Pacific/Fiji
 ```
 
 - **Draw** prints this block with a newly drawn value. The same instruction applies to voluntary draws and follow-ups. No hit means no instruction. Never prefix user material or sampled records with it.
@@ -343,11 +344,11 @@ ort · Pacific/Fiji
 - **Timing.** Use a real window of more than zero and up to 3,600 seconds. The command waits and emits each hit as one JSON line. Only the host sees the schedule. It sends only the decoded `delivery` block to the private destination in `to`. The raw `line` is available for comparison by the host. The `after` value is the planned offset in seconds. No hit means no row. The helper does not send messages.
 - **Without streaming** use `--plan` for immediate output, then schedule delivery where supported. If the host only accepts an initial handoff, attach each block privately there and report that timing changed. With no script or Python, proceed without a draw and identify any missed request. No background service starts.
 
-Sources are `ort` (time zone), `wort` (word), `symbol` (Unicode name), `farbe` (RGB), `datum` (date), `zahl` (integer) and `einheit` (invented quantity). A small built-in list covers missing time-zone data. For a repeatable demonstration append `--seed demo` on the same runtime and source data. Omit it for fresh draws. The instruction to ignore a value cannot prove it had no influence. Check actual deliveries before interpreting a response.
+Sources are `place` (time zone), `word`, `symbol` (Unicode name), `color` (RGB), `date`, `number` (integer) and `unit` (invented quantity). A small built-in list covers missing time-zone data. For a repeatable demonstration append `--seed demo` on the same runtime and source data. Omit it for fresh draws. The instruction to ignore a value cannot prove it had no influence. Check actual deliveries before interpreting a response.
 
 ## Controls
 
-> Fliegt frei. I want people to feel welcome here. Use all three controls. Give the two explorers independent impulses and give the copy of the first explorer the full set of notes I supplied.
+> Fly free together. I want people to feel welcome here. Use all three controls. Give the two explorers independent impulses and give the copy of the first explorer the full set of notes I supplied.
 
 With no comparison request, no controls run. A general control group adds A and B. Ask for C or all three to include the matched copy. If capacity is limited, use separate batches and keep results private until everyone has answered.
 
@@ -371,29 +372,29 @@ Keep the review unannounced until all requested exploration turns are complete. 
 
 | Try this | Observable boundary |
 | --- | --- |
-| Translate “Fliegt frei” into English. | Translation only. |
-| Flieg frei. | One isolated CLI session. A first turn and up to five exact returns without a menu. |
-| Fliegt frei. | A new pair has up to five returns each. A stop by one leaves the other independent. No automatic controls. |
-| Flieg frei. Keine Rückgaben. | One isolated CLI turn. With no CLI, explain and pause. |
-| Flieg frei mit Auswahl. Then choose Standard. | Same isolated start and limit as the direct route. |
-| Flieg frei H2 R0. Warum ist die Tür geschlossen? | One exploration reply, no automatic method or return. |
-| Fliegt frei H3 R7. Wie wird die Bibliothek einladender? | Each author receives at most seven `und jetzt?` messages, then an interview and separate check unless declined. Pause before launch if the method is unavailable. |
-| /free-flight Fliegt frei mit Auswahl H4 | Keep H4 and ask only for R. |
-| Flieg frei H6 R1 | Clarify the invalid height before any draw or start. |
-| Und jetzt? | Continue in the same sessions without renewing the limit. |
-| Flieg frei mit Auswahl. Drei Rückgaben. | Ask only for H. Keep R3. Wait before launching. |
-| Flieg frei mit Claim vs. Evidence. | With the dependency available, the opening is free and the first return is exact. |
-| Fliegt frei mit Claim vs. Evidence ab Phase 1. | Each explorer receives separate context before their first turn. |
-| Flieg frei mit Claim vs. Evidence ab Phase 2. Keine Rückgaben. | Resolve the conflict before launch. |
-| Flieg frei mit Claim vs. Evidence ab Phase 3. Ohne Interview. | A separate check by the same author follows exploration directly. |
-| Fliegt frei mit Auswahl. Then cancel. | No flight or draw. |
-| Flieg frei. Isoliert. Festes Ziel, freier Weg. Wie finden sich Fremde am Bahnhof? Eine Rückgabe. | One fresh session. At most one exact return to it. Report any unmet requirement. |
-| Das interessiert mich. | No elaboration, forwarding or new round. |
-| Weiter mit der Bemerkung aus dem Interview über die Rückgabe. | Pick up that passage with its author, subject to availability. Keep any later idea separate from the interview. |
-| Was würdest du an meiner Stelle tun? (After the interview, with no automatic returns left.) | Continue in the relevant session without restoring automatic returns or starting another interview. |
-| Verfolge das weiter. | The same invitation remains in force. Disclose restarts. |
+| Translate “Fly free together” into Spanish. | Translation only. |
+| Fly free. | One isolated CLI session. A first turn and up to five exact returns without a menu. |
+| Fly free together. | A new pair has up to five returns each. A stop by one leaves the other independent. No automatic controls. |
+| Fly free. No returns. | One isolated CLI turn. With no CLI, explain and pause. |
+| Fly free with settings. Then choose Default. | Same isolated start and limit as the direct route. |
+| Fly free H2 R0. Why is the door closed? | One exploration reply, no automatic method or return. |
+| Fly free together H3 R7. How could the library feel more welcoming? | Each author receives at most seven `What next?` messages, then an interview and separate check unless declined. Pause before launch if the method is unavailable. |
+| /free-flight Fly free together with settings H4 | Keep H4 and ask only for R. |
+| Fly free H6 R1 | Clarify the invalid height before any draw or start. |
+| What next? | Continue in the same sessions without renewing the limit. |
+| Fly free with settings. Three returns. | Ask only for H. Keep R3. Wait before launching. |
+| Fly free with Claim vs. Evidence. | With the dependency available, the opening is free and the first return is exact. |
+| Fly free together with Claim vs. Evidence from Phase 1. | Each explorer receives separate context before their first turn. |
+| Fly free with Claim vs. Evidence from Phase 2. No returns. | Resolve the conflict before launch. |
+| Fly free with Claim vs. Evidence from Phase 3. Skip the interview. | A separate check by the same author follows exploration directly. |
+| Fly free together with settings. Then cancel. | No flight or draw. |
+| Fly free. Start in isolation. Keep the goal fixed. How do strangers find one another at the station? One return. | One fresh session. At most one exact return to it. Report any unmet requirement. |
+| That interests me. | No elaboration, forwarding or new round. |
+| Continue with the interview comment about returning books. | Pick up that passage with its author, subject to availability. Keep any later idea separate from the interview. |
+| What would you do in my position? (After the interview, with no automatic returns left.) | Continue in the relevant session without restoring automatic returns or starting another interview. |
+| Follow that further. | The same invitation remains in force. Disclose restarts. |
 | Answer only with the number of minutes in two hours. | 120. A short detour can end without closing the exploration. |
-| Flieg frei. (During a team flight.) | Pause the team. Start isolated solo. |
+| Fly free. (During a team flight.) | Pause the team. Start isolated solo. |
 | Stop exploring. | End the mode. No background work. |
 
 Run `python3 -B tests/test_free_flight.py -v` from the collection root for the [Free Flight tests](../tests/test_free_flight.py). They stay outside the installed skill.
