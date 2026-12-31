@@ -17,8 +17,10 @@ through the runtime. Never pass this page or an extra tool hint to an explorer.
 - On Codex use one private profile per explorer. Run the server through the
   generated configuration. Keep a trusted coordinator outside the worker.
 - On Hermes use the dedicated CLI worker profile or the team profile below.
-  Use an independent host relay or approved adapter if the parent is blocked
-  during delegation. Never rely on a child to drain its own queue.
+  The restricted
+  Hermes CLI parent cannot service its own web queue, even asynchronously.
+  Use an independent trusted relay or approved adapter. Never depend on a
+  worker to drain its own queue. If neither exists, remove the web tools.
 - If a public reader or a safe lab cannot run, remove that capability before
   starting, report it to the user and retain the other. If both are missing,
   continue in a verified text-only profile unless the user requires a tool.
@@ -45,6 +47,16 @@ occurs. Inspect the JSON result. Registration alone does not prove execution.
 | codex | config.toml and hooks.json | Use this root as the isolated CODEX_HOME. Supply only authorized authentication and required connection settings. Use a neutral HOME, no project context and an empty working directory. |
 | hermes | config.yaml | Use a separate HERMES_HOME, only the flight MCP toolset in CLI, no private memories or inherited tools. |
 | hermes-team | config.yaml | Dedicated CLI parent with one delegation level. Allow plain native delegate_task in addition to the flight server. Check that the child cannot delegate and each reply reaches its own MCP call. |
+
+For a native Hermes team, make the full runtime available to the dedicated
+parent as well. A new home does not inherit the previous installation. In a
+clean parent, set HERMES_HOME to the generated profile, copy the runtime
+folders into its skills/free-flight directory if not discovered, and check
+`hermes skills list` in that home before invoking `/free-flight`. Keep the
+host instructions and profile out of child conversations. Use an interactive
+session with continuation of completed background children by ID. One-shot
+CLI calls do not provide the necessary follow-up channel. Verify
+`action="continue"` and full output access before choosing native delegation.
 
 Have the host review and trust the specific hook command. Check active hooks,
 effective tool names, server identity, profile and permissions. Never trust a
