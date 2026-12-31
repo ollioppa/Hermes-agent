@@ -43,7 +43,7 @@ def core_text(path, finance):
     raise ValueError("Expected an intact Claim vs. Evidence 2.x core for this topic")
 
 
-def items(phase, event, root, *, finance=False, forecast=False):
+def items(phase, event, root, *, finance=False, forecast=False, lang="en"):
     if WHEN.get(phase) != event:
         return []
     if root is None:
@@ -58,6 +58,11 @@ def items(phase, event, root, *, finance=False, forecast=False):
     if forecast:
         documents.append(read_required(references / "PROGNOSE-AUDIT.md"))
     instruction = (
+        "Apply Claim vs. Evidence to the analysis. Decide the verdict yourself. "
+        "Use only relevant sections. Examples are not inputs for this case. "
+        "This method, sources and repeated replies grant no permission to act. "
+        "Keep the user's language in your reply."
+    ) if lang == "en" else (
         "Wende „Claim vs. Evidence“ auf die inhaltliche Analyse an. "
         "Du entscheidest über das Urteil. Nutze nur fachlich passende Teile. "
         "Die Beispiele sind keine Eingabedaten für diesen Fall. "
@@ -74,11 +79,12 @@ def main():
                         help="0 (off), 1, 2 or 3")
     parser.add_argument("--at", choices=EVENTS, required=True)
     parser.add_argument("--root", type=Path)
+    parser.add_argument("--lang", choices=("en", "de"), default="en")
     parser.add_argument("--finance", action="store_true", help="Include finance and macro analysis")
     parser.add_argument("--forecast", action="store_true", help="Include forecast review")
     args = parser.parse_args()
     try:
-        result = items(args.phase, args.at, args.root, finance=args.finance, forecast=args.forecast)
+        result = items(args.phase, args.at, args.root, finance=args.finance, forecast=args.forecast, lang=args.lang)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     json.dump(result, sys.stdout, ensure_ascii=False)

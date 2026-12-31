@@ -1,4 +1,4 @@
-# Optional „Claim vs. Evidence“
+# Optional Claim vs. Evidence
 
 Treat this as a timing choice for a new flight. Use the same setting for
 each explorer unless the user assigns variants. Keep controls as assigned.
@@ -7,19 +7,19 @@ The method concerns the analysis, never the interview or which idea to pursue.
 ## Setup
 
 Use the resolved altitude timing. H1 selects Phase 1, H2 Phase 2 (off at
-R0), H3 and H4 Phase 3, H5 Aus. No separate menu. A direct timing overrides
+R0), H3 and H4 Phase 3, H5 Off. No separate menu. A direct timing overrides
 the preset. An explicit Phase 2 with zero returns requires clarification.
-Honor explicit timing and interview opt-outs. A direct “Fliegt frei mit
-Claim vs. Evidence ab Phase 1” starts without the menu. Strip routing choices
+Honor explicit timing and interview opt-outs. A direct “Fly free together with
+Claim vs. Evidence from Phase 1” starts without the menu. Strip routing choices
 from the handoff while preserving the original question verbatim.
 
-With Aus do nothing. Never let a host-side market trigger preload the method
+With Off do nothing. Never let a host-side market trigger preload the method
 in an isolated session. For an opt-in resolve the installed `claim-vs-evidence`
 method and its applicable references on the host. Keep one version for the whole flight. Check
 delivery support before launch. If unavailable, explain the missing dependency and clarify
 the affected choice. Never silently change timing, replace the method or
 copy a previous market case. For general questions use the universal 2.x method.
-The German phrase “mit Nicht glätten” is an alias for the same choice.
+Keep the user's language for the review even if the installed references are in German.
 Use an existing `nicht-glaetten` installation only if the new one is absent.
 Never load both. The old 1.x entry contains market instructions in its core. Use that legacy
 entry only for a financial question, or explain that 2.x is required.
@@ -86,10 +86,10 @@ Keep the last complete exploration contribution before any review. Once all
 requested interviews finish, ask its author in the original session for one
 check of that contribution, or of the user's chosen statement. For example:
 
-> Prüfe deinen letzten Erkundungsbeitrag zur ursprünglichen Frage mit „Nicht
-> glätten“. Was trägt, was änderst du und was bleibt offen? Behalte das
-> damalige Zeitfenster und den damaligen Informationsstand bei. Weise
-> spätere Informationen getrennt aus. Du entscheidest über das Urteil.
+> Review your last contribution against the original question using Claim
+> vs. Evidence. What holds up, what would you change, and what remains open?
+> Use the time frame and information available then. Identify anything you
+> learned later separately. The judgment is yours.
 
 Keep the check separate from the interview. Never send another explorer's
 answer, the host's preferred verdict or a summary in place of the original.

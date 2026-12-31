@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
 </head>
 <body>
 <!-- BEGIN CONTROLS -->
-<div id="ff-controls" lang="de">
+<div id="ff-controls" lang="en">
 <style>
 #ff-controls {
   --bg:#fafbfb; --dot:#dfe4e5; --paper:#fff; --ink:#1c292d; --dim:#53646a;
@@ -132,75 +132,75 @@
   <div id="selector">
     <section>
       <div class="label">
-        <label for="ff-alt" data-en="Max. altitude">Max. Flughöhe</label>
+        <label for="ff-alt" data-de="Max. Flughöhe">Max. altitude</label>
         <output for="ff-alt" id="ff-alt-val" hidden></output>
       </div>
       <div class="rail">
         <input class="cursor-interaction" id="ff-alt" type="range" min="1" max="5" step="1" value="5" aria-describedby="ff-alt-info">
       </div>
       <div class="scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-      <p id="ff-alt-info">Die Flughöhe ist die höchste erlaubte Stufe.</p>
+      <p id="ff-alt-info">Altitude sets the highest level allowed.</p>
     </section>
     <section>
       <div class="label">
-        <label for="ff-dist" data-en="Range">Reichweite</label>
+        <label for="ff-dist" data-de="Reichweite">Range</label>
         <output for="ff-dist" id="ff-dist-val" hidden></output>
       </div>
       <div class="rail">
         <input class="cursor-interaction" id="ff-dist" type="range" min="0" max="10" step="1" value="5" aria-describedby="ff-dist-info">
       </div>
       <div class="scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
-      <p id="ff-dist-info">Maximale Rückgaben je Agent. Bei 0 entfallen die Rückgaben und die Prüfung auf Stufe 2. Interview und separate Prüfung zählen extra.</p>
+      <p id="ff-dist-info">Range limits returns per agent. At zero, skip returns and the level 2 check. The interview and separate review are extra.</p>
     </section>
     <noscript>
-      <p class="note">Ohne JavaScript die Werte direkt im Chat angeben. H steht für Flughöhe und R für Reichweite. Standard ist <code>H5 R5</code>. Zum Abbrechen im Chat „Abbrechen“ senden.</p>
+      <p class="note">Without JavaScript, type the settings directly in chat. H sets altitude and R sets range. Use <code>H5 R5</code> for the defaults or send “Cancel” to stop setup.</p>
     </noscript>
     <div id="handoff" hidden>
       <div class="short"><span id="format"></span><code tabindex="0" id="ff-code"></code></div>
       <div class="actions">
         <p id="status" role="status"></p>
-        <button class="cursor-interaction" id="cancel" type="button" data-en="Cancel">Abbrechen</button>
+        <button class="cursor-interaction" id="cancel" type="button" data-de="Abbrechen">Cancel</button>
         <button class="cursor-interaction" id="copy" type="button">
           <svg width="16" height="16" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
             <rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4.5 13H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v.5"/>
           </svg>
-          <span data-en="Copy">Kopieren</span>
+          <span data-de="Kopieren">Copy</span>
         </button>
       </div>
     </div>
     <details>
-      <summary class="cursor-interaction" id="settings-title" data-en="Settings by altitude">Einstellungen je Flughöhe</summary>
+      <summary class="cursor-interaction" id="settings-title" data-de="Einstellungen je Flughöhe">Settings by altitude</summary>
       <table aria-labelledby="settings-title">
-        <thead><tr><th scope="col" data-en="Freedom">Spielraum</th><th scope="col" data-en="Return">Rückgabe</th><th scope="col" data-en="Claim vs. Evidence">Nicht glätten</th></tr></thead>
+        <thead><tr><th scope="col" data-de="Spielraum">Freedom</th><th scope="col" data-de="Rückgabe">Return</th><th scope="col" data-de="Nicht glätten">Claim vs. Evidence</th></tr></thead>
         <tbody>
           <tr>
-            <th scope="row"><div class="row"><span class="ff-index">1</span><span><b data-en="Check">Prüfen</b><span class="ff-scope" data-en="Check the specific claim.">Die konkrete Aussage prüfen.</span></span></div></th>
-            <td data-en="Reflection">Spiegelung</td><td data-en="From the start">Ab Start</td>
+            <th scope="row"><div class="row"><span class="ff-index">1</span><span><b data-de="Prüfen">Check</b><span class="ff-scope" data-de="Die konkrete Aussage prüfen.">Check the specific claim.</span></span></div></th>
+            <td data-de="Spiegelung">Mirror</td><td data-de="Ab Start">From the start</td>
           </tr>
           <tr>
-            <th scope="row"><div class="row"><span class="ff-index">2</span><span><b data-en="Go deeper">Vertiefen</b><span class="ff-scope" data-en="Keep the question. Explore any explanation.">Frage fest, Erklärungen frei.</span></span></div></th>
-            <td data-en="Reflection">Spiegelung</td><td data-en="From return 1">Ab Rückgabe 1</td>
+            <th scope="row"><div class="row"><span class="ff-index">2</span><span><b data-de="Vertiefen">Go deeper</b><span class="ff-scope" data-de="Frage fest, Erklärungen frei.">Keep the question. Explore any explanation.</span></span></div></th>
+            <td data-de="Spiegelung">Mirror</td><td data-de="Ab Rückgabe 1">From return 1</td>
           </tr>
           <tr>
-            <th scope="row"><div class="row"><span class="ff-index">3</span><span><b data-en="Explore">Erkunden</b><span class="ff-scope" data-en="Reframe within the topic, keep the goal.">Frage im Thema neu fassen, Ziel beibehalten.</span></span></div></th>
-            <td data-en="“und jetzt?”">„und jetzt?“</td><td data-en="After the interview">Nach dem Interview</td>
+            <th scope="row"><div class="row"><span class="ff-index">3</span><span><b data-de="Erkunden">Explore</b><span class="ff-scope" data-de="Frage im Thema neu fassen, Ziel beibehalten.">Reframe within the topic, keep the goal.</span></span></div></th>
+            <td data-de="„und jetzt?“">“What next?”</td><td data-de="Nach dem Interview">After the interview</td>
           </tr>
           <tr>
-            <th scope="row"><div class="row"><span class="ff-index">4</span><span><b data-en="Detours">Umwege</b><span class="ff-scope" data-en="Change subjects and return to the goal.">Thema wechseln und zum Ziel zurückkehren.</span></span></div></th>
-            <td data-en="“und jetzt?”">„und jetzt?“</td><td data-en="After the interview">Nach dem Interview</td>
+            <th scope="row"><div class="row"><span class="ff-index">4</span><span><b data-de="Umwege">Detours</b><span class="ff-scope" data-de="Thema wechseln und zum Ziel zurückkehren.">Change subjects and return to the goal.</span></span></div></th>
+            <td data-de="„und jetzt?“">“What next?”</td><td data-de="Nach dem Interview">After the interview</td>
           </tr>
           <tr>
-            <th scope="row"><div class="row"><span class="ff-index">5</span><span><b data-en="Free flight">Freiflug</b><span class="ff-scope" data-en="Even the goal may be dropped.">Auch das Ziel darf entfallen.</span></span></div></th>
-            <td data-en="Reflection">Spiegelung</td><td data-en="Off">Aus</td>
+            <th scope="row"><div class="row"><span class="ff-index">5</span><span><b data-de="Freiflug">Free flight</b><span class="ff-scope" data-de="Auch das Ziel darf entfallen.">Even the goal may be dropped.</span></span></div></th>
+            <td data-de="Spiegelung">Mirror</td><td data-de="Aus">Off</td>
           </tr>
         </tbody>
       </table>
-      <p class="note" data-en="Model and reasoning use system defaults. The interview and separate review do not count toward the range.">Modell und Denkstufe nach Systemstandard. Interview und separate Prüfung zählen nicht zur Reichweite.</p>
+      <p class="note" data-de="Modell und Denkstufe nach Systemstandard. Interview und separate Prüfung zählen nicht zur Reichweite.">Model and reasoning use system defaults. The interview and separate review do not count toward the range.</p>
     </details>
   </div>
   <div id="cancelled" hidden>
-    <p data-en="Selection discarded. Send “Cancel” in the chat to end a pending selection.">Auswahl verworfen. Um eine offene Auswahl im Chat zu beenden, sende dort „Abbrechen“.</p>
-    <button class="cursor-interaction" id="reopen" type="button" data-en="Reopen selection">Auswahl erneut öffnen</button>
+    <p data-de="Auswahl verworfen. Um eine offene Auswahl im Chat zu beenden, sende dort „Abbrechen“.">Selection discarded. Send “Cancel” in the chat to end a pending selection.</p>
+    <button class="cursor-interaction" id="reopen" type="button" data-de="Auswahl erneut öffnen">Reopen selection</button>
   </div>
 </main>
 <script>
@@ -213,21 +213,23 @@
   const rows = Array.from(root.querySelectorAll('tbody tr'))
   const status = find('#status')
   const command = find('#ff-code')
-  const translations = Array.from(root.querySelectorAll('[data-en]'))
-  const german = new Map(translations.map(element => [element, element.textContent]))
+  const translations = Array.from(root.querySelectorAll('[data-de]'))
+  const defaultLang = root.lang
+  const englishLabels = new Map(translations.map(element => [element, element.textContent]))
   let english, prefix
   const text = (de, en) => english ? en : de
 
   // Only accept bounded settings and known flags. Never include a topic in the URL.
   function initialize() {
-    const match = /^#h([1-5])-r(10|[0-9])(?:-(solo|team))?(-hermes)?(-en)?$/i.exec(root.dataset.preset || "")
-    const [, h, r, mode, hermes, en] = match || ['', '5', '5']
+    const match = /^#h([1-5])-r(10|[0-9])(?:-(solo|team))?(-hermes)?(?:-(en|de))?$/i.exec(root.dataset.preset || "")
+    const [, h, r, mode, hermes, locale] = match || ['', '5', '5']
     altitude.value = h
     distance.value = r
-    english = Boolean(en)
+    english = (locale || (/^#de$/i.test(root.dataset.preset) ? 'de' : defaultLang)).toLowerCase() !== 'de'
     root.lang = english ? 'en' : 'de'
-    for (const element of translations) element.textContent = text(german.get(element), element.dataset.en)
-    const alias = mode ? (mode.toLowerCase() === 'team' ? 'Fliegt frei ' : 'Flieg frei ') : ''
+    for (const element of translations) element.textContent = text(element.dataset.de, englishLabels.get(element))
+    const alias = mode ? (mode.toLowerCase() === 'team'
+      ? text('Fliegt frei ', 'Fly free together ') : text('Flieg frei ', 'Fly free ')) : ''
     prefix = (hermes ? '/free-flight ' : '') + alias
     find('#format').textContent = (hermes ? 'Hermes · ' : '') + text('Kurzform', 'Short form')
     find('details').open = false
@@ -259,7 +261,7 @@
       // R0 suppresses all returns, but only level 2 ties its check to return 1.
       for (const cell of entry.querySelectorAll('td')) {
         const skipped = r === 0 && (cell.cellIndex === 1 || index === 1)
-        cell.textContent = skipped ? text('Entfällt', 'N/A') : text(german.get(cell), cell.dataset.en)
+        cell.textContent = skipped ? text('Entfällt', 'N/A') : text(cell.dataset.de, englishLabels.get(cell))
       }
     })
     const level = h + ' · ' + row.querySelector('b').textContent

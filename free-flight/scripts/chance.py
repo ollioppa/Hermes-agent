@@ -30,7 +30,8 @@ PLACES = (
     "Antarctica/McMurdo", "Asia/Kathmandu", "Australia/Darwin",
     "Europe/Lisbon", "Indian/Maldives", "Pacific/Fiji",
 )
-SOURCES = ("ort", "wort", "symbol", "farbe", "datum", "zahl", "einheit")
+SOURCES = ("place", "word", "symbol", "color", "date", "number", "unit")
+DE_SOURCES = ("ort", "wort", "symbol", "farbe", "datum", "zahl", "einheit")
 
 
 def places():
@@ -50,20 +51,26 @@ def symbol(rng):
             return f"U+{ord(char):04X} {unicodedata.name(char)}"
 
 
+def source_name(source, lang):
+    index = (SOURCES if source in SOURCES else DE_SOURCES).index(source)
+    return (DE_SOURCES if lang == "de" else SOURCES)[index]
+
+
 def value(source, rng):
-    if source == "ort":
+    source = source_name(source, "en")
+    if source == "place":
         return rng.choice(places())
-    if source == "wort":
+    if source == "word":
         return rng.choice(WORDS)
     if source == "symbol":
         return symbol(rng)
-    if source == "farbe":
+    if source == "color":
         return f"#{rng.randrange(1 << 24):06X}"
-    if source == "datum":
+    if source == "date":
         return datetime.date.fromordinal(rng.randint(1, datetime.date.max.toordinal())).isoformat()
-    if source == "zahl":
+    if source == "number":
         return str(rng.randint(-1_000_000, 1_000_000))
-    if source == "einheit":
+    if source == "unit":
         unit = rng.choice("m s kg K Hz N W Pa J mol V cd rad lx C A".split())
         return f"{rng.randint(1, 999)}e{rng.randint(-12, 12):+d} {unit}"
     raise ValueError(f"Unknown source: {source}")
@@ -92,6 +99,8 @@ def run(args, rng, sleep=time.sleep):
         if args.within:
             sleep(rng.random() * args.within)
     source = args.source or rng.choice(SOURCES)
+    if getattr(args, "lang", None):
+        source = source_name(source, args.lang)
     return f"{source} · {value(source, rng)}"
 
 
@@ -112,7 +121,7 @@ def events(args, rng):
         if not args.guaranteed and rng.randrange(3):
             continue
         after = rng.random() * args.within
-        source = rng.choice(SOURCES)
+        source = source_name(rng.choice(SOURCES), getattr(args, "lang", None))
         line = f"{source} · {value(source, rng)}"
         event = {"to": name, "after": after, "line": line, "delivery": delivery(line)}
         hits.append(event)
@@ -135,7 +144,7 @@ def arguments():
     parser = argparse.ArgumentParser(description=__doc__, epilog="For mixed record experiments: chance.py study --help", allow_abbrev=False)
     # Version 2 also accepted options before the command.
     parser.add_argument("--seed", help=argparse.SUPPRESS)
-    parser.add_argument("--source", choices=SOURCES, help=argparse.SUPPRESS)
+    parser.add_argument("--source", choices=SOURCES + DE_SOURCES, metavar="SOURCE", help=argparse.SUPPRESS)
     parser.add_argument("--within", type=float, help=argparse.SUPPRESS)
     actions = parser.add_subparsers(dest="action", required=True)
 
@@ -146,8 +155,8 @@ def arguments():
 
     actions.add_parser("handoff", help="print the neutral opening without a draw", allow_abbrev=False)
     draw = action("draw", "print one two-line impulse")
-    draw.add_argument("--source", choices=SOURCES, default=argparse.SUPPRESS,
-                      help="choose the source yourself")
+    draw.add_argument("--source", choices=SOURCES + DE_SOURCES, metavar="SOURCE", default=argparse.SUPPRESS,
+                      help="choose from " + ", ".join(SOURCES))
     encounter = action("encounter", "one opportunity with a one-in-three chance")
     team = action("team", "emit timed JSON lines for the host to route privately")
     team.add_argument("--guaranteed", action="store_true", help="draw once for every member")
@@ -156,6 +165,8 @@ def arguments():
     sample = action("sample", "return disjoint record positions, starting at 1")
     sample.add_argument("--pool", required=True, type=int, help="number of eligible records")
     sample.add_argument("--size", required=True, type=int, help="records per member")
+    for cmd in (draw, encounter, team):
+        cmd.add_argument("--lang", choices=("en", "de"), help="language for the source label")
     for cmd in (team, sample):
         cmd.add_argument("--members", nargs="+", default=DEFAULT_NAMES,
                          help="unique private keys (default p1 p2)")

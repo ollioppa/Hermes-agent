@@ -153,7 +153,7 @@ def serve(root):
             if method == "initialize":
                 result = {"protocolVersion": params["protocolVersion"],
                           "capabilities": {"tools": {}},
-                          "serverInfo": {"name": "flight", "version": "3.9.0"}}
+                          "serverInfo": {"name": "flight", "version": "3.10.0"}}
             elif method == "tools/list":
                 result = {"tools": [schema(n) for n in config["tools"]]}
             elif method == "tools/call":

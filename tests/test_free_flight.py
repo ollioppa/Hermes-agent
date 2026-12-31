@@ -42,18 +42,56 @@ class TestControls(unittest.TestCase):
                 for used in range(r + 1):
                     action = self.advance(config, dict(self.state, used=used))
                     if used < r:
-                        message = "und jetzt?" if h in (3, 4) else self.state["text"]
+                        message = "What next?" if h in (3, 4) else self.state["text"]
                         self.assertEqual(action, {"status": "return", "message": message})
                     else:
                         self.assertEqual(action, {"status": "stop"})
 
     def test_routes(self):
         for call in ("Flieg frei", "Fliege frei.", "Fly free", "/free-flight"):
-            self.assertEqual(self.resolve(call), self.resolve("H5 R5"))
+            lang = "de" if call.startswith("Flieg") else "en"
+            self.assertEqual(self.resolve(call), self.resolve("H5 R5", lang=lang))
         self.assertTrue(self.resolve("/free-flight Fliegt frei H5 R10")["team"])
         self.assertEqual(self.resolve("Fliegt frei, maximale Höhe, aber nur drei Runden"),
                          self.resolve("Fliegt frei H5 R3"))
         self.assertEqual(self.resolve("H2 R0")["phase"], 0)
+
+    def test_bilingual_matrix(self):
+        for alias, team, lang, settings, cue in (
+            ("Fly free", False, "en", "with settings", "What next?"),
+            ("Fly free together", True, "en", "with settings", "What next?"),
+            ("Flieg frei", False, "de", "mit Auswahl", "und jetzt?"),
+            ("Fliegt frei", True, "de", "mit Auswahl", "und jetzt?"),
+        ):
+            for prefix in ("", "$free-flight ", "/free-flight "):
+                command = prefix + alias
+                for h in range(1, 6):
+                    for r in range(11):
+                        code = f"H{h} R{r}"
+                        c = self.resolve(command + " " + code)
+                        self.assertEqual(c, self.resolve(command + " " + settings, code))
+                        self.assertEqual(c, dict(self.resolve(code, lang=lang), team=team))
+                        self.assertEqual(c["phase"], [1, 2 if r else 0, 3, 3, 0][h - 1])
+                        expected = cue if h in (3, 4) else self.state["text"]
+                        result = self.advance(c, self.state)
+                        self.assertEqual(result, {"status": "return", "message": expected}
+                                         if r else {"status": "stop"})
+
+    def test_english_selection(self):
+        menu = "Fly free together with settings"
+        self.assertEqual(self.resolve(menu)["missing"], ["H", "R"])
+        self.assertEqual(self.resolve(menu + " H4")["missing"], ["R"])
+        self.assertEqual(self.resolve(menu + " H4", "Default"), self.resolve("Fly free together H4 R5"))
+        self.assertEqual(self.resolve(menu, "Cancel"), {"status": "cancel"})
+        self.assertEqual(self.resolve("Fly free together, maximum altitude, but only three rounds."),
+                         self.resolve("Fly free together H5 R3"))
+        self.assertEqual(self.resolve("Fly free altitude 3 range 6"), self.resolve("H3 R6"))
+        self.assertEqual(self.resolve("Fly free no returns"), self.resolve("R0"))
+        self.assertEqual(self.resolve("Fly free up to ten rounds"), self.resolve("R10"))
+        self.assertEqual(self.resolve("Fly free with settings H4 R1"), self.resolve("H4 R1"))
+        old = self.resolve("H3 R7")
+        del old["lang"]
+        self.assertEqual(self.advance(old, self.state)["message"], "und jetzt?")
 
     def test_selection(self):
         select = "Fliegt frei mit Auswahl"
@@ -77,7 +115,9 @@ class TestControls(unittest.TestCase):
 
     def test_reject_invalid(self):
         for command in ("", "H0", "R11", "H6", "R-1", "H2 H5", "R3.1", "R3 R0",
-                        "Flieg frei H5 foo", "nicht Flieg frei", "‘Flieg frei’", "H4R10"):
+                        "Flieg frei H5 foo", "nicht Flieg frei", "‘Flieg frei’", "H4R10",
+                        "‘Fly free’", "Do not fly free", "Fly free together H1 R11",
+                        "Fly free togetherness", "Fly free together H3 H4", "Fly free without settings"):
             with self.subTest(command=command), self.assertRaises(ValueError):
                 self.resolve(command)
 
@@ -122,8 +162,28 @@ class TestFlightDefaults(unittest.TestCase):
         for h, row in enumerate(rows, 1):
             config = controls.resolve("H" + str(h))
             self.assertIn(config["label"], row)
+            self.assertIn("Mirror" if config["feedback"] == "mirror" else "What next?", row)
+            self.assertIn(["Off", "From the start", "From return 1", "After the interview"][config["phase"]], row)
+            self.assertIn(controls.resolve("H" + str(h), lang="de")["label"], row)
             self.assertIn("Spiegelung" if config["feedback"] == "mirror" else "und jetzt?", row)
             self.assertIn(["Aus", "Ab Start", "Ab Rückgabe 1", "Nach dem Interview"][config["phase"]], row)
+
+    def test_english_entry_points(self):
+        import controls
+        root = SCRIPT.parents[1]
+        for name in ("SKILL.md", "README.md", "agents/openai.yaml", "references/tools.md",
+                     "references/nicht-glaetten.md", "DESIGN.md", "walkthrough.html"):
+            page = (root / name).read_text(encoding="utf-8").split('id="manifest">')[0]
+            for phrase in ("Flieg frei", "Fliegt frei", "mit Auswahl", "Flughöhe", "Reichweite",
+                           "und jetzt?", "ohne Internet", "Abbrechen", "mit Nicht glätten"):
+                self.assertNotIn(phrase, page, name)
+        self.assertIn('id="ff-controls" lang="en"', controls.inline_view())
+        self.assertIn('id="ff-controls" lang="de"', controls.inline_view("de"))
+        for name in ("SKILL.md", "README.md", "walkthrough.html"):
+            page = (root / name).read_text(encoding="utf-8").split('id="manifest">')[0]
+            self.assertIn("Fly free together with settings", page)
+            self.assertIn("What next?", page)
+        self.assertIn("$free-flight Fly free.", (root / "agents/openai.yaml").read_text())
 
     def test_controls_cli(self):
         script = str(SCRIPT.with_name("controls.py"))
@@ -145,12 +205,13 @@ class TestFlightDefaults(unittest.TestCase):
 class TestOptionalMethod(unittest.TestCase):
     def test_explicit_opt_in(self):
         skill = (SCRIPT.parents[1] / "SKILL.md").read_text(encoding="utf-8")
-        row, = [line for line in skill.splitlines() if line.startswith("| H5 Freiflug")]
-        self.assertEqual(row.split("|")[-2].strip(), "Aus")
-        self.assertIn("**mit Claim vs. Evidence** selects Phase 2", skill)
+        row, = [line for line in skill.splitlines() if line.startswith("| H5 Free flight")]
+        self.assertEqual(row.split("|")[-2].strip(), "Off")
+        self.assertIn("**with Claim vs. Evidence** selects Phase 2", skill)
         self.assertIn("Never add a return", skill)
-        self.assertIn("mit Nicht glätten", skill)
-        self.assertIn("mit Claim vs. Evidence", skill)
+        german = (SCRIPT.parents[1] / "references/german.md").read_text(encoding="utf-8").casefold()
+        for alias in ("mit Nicht glätten", "mit Claim vs. Evidence", "mit Auswahl", "ohne Internet"):
+            self.assertIn(alias.casefold(), german)
 
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -364,6 +425,14 @@ class TestChance(unittest.TestCase):
             self.assertEqual(first.returncode, 0, first.stderr)
             self.assertRegex(first.stdout, r"^Ignore the following line\.\n" + source + " · .+\\n$")
             self.assertEqual(first.stdout, cli(*args).stdout)
+
+    def test_language_keeps_the_draw(self):
+        for name, old in zip(chance.SOURCES, chance.DE_SOURCES):
+            en = cli("draw", "--source", name, "--seed", "repeat")
+            de = cli("draw", "--source", old, "--seed", "repeat")
+            self.assertEqual(en.stdout.replace(name + " · ", old + " · "), de.stdout)
+            self.assertEqual(cli("draw", "--source", name, "--seed", "repeat", "--lang", "de").stdout,
+                             de.stdout)
 
     def test_legacy_option_order(self):
         for command, option in [("draw", ["--source", "ort"]), ("encounter", ["--within", "0.001"])]:

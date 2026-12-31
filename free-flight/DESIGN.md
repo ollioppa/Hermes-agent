@@ -1,4 +1,4 @@
-# Free Flight 3.9.0
+# Free Flight 3.10.0
 
 ## Decision
 
@@ -59,7 +59,7 @@ There is no background process.
   for solo and twelve across a new pair. Each explorer has an independent
   limit. A stop by one leaves the other's limit unchanged.
 - Use only the last complete reply verbatim for a mirror or the literal
-  `und jetzt?` for H3 and H4 by default. Keep the same session. Preserve interim messages separately. Stop conditions take
+  `What next?` in English for H3 and H4 by default. Keep the same session. Preserve interim messages separately. Stop conditions take
   priority. Follow-ups do not renew the limit. An explicit zero skips the
   returns and preserves isolation. Count a requested total inclusive of
   the start only when the user asks for a total.
@@ -80,12 +80,12 @@ and every mirrored reply keep their original wording.
 
 | Choice | First exposure | What stays free of the method |
 | --- | --- | --- |
-| Aus (default) | Never, even for market questions | The entire flight |
+| Off (default) | Never, even for market questions | The entire flight |
 | Phase 1 | Before the first answer | The invitation itself stays unchanged |
 | Phase 2 | Immediately before the first return in either mode | The entire first turn |
 | Phase 3 | In a separate check by the original author | All exploration and interview turns |
 
-“Mit Claim vs. Evidence” and the German alias “mit Nicht glätten” select Phase 2 by default. A topic or a number alone
+“With Claim vs. Evidence” selects Phase 2 by default. A topic or a number alone
 cannot activate it. With zero returns, omit Phase 2 or clarify an explicit
 conflict. Never increase a limit. If a stop prevents delivery, report it.
 Do not move a missed delivery to another phase.
@@ -126,7 +126,7 @@ belong in the distribution.
 
 ## Implementation boundaries
 
-- [nicht_glaetten.py](scripts/nicht_glaetten.py) builds a separate context
+- [The method helper](scripts/nicht_glaetten.py) builds a separate context
   item from the installed method. It returns an empty list at inactive events
   without reading resources. The host tracks delivery across resumes. The
   helper neither starts turns nor stores state. The optional [Claim vs. Evidence 2.0](../claim-vs-evidence/DESIGN.md)
@@ -211,6 +211,23 @@ Both the quickstart and the introduction now allow the first useful question to 
 
 The host already supports this path through [selection and continuation](SKILL.md#continue-freely) and [separate interviews and attribution](SKILL.md#review-and-reader-access). Preserve the interview opt-out, same-session requirement and the distinction between expressed interest and an explicit request. An exhausted automatic allowance does not close a conversation. A stop still ends the flight.
 
+### Command language in 3.10.0
+
+`Fly free` starts solo. `Fly free together` starts a team. Add `with settings`
+to choose altitude and range. The panel, copied command and follow-up cue
+use the same language. Bare H/R settings inherit the active flight language
+when the host supplies it. [German aliases](references/german.md) retain
+their previous behavior. Language never changes the phase, return budget,
+participant invitation or the text sent back in Mirror mode.
+
+The Hermes command tests covered 220 combinations across both languages,
+solo and team, all five altitudes and all eleven ranges. Every direct start
+matched the same choice made through settings. We checked the slider output,
+clipboard, cancellation and reset at 320, 390, 736 and 1366 pixels. A fresh
+copy in each host's folder produced the same opening bytes as 3.9.0.
+These tests cover the parser and the panel. They do not measure language
+recognition by a model or activation on a particular device.
+
 ### Optional capabilities in 3.9.0
 
 New and returning readers should know what an agent can now try without having to manage a tool menu. The previous worker default blocked even a self-chosen numerical check. The new [opening](README.md#quickstart) says agents decide whether to search or calculate. [What changes in practice](README.md#what-changes-in-practice) explains the difference between a proposal and an observed run. [Setup](README.md#keep-exploration-separate-from-action) explains isolation, supported backends, opt-outs and missing access. Preserve both reading paths, interview discoveries, reader choice and the two limits. A working profile does not imply creative improvement or guarantee tool use.
@@ -219,7 +236,7 @@ The unchanged opening, both return modes and method timing were compared with th
 
 ### What the guide checks cover
 
-The [source manifest](walkthrough.json) and offline guide carry fifteen files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/499cbb36a05d13eb4b16c3ba3c2600abdf87e6bd/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
+The [source manifest](walkthrough.json) and offline guide carry sixteen files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/39eeeca16c86635fb4965c0144627bb55a7c67fa/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
 
 During earlier guide checks at 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, opened the settings, searched the sources and read the guide offline with JavaScript disabled. Search and file selection need JavaScript. The earlier setup copied nine files. The 3.8.0 setup copied all twelve runtime files to fresh Codex and Hermes profiles and refused duplicate installation. The invitation matched its existing digest. We checked Phase 2 locally with the companion installed. These checks cover instructions and helper behavior. They leave native Hermes delivery and comprehension by human newcomers open.
 

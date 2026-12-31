@@ -1,4 +1,4 @@
 interface:
   display_name: "Free Flight"
   short_description: "Explore independently with or without a question"
-  default_prompt: "Use $free-flight to explore freely from my aim. Flieg frei."
+  default_prompt: "$free-flight Fly free."
