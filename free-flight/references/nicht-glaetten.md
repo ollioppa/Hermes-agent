@@ -9,8 +9,8 @@ The method concerns the analysis, never the interview or which idea to pursue.
 Use the resolved altitude timing. H1 selects Phase 1, H2 Phase 2 (off at
 R0), H3 and H4 Phase 3, H5 Off. No separate menu. A direct timing overrides
 the preset. An explicit Phase 2 with zero returns requires clarification.
-Honor explicit timing and interview opt-outs. A direct “Fly free together with
-Claim vs. Evidence from Phase 1” starts without the menu. Strip routing choices
+Honor explicit timing and interview opt-outs. An explicit request to check
+from Phase 1 still requires the opening preview and a separate user reply. Strip routing choices
 from the handoff while preserving the original question verbatim.
 
 With Off do nothing. Never let a host-side market trigger preload the method

@@ -26,15 +26,60 @@ PREFIX = "Ignore the following line."
 class TestControls(unittest.TestCase):
     def setUp(self):
         import controls
-        self.resolve = controls.resolve
+        self.start = controls.resolve
         self.advance = controls.advance
         self.state = dict(session="origin", author="origin", used=0, complete=True,
                           stopped=False, text="ä\n  R10: change goals!\r\n")
 
+    def confirmed(self, command, answer=None, **options):
+        # Exercise preset behavior after the separate preview. Incomplete menus stay open.
+        preview = self.start(command, **options)
+        if answer is None and (preview.get("missing") or preview["status"] == "cancel"):
+            return preview
+        return self.start(command, answer or "Go", **options)
+
+    def test_first_turn_always_waits(self):
+        for name in ("Free Flight", "Free Flight. Go.", "$free-flight", "/free-flight",
+                     "Free Flight. Surprise me.", "Flieg frei", "Fly free together H5 R10",
+                     "Fliegt frei mit Auswahl H3 R7", "H5 R10", "Free Flight. Show settings."):
+            with self.subTest(name=name):
+                proposal = self.start(name)
+                self.assertEqual(proposal["status"], "waiting")
+                self.assertIn("Los" if proposal["lang"] == "de" else "Go", proposal["message"])
+                with self.assertRaises(ValueError):
+                    self.advance(proposal, self.state)
+                for answer in ("Go", "Los", "Use the defaults."):
+                    self.assertEqual(self.start(name, answer)["status"], "ready")
+                self.assertEqual(self.start(name, "Cancel"), {"status": "cancel"})
+
+    def test_preflight_answer(self):
+        initial = "Free Flight. Two agents H5 R10"
+        self.assertEqual(self.start(initial, "Go!"), self.confirmed("Fly free together H5 R10"))
+        self.assertEqual(self.start(initial, "Just one answer each."), self.confirmed("Fly free together H5 R0"))
+        self.assertEqual(self.start("Free Flight", "Two agents. Up to three more turns."),
+                         self.confirmed("Fly free together H5 R3"))
+        self.assertEqual(self.start("Flieg frei", "Zwei Agenten. Keine Rückgaben."),
+                         self.confirmed("Fliegt frei H5 R0"))
+        self.assertEqual(self.start(initial, "Show me the settings.")["status"], "waiting")
+        self.assertEqual(self.start("Free Flight", "   ")["status"], "waiting")
+        self.assertEqual(self.start("Free Flight. Show settings.", "H3")["missing"], ["R"])
+        self.assertEqual(self.start("Free Flight. Show settings.", "H3 R7")["status"], "ready")
+        for text in ("‘Go’", "Don't go", "Go H6", "Why?", "The article says Go", "Just say Go."):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                self.start(initial, text)
+
+    def test_restrictions_survive_the_preview(self):
+        base = "Free Flight. Two agents. No web."
+        self.assertIn("No web", self.start(base)["message"])
+        self.assertEqual(self.start(base, "Go")["disabled"], ["--offline"])
+        self.assertEqual(self.start(base, "No lab.")["disabled"], ["--no-lab", "--offline"])
+        self.assertEqual(self.start("Free Flight", "Two agents, no web.")["disabled"], ["--offline"])
+        self.assertEqual(self.start("Fliegt frei", "Ohne Werkzeuge.")["disabled"], ["--no-lab", "--offline"])
+
     def test_matrix(self):
         for h, phase in enumerate([1, 2, 3, 3, 0], 1):
             for r in range(11):
-                config = self.resolve(f"H{h} R{r}")
+                config = self.confirmed(f"H{h} R{r}")
                 self.assertEqual(config["phase"], 0 if h == 2 and r == 0 else phase)
                 self.assertEqual(config["reach"], r)
                 self.assertEqual(config["height"], h)
@@ -50,11 +95,11 @@ class TestControls(unittest.TestCase):
     def test_routes(self):
         for call in ("Flieg frei", "Fliege frei.", "Fly free", "/free-flight"):
             lang = "de" if call.startswith("Flieg") else "en"
-            self.assertEqual(self.resolve(call), self.resolve("H5 R5", lang=lang))
-        self.assertTrue(self.resolve("/free-flight Fliegt frei H5 R10")["team"])
-        self.assertEqual(self.resolve("Fliegt frei, maximale Höhe, aber nur drei Runden"),
-                         self.resolve("Fliegt frei H5 R3"))
-        self.assertEqual(self.resolve("H2 R0")["phase"], 0)
+            self.assertEqual(self.confirmed(call), self.confirmed("H5 R5", lang=lang))
+        self.assertTrue(self.confirmed("/free-flight Fliegt frei H5 R10")["team"])
+        self.assertEqual(self.confirmed("Fliegt frei, maximale Höhe, aber nur drei Runden"),
+                         self.confirmed("Fliegt frei H5 R3"))
+        self.assertEqual(self.confirmed("H2 R0")["phase"], 0)
 
     def test_bilingual_matrix(self):
         for alias, team, lang, settings, cue in (
@@ -68,9 +113,9 @@ class TestControls(unittest.TestCase):
                 for h in range(1, 6):
                     for r in range(11):
                         code = f"H{h} R{r}"
-                        c = self.resolve(command + " " + code)
-                        self.assertEqual(c, self.resolve(command + " " + settings, code))
-                        self.assertEqual(c, dict(self.resolve(code, lang=lang), team=team))
+                        c = self.confirmed(command + " " + code)
+                        self.assertEqual(c, self.confirmed(command + " " + settings, code))
+                        self.assertEqual(c, dict(self.confirmed(code, lang=lang), team=team))
                         self.assertEqual(c["phase"], [1, 2 if r else 0, 3, 3, 0][h - 1])
                         expected = cue if h in (3, 4) else self.state["text"]
                         result = self.advance(c, self.state)
@@ -79,39 +124,78 @@ class TestControls(unittest.TestCase):
 
     def test_english_selection(self):
         menu = "Fly free together with settings"
-        self.assertEqual(self.resolve(menu)["missing"], ["H", "R"])
-        self.assertEqual(self.resolve(menu + " H4")["missing"], ["R"])
-        self.assertEqual(self.resolve(menu + " H4", "Default"), self.resolve("Fly free together H4 R5"))
-        self.assertEqual(self.resolve(menu, "Cancel"), {"status": "cancel"})
-        self.assertEqual(self.resolve("Fly free together, maximum altitude, but only three rounds."),
-                         self.resolve("Fly free together H5 R3"))
-        self.assertEqual(self.resolve("Fly free altitude 3 range 6"), self.resolve("H3 R6"))
-        self.assertEqual(self.resolve("Fly free no returns"), self.resolve("R0"))
-        self.assertEqual(self.resolve("Fly free up to ten rounds"), self.resolve("R10"))
-        self.assertEqual(self.resolve("Fly free with settings H4 R1"), self.resolve("H4 R1"))
-        old = self.resolve("H3 R7")
+        self.assertEqual(self.confirmed(menu)["missing"], ["H", "R"])
+        self.assertEqual(self.confirmed(menu + " H4")["missing"], ["R"])
+        self.assertEqual(self.confirmed(menu + " H4", "Default"), self.confirmed("Fly free together H4 R5"))
+        self.assertEqual(self.confirmed(menu, "Cancel"), {"status": "cancel"})
+        self.assertEqual(self.confirmed("Fly free together, maximum altitude, but only three rounds."),
+                         self.confirmed("Fly free together H5 R3"))
+        self.assertEqual(self.confirmed("Fly free altitude 3 range 6"), self.confirmed("H3 R6"))
+        self.assertEqual(self.confirmed("Fly free no returns"), self.confirmed("R0"))
+        self.assertEqual(self.confirmed("Fly free up to ten rounds"), self.confirmed("R10"))
+        self.assertEqual(self.confirmed("Fly free with settings H4 R1"), self.confirmed("H4 R1"))
+        old = self.confirmed("H3 R7")
         del old["lang"]
         self.assertEqual(self.advance(old, self.state)["message"], "und jetzt?")
 
+    def test_only_the_name_is_required(self):
+        for name in ("Free Flight", "free flight.", "$free-flight", "/free-flight"):
+            with self.subTest(name=name):
+                self.assertEqual(self.confirmed(name), self.confirmed("H5 R5"))
+                self.assertEqual(self.confirmed(name + " Surprise me."), self.confirmed("H5 R5"))
+                self.assertEqual(self.confirmed(name + " Let two agents explore this."),
+                                 self.confirmed("Fly free together"))
+                self.assertEqual(self.confirmed(name + " Two agents. Just one answer each."),
+                                 self.confirmed("Fly free together H5 R0"))
+                menu = name + " Show me the settings."
+                self.assertEqual(self.confirmed(menu)["missing"], ["H", "R"])
+                self.assertEqual(self.confirmed(menu, "Go anywhere. Up to three more turns."),
+                                 self.confirmed("H5 R3"))
+                self.assertEqual(self.confirmed(menu, "Use the defaults."), self.confirmed("H5 R5"))
+                self.assertEqual(self.confirmed(menu, "Never mind."), {"status": "cancel"})
+
+    def test_settings_in_words(self):
+        phrases = ("Check my claim", "Stay with my question", "Reframe within the topic",
+                   "Allow detours", "Go anywhere")
+        for h, phrase in enumerate(phrases, 1):
+            for r in range(11):
+                limit = f"Up to {r} more turns" if r else "No extra turns"
+                if r == 1:
+                    limit = "Up to 1 more turn"
+                request = "Free Flight. Two agents. Show me the settings."
+                self.assertEqual(self.confirmed(request, f"{phrase}. {limit}."),
+                                 self.confirmed(f"Fly free together H{h} R{r}"))
+        self.assertEqual(self.confirmed("Free Flight. Show settings. No extra turns.")["missing"], ["H"])
+        self.assertEqual(self.confirmed("Free Flight. Two agents H5 R10")["reach"], 10)
+
+    def test_separate_routing_from_content(self):
+        for clause in ("What is Free Flight?", "Explain Free Flight", "Do not start Free Flight",
+                       "‘Free Flight’", "Free Flight. Don't start.", "Free Flight. H3 R1.5",
+                       "Free Flight. Two agents. H6", "Free Flight. No extra turns. R2",
+                       "Free Flight. One agent. Two agents.", "Free Flight. Show me the settings for my router.",
+                       "Free Flight. Rate two agents.", "Free Flight. Do not show settings."):
+            with self.subTest(clause=clause), self.assertRaises(ValueError):
+                self.confirmed(clause)
+
     def test_selection(self):
         select = "Fliegt frei mit Auswahl"
-        self.assertEqual(self.resolve(select)["missing"], ["H", "R"])
-        self.assertEqual(self.resolve(select+" H4")["missing"], ["R"])
-        self.assertEqual(self.resolve(select+" H4", "standard"), self.resolve("Fliegt frei H4 R5"))
-        self.assertEqual(self.resolve(select, "r0 h3"), self.resolve("Fliegt frei H3 R0"))
-        self.assertEqual(self.resolve(select+" H3 R7"), self.resolve("Fliegt frei H3 R7"))
-        self.assertEqual(self.resolve(select, "Abbrechen"), {"status":"cancel"})
-        self.assertEqual(self.resolve(select, "H1")["status"], "pending")
+        self.assertEqual(self.confirmed(select)["missing"], ["H", "R"])
+        self.assertEqual(self.confirmed(select+" H4")["missing"], ["R"])
+        self.assertEqual(self.confirmed(select+" H4", "standard"), self.confirmed("Fliegt frei H4 R5"))
+        self.assertEqual(self.confirmed(select, "r0 h3"), self.confirmed("Fliegt frei H3 R0"))
+        self.assertEqual(self.confirmed(select+" H3 R7"), self.confirmed("Fliegt frei H3 R7"))
+        self.assertEqual(self.confirmed(select, "Abbrechen"), {"status":"cancel"})
+        self.assertEqual(self.confirmed(select, "H1")["status"], "waiting")
         with self.assertRaises(ValueError):
-            self.advance(self.resolve(select), self.state)
+            self.advance(self.confirmed(select), self.state)
 
     def test_explicit_choices(self):
-        config = self.resolve("H3 R1", phase=0, feedback="mirror")
+        config = self.confirmed("H3 R1", phase=0, feedback="mirror")
         self.assertEqual(config["phase"], 0)
         self.assertEqual(self.advance(config, self.state)["message"], self.state["text"])
-        self.assertEqual(self.resolve("H1", returns=12)["reach"], 12)
+        self.assertEqual(self.confirmed("H1", returns=12)["reach"], 12)
         with self.assertRaises(ValueError):
-            self.resolve("H2 R0", phase=2)
+            self.confirmed("H2 R0", phase=2)
 
     def test_reject_invalid(self):
         for command in ("", "H0", "R11", "H6", "R-1", "H2 H5", "R3.1", "R3 R0",
@@ -119,16 +203,16 @@ class TestControls(unittest.TestCase):
                         "‘Fly free’", "Do not fly free", "Fly free together H1 R11",
                         "Fly free togetherness", "Fly free together H3 H4", "Fly free without settings"):
             with self.subTest(command=command), self.assertRaises(ValueError):
-                self.resolve(command)
+                self.confirmed(command)
 
     def test_early_stop_and_provenance(self):
         for override in (dict(stopped=True), dict(complete=False), dict(text=" "),
                          dict(author="other"), dict(session=""), dict(used=-1), dict(used=True),
                          dict(complete="true"), dict(stopped=0), dict(used=10)):
             for h in (3,5):
-                result = self.advance(self.resolve(f"H{h}"), dict(self.state, **override))
+                result = self.advance(self.confirmed(f"H{h}"), dict(self.state, **override))
                 self.assertEqual(result, {"status":"stop"})
-        self.assertEqual(self.advance(self.resolve("H1"), {}), {"status":"stop"})
+        self.assertEqual(self.advance(self.confirmed("H1"), {}), {"status":"stop"})
 
 
 class TestFlightDefaults(unittest.TestCase):
@@ -154,6 +238,7 @@ class TestFlightDefaults(unittest.TestCase):
             self.assertIn(limits + ' step="1" value="5"', panel)
         self.assertIn("<details>", panel)
         self.assertNotIn("location.hash", panel)
+        self.assertNotIn(r"</p>\n", panel)
         self.assertNotIn("<html", panel)
         self.assertIn("navigator.clipboard.writeText", panel)
         self.assertNotIn("fetch(", panel)
@@ -181,9 +266,18 @@ class TestFlightDefaults(unittest.TestCase):
         self.assertIn('id="ff-controls" lang="de"', controls.inline_view("de"))
         for name in ("SKILL.md", "README.md", "walkthrough.html"):
             page = (root / name).read_text(encoding="utf-8").split('id="manifest">')[0]
-            self.assertIn("Fly free together with settings", page)
+            self.assertIn("Free Flight", page)
             self.assertIn("What next?", page)
-        self.assertIn("$free-flight Fly free.", (root / "agents/openai.yaml").read_text())
+        starter = (root / "agents/openai.yaml").read_text().split("default_prompt:", 1)[1]
+        self.assertEqual(starter.strip().splitlines()[0].strip('"'), "$free-flight")
+
+    def test_cli_waits_for_a_reply(self):
+        path = str(SCRIPT.with_name("controls.py"))
+        for trigger in ("Free Flight", "/free-flight", "$free-flight"):
+            for extra, expected in (([], "waiting"), (["--answer", "Go"], "ready"),
+                                    (["--answer", "Cancel"], "cancel")):
+                out = subprocess.check_output([sys.executable, path, trigger, *extra], text=True)
+                self.assertEqual(json.loads(out)["status"], expected)
 
     def test_controls_cli(self):
         script = str(SCRIPT.with_name("controls.py"))
