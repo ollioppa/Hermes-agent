@@ -185,7 +185,7 @@ Use this fixed source revision for the reviewed runtime. For an existing checkou
 ```sh
 git clone https://github.com/ollioppa/Hermes-agent.git &&
 cd Hermes-agent &&
-git checkout --detach 8f02b666ea0e516dc2c52e1ca47d542c06e2c8b1
+git checkout --detach 0e9d2188f20bdd34efe2f13af2886478f2f07219
 ```
 
 Choose **one** destination per installation. For a different Hermes profile, use its skills directory. Avoid installing twice if Hermes already scans your Codex skills directory.
@@ -208,7 +208,7 @@ test -f free-flight/agents/openai.yaml &&
 test -f free-flight/scripts/controls.py && test -f free-flight/references/controls.html &&
 test -f free-flight/references/german.md &&
 test -f free-flight/scripts/chance.py && test -f free-flight/scripts/study.py &&
-test -f free-flight/scripts/flight_tools.py && test -f free-flight/scripts/lab.py &&
+test -f free-flight/scripts/app_server.py && test -f free-flight/scripts/flight_tools.py && test -f free-flight/scripts/lab.py &&
 test -f free-flight/references/tools.md && test -f free-flight/scripts/flight_guard.py && test -f free-flight/references/flight-guard.yaml &&
 test -f free-flight/scripts/contributions.py && test -f free-flight/references/studies.md &&
 test -f free-flight/scripts/nicht_glaetten.py && test -f free-flight/references/nicht-glaetten.md &&
@@ -232,7 +232,9 @@ python3 scripts/controls.py --inline
 
 The first command reports `waiting`. The second models a later direct reply and reports `ready` with the web disabled. Use `--answer` only for a verified reply to the preview. The last command prints the optional controls. None launches an agent. Preserve restrictions across [resumes](SKILL.md#continue-freely). A local fragment such as `#H3-R7-team-hermes` prepares a full first message. Without a fragment the page prepares an answer to a waiting chat.
 
-Solo needs Codex CLI by default. Give each CLI explorer a separate writable `CODEX_HOME`, neutral home, empty working directory and authorized authentication. Disable project instructions and memories. Check the initial context and resume by exact session ID for every return.
+On supported hosted Linux use [one app-server per explorer](references/tools.md#hosted-linux). The trusted servers can read the same existing sign-in, with separate conversations and temporary files. No login copy is needed. The account and its limits are shared. Public requests go through the coordinating host. Python has a fresh offline lab. Closing a server ends its session. If the host needs to renew the sign-in, stop the flight first.
+
+For a conventional CLI installation give each explorer a separate writable `CODEX_HOME`, neutral home, empty working directory and authorized authentication. Disable project instructions and memories. Check the initial context and resume by exact session ID for every return.
 
 For teams prefer separate CLI sessions. If isolation and exact continuation are supported, teams can also use native delegation in Codex (`fork_turns="none"` when exposed) or a parallel `delegate_task` batch in Hermes. Use the aim alone as the goal when given. With no aim, use the neutral participant sentence as the goal. Supply the rest of the handoff once in the private context. No extra personas need installing. With background execution, wait for real results before review. Where supported, use `action="continue"` with the completed child's ID for a private follow-up. If only a fresh review is possible, label it a reconstruction. Never silently replace required isolation, a requested model or exact returns with a direct solo answer.
 
@@ -246,7 +248,7 @@ To narrow access for this flight, tell the host **without internet**, **without 
 
 #### Activate a tool guard
 
-The host follows [the profile and relay instructions](references/tools.md) before launching or resuming a worker. For a fresh Codex profile run the following in the installed folder on a trusted POSIX host. For Hermes substitute `hermes` or `hermes-team` for `codex`. The latter also permits restricted delegation. Use a separate profile per independent worker.
+For the hosted route follow [Hosted Linux](references/tools.md#hosted-linux) instead of the CLI setup below. The host follows [the profile and relay instructions](references/tools.md) before launching or resuming a worker. For a fresh Codex profile run the following in the installed folder on a trusted POSIX host. For Hermes substitute `hermes` or `hermes-team` for `codex`. The latter also permits restricted delegation. Use a separate profile per independent worker.
 
 ```sh
 parent=$(mktemp -d) || exit 1
@@ -283,9 +285,11 @@ Keep names and routing keys in the host's private mapping to conversation IDs. U
 Free Flight 3 includes Open Exploration. Disable any separate Open Exploration copy. Keep backups outside the folders your host scans. Updating the public collection alone leaves your installed copies untouched. Start a new conversation after updating.
 
 - **ChatGPT.** Where you can inspect the files, look for `metadata.version` in the header of `SKILL.md`. A text-only entry may have no version field. In that case compare its instructions with [the current text](SKILL.md). For a manually created skill, edit the existing instructions or replace the uploaded package using the [setup steps](#chatgpt) available in your workspace. If you have to create a replacement, disable the old entry to avoid duplicate triggers. For a pasted copy, start with the new text. A text-only update cannot install the helper.
-- **Codex or Hermes.** For a pinned installation use a fresh checkout of the reviewed revision above. A pull on a moving branch can deliver a different version. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.11.0` in the installed skill. The copy command finishes by printing the neutral opening.
+- **Codex or Hermes.** For a pinned installation use a fresh checkout of the reviewed revision above. A pull on a moving branch can deliver a different version. Compare local changes before moving an older installation aside. Set `target` again in the same shell and repeat the [copy block](#codex-and-hermes) or deliberately merge your edits. Replace the instructions, references and helpers together. Check for `3.12.0` in the installed skill. The copy command finishes by printing the neutral opening.
 
-**Updating to 3.11.0.** Opening Free Flight now displays controls and waits, including with shortcuts or complete settings. Update any wrapper that used to launch immediately. The old English shortcuts and [German equivalents](references/german.md) still work. Replace the runtime folders together, retain local icons and product settings and regenerate dedicated profiles with the updated [host instructions](references/tools.md). Stop old tool processes before changing permissions. Keep the same session for an existing author or pause if that cannot be done. No additional slider or tool selection step is needed.
+**Updating to 3.12.0.** On supported hosted Linux, the signed-in host can start one ephemeral app-server for each author. Keep the controller open through returns and review. If the read-only sign-in or isolation checks fail, the route stops. Ordinary CLI and Hermes profiles keep their original authentication. Install the complete runtime. A pasted invitation cannot provide this functionality.
+
+**From versions before 3.11.0.** Opening Free Flight now displays controls and waits, including with shortcuts or complete settings. Update any wrapper that used to launch immediately. The old English shortcuts and [German equivalents](references/german.md) still work. Replace the runtime folders together, retain local icons and product settings and regenerate dedicated profiles with the updated [host instructions](references/tools.md). Stop old tool processes before changing permissions. Keep the same session for an existing author or pause if that cannot be done. No additional slider or tool selection step is needed.
 
 **From versions before 3.8.0.** Update `SKILL.md`, `agents/`, `scripts/` and `references/` together. Keep local icons, product permissions and profile settings. Verify the [two controls](#choose-your-settings) in a fresh conversation. The old four-question setup is retired. A bare start proposes H5 R5.
 

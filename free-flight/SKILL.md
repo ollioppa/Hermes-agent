@@ -2,7 +2,7 @@
 name: free-flight
 description: "Free Flight. Use when the user says Free Flight alone, asks to explore a topic with it or continues a flight in their own words. Show controls first and wait for a separate reply before collecting data or starting. Keep existing English and German shortcuts. A mention, translation, quote or question about usage is not a launch."
 metadata:
-  version: "3.11.0"
+  version: "3.12.0"
 ---
 
 # Free Flight
@@ -212,10 +212,11 @@ chat history, personal and project instructions, sibling files and retrieval
 of withheld material. Check actual inputs and shared access. A fresh chat
 alone cannot guarantee isolation. Never claim more separation than verified.
 
-For CLI use a separate writable `CODEX_HOME` per explorer, authorized
-authentication, a neutral home, no project docs or memories and only
-necessary tools. Verify an empty thread and resume by exact ID. For teams,
-isolated native delegation can also work (e.g. `fork_turns="none"`).
+On supported hosted Linux prefer [one private app-server](references/tools.md#hosted-linux) per explorer.
+Keep it alive, sharing only the existing read-only login. Verify boundaries before handoff.
+For conventional CLI use separate writable CODEX_HOME, neutral HOME, authorized authentication,
+no project docs or memories and only required tools. Verify empty context and resume by exact ID.
+Isolated native team delegation can also work (e.g. `fork_turns="none"`).
 In Hermes use `delegate_task` with the aim as goal and remaining handoff in
 context, then continue the same child by ID. Batch within capacity.
 If the route, isolation, model or exact returns are unavailable, explain and

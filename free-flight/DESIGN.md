@@ -1,4 +1,4 @@
-# Free Flight 3.11.0
+# Free Flight 3.12.0
 
 ## Decision
 
@@ -40,6 +40,14 @@ current chat. Explorers receive only the agreed handoff. Check the actual
 context and access for each session. If the route is unavailable, pause
 and explain. Direct exploration in the current chat requires explicit
 consent and has no automatic returns. Resume existing sessions on follow-up.
+
+### Hosted Linux session lifetime
+
+Use one [native app-server](scripts/app_server.py) per explorer with a private pipe, fresh thread, disposable writable state, empty environment list and explicit denial of model filesystem and direct network access. The controller checks the read-only sign-in mount after the initialization response, before any task input. Earlier checks can race namespace setup. It requires the initial thread settings event and checks later changes as they arrive. A repeated unchanged setting may emit no event. Bind all model input to the original ephemeral thread. Reject tool calls from other threads, outside a turn and throughout review.
+
+Both trusted server processes can read the same existing sign-in file. A common account shares service limits and the provider sees the submitted content. This design does not protect against a malicious server binary or host. The server requires model connectivity. Ordinary worker tools cannot use that connection as a web browser. The coordinator checks public requests using the [relay](references/tools.md#hosted-linux). Do not renew a credential in the worker, copy it or recover a lost ephemeral thread by replaying a message.
+
+Live checks on the supported Linux image used two separate process, mount and IPC namespaces, distinct temporary filesystems, a shared read-only sign-in, rejected cross-reads before and after the conversation, independent searches, HTTPS reads, sandbox calculations and retained private labels. A second pair verified exact user-message echoes with no tools. The portable CLI paths and Hermes remain available where separately configured. No new native Hermes run or credential renewal is claimed.
 
 ### Two independent limits
 
@@ -280,7 +288,7 @@ The unchanged opening, both return modes and method timing were compared with th
 
 ### What the guide checks cover
 
-The [source manifest](walkthrough.json) and offline guide carry sixteen files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/8f02b666ea0e516dc2c52e1ca47d542c06e2c8b1/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
+The [source manifest](walkthrough.json) and offline guide carry seventeen files from [the public revision](https://github.com/ollioppa/Hermes-agent/tree/0e9d2188f20bdd34efe2f13af2886478f2f07219/free-flight). The reading path includes the choice of which message can go back to an author. The file hashes and passages match that revision. Recheck the snapshot whenever the source changes.
 
 During earlier guide checks at 375 × 812 and 1366 × 768 the opening and direct quickstart each showed the benefit, diagram and next step together. We followed the links, opened the settings, searched the sources and read the guide offline with JavaScript disabled. Search and file selection need JavaScript. The earlier setup copied nine files. The 3.8.0 setup copied all twelve runtime files to fresh Codex and Hermes profiles and refused duplicate installation. The invitation matched its existing digest. We checked Phase 2 locally with the companion installed. These checks cover instructions and helper behavior. They leave native Hermes delivery and comprehension by human newcomers open.
 
