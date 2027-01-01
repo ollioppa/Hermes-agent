@@ -1,6 +1,6 @@
 # Optional tools for each explorer
 
-[Routes](#choose-a-route) · [Profiles](#provision-a-dedicated-profile) · [Web](#public-web-relay) · [Lab](#calculation-and-verification)
+[Hosted Linux](#hosted-linux) · [Routes](#choose-a-route) · [Profiles](#provision-a-dedicated-profile) · [Web](#public-web-relay) · [Lab](#calculation-and-verification)
 
 Host only. Show the controls first and wait for the user's next message.
 Only after a direct go-ahead or their own clear instructions, prepare the
@@ -12,11 +12,11 @@ through the runtime. Never pass this page or an extra tool hint to an explorer.
 
 ## Choose a route
 
-- On ChatGPT with separate Codex CLI explorers, use the Codex profile below
+- Prefer [Hosted Linux](#hosted-linux) when supported. For standard ChatGPT CLI explorers use the Codex profile below
   and service the relay from the outer chat with its public search and open
   functions. On a host with equivalent per-explorer restricted native functions,
   bind those instead. The parent having a tool does not give a child access.
-- On Codex use one private profile per explorer. Run the server through the
+- On conventional Codex use one private profile per explorer. Run the server through the
   generated configuration. Keep a trusted coordinator outside the worker.
 - On Hermes use the dedicated CLI worker profile or the team profile below.
   The restricted
@@ -157,3 +157,59 @@ from attempts, failed calls, model proposals or host checks. Identify which
 results came from simulations. During review keep tools off unless directly
 requested. Close transient services when idle. Keep a resumable profile and
 the mapping to its author private. Follow the user's retention policy.
+
+## Hosted Linux
+
+Use the installed, trusted Codex app-server on the supported Linux image with
+Bubblewrap namespaces, a regular existing ChatGPT sign-in in the default
+Codex home, the hosted CA bundle and an approved local proxy where configured.
+The trusted controller prepares a new 0700 queue per participant. It remains
+outside the sandbox. Never set CODEX_HOME to this queue or put credentials
+there. The server sees a private writable home with the existing sign-in file
+bound read-only. Work folders, transient state, PID, IPC and mount namespaces
+are separate. The account, service limits, host and provider remain shared.
+Both official servers must be trusted with read access to that login.
+This setup does not isolate a compromised server from the common account.
+
+From the installed folder, after the user's go-ahead, use a unique profile per
+worker. Run the two commands below in separate persistent controller pipes
+for each worker. The second command reads one JSON object per line.
+
+```sh
+profile="$(mktemp -d)/worker"
+python3 -IBS scripts/flight_tools.py prepare "$profile" --host codex --engine bwrap
+python3 -IBS scripts/app_server.py "$profile" --effort medium
+```
+
+Append any opt-outs to prepare. The runtime honors --offline and --no-lab,
+accepts an optional --model and rejects executable web adapters. It reads
+tools.json directly. Generated CLI hooks and MCP files are unused here.
+The model sees only the enabled flight_search, flight_open and flight_python
+functions from this bridge. Serve both public queues concurrently using the
+[relay](#public-web-relay) below. Check each request before release. Keep the
+queue, identifier and response bound to their caller. Deny private searches.
+A web request expires in 180 seconds. Python uses a separate offline lab.
+
+1. Wait for ready on both pipes. Compare every boundary component pairwise,
+   check the selected model, effort and enabled tools. Halt if any boundary
+   is shared or required capability is missing. Keep both pipes private.
+2. Send only a JSON object with the text field holding the approved handoff.
+   Capture message events in arrival order, including commentary. Check tool
+   results. Only a complete event confirms completion. Check the last final
+   message for a stop before an exact mirror back on that same pipe.
+3. After all exploration, use {"text":"…","review":true} for every interview
+   question. Tool calls are denied from then on. Close stdin when finished.
+   Sessions are ephemeral. A closed pipe cannot resume a conversation. Keep
+   the live controller for authorized continuation when available.
+4. A startup refusal, failed sign-in, missing environment proof, changed
+   permissions, lost pipe or incomplete turn stops this route. Never retry
+   an uncertain turn. If renewal needs a write, stop and have the trusted
+   host renew outside the flight. Recheck before any newly authorized start.
+   Never fall back to copying credentials, sharing writable homes, a new
+   device login or the parent chat. Remove spent queues after review.
+
+For a deployment check use two fresh disposable sessions with different
+labels. Verify each own thread, reject cross-reads, run separate public
+searches and HTTPS reads, check offline calculations, then compare exact
+returns with user-message events. Check a text-only launch and a blocked
+tool request. Complete the test and discard those sessions before launch.
