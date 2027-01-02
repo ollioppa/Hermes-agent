@@ -1,4 +1,0 @@
-interface:
-  display_name: "Drill"
-  short_description: "Investigate a claim and check what the answer leaves open"
-  default_prompt: "Use $drill to investigate my question, test the decisive assumption and keep the open questions."

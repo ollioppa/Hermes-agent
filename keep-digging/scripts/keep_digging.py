@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drill CLI. All structured input is JSON from the trusted host on stdin."""
+"""Keep Digging CLI. All structured input is JSON from the trusted host on stdin."""
 import json
 import os
 from pathlib import Path
@@ -20,7 +20,7 @@ def request():
 
 def main(args):
     if not args or args[0] in ("help","--help"):
-        return "drill.py preview | init/step/status/read/serve/claim/return/source/sources/web/answer/stop/report/points/follow RUN [arg] — see references/usage.md"
+        return "keep_digging.py preview | init/step/status/read/serve/claim/return/source/sources/web/answer/stop/report/points/follow RUN [arg] — see references/usage.md"
     action=args[0]
     if action=="preview":
         return preview(validate(request()))
@@ -76,5 +76,5 @@ if __name__=="__main__":
         if result is not None:
             print(result if isinstance(result,str) else dump(result))
     except (ValueError,TypeError,KeyError,IndexError,OSError,RuntimeError,sqlite3.Error) as err:
-        print("Drill:",err,file=sys.stderr)
+        print("Keep Digging:",err,file=sys.stderr)
         sys.exit(1)

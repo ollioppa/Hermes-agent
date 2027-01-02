@@ -7,8 +7,10 @@ from budget import require
 
 
 def locate(name, variable):
-    if os.getenv(variable):
-        paths=[Path(os.environ[variable]).expanduser()]
+    legacy=variable.replace("KEEP_DIGGING_","DRILL_",1)
+    location=os.environ.get(variable,os.environ.get(legacy))
+    if location:
+        paths=[Path(location).expanduser()]
     else:
         paths=list(Path(__file__).resolve().parents[2].iterdir())
     valid=[]
@@ -24,7 +26,7 @@ def locate(name, variable):
 
 
 def flight():
-    return locate("free-flight","DRILL_FLIGHT")
+    return locate("free-flight","KEEP_DIGGING_FLIGHT")
 
 
 def invitation():
@@ -37,7 +39,7 @@ def invitation():
 def method(language):
     sys.path.insert(0,str(flight()/'scripts'))
     from nicht_glaetten import items
-    return items(2,'first-return',locate("claim-vs-evidence","DRILL_METHOD"),lang=language)
+    return items(2,'first-return',locate("claim-vs-evidence","KEEP_DIGGING_METHOD"),lang=language)
 
 
 def capabilities(c,role):

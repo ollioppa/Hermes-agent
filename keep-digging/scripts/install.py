@@ -40,16 +40,18 @@ def main():
     if base.is_relative_to(ROOT.parent):
         parser.error("Choose a skills folder outside the source collection")
     base.mkdir(mode=0o700,parents=True,exist_ok=True)
-    if (base/"drill").exists() or (base/"drill").is_symlink():
-        parser.error("Drill already exists. Review it before upgrading.")
+    if (base/"keep-digging").exists() or (base/"keep-digging").is_symlink():
+        parser.error("Keep Digging already exists. Review it before upgrading.")
     for name in DEPS:
         destination=base/name
         if not destination.exists() and args.include_dependencies:
             install(ROOT.parent/name,destination)
         if destination.is_symlink() or not (destination/"SKILL.md").is_file():
             parser.error("Install the trusted dependency first: "+name)
-    install(ROOT,base/"drill")
-    print("Drill installed in",base/"drill")
+    install(ROOT,base/"keep-digging")
+    if (base/"drill"/"SKILL.md").is_file():
+        print("Previous Drill installation left unchanged. Check /keep-digging before switching.")
+    print("Keep Digging installed in",base/"keep-digging")
 
 
 if __name__=="__main__":

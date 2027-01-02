@@ -1,0 +1,4 @@
+interface:
+  display_name: "Keep Digging"
+  short_description: "Investigate a claim and check what the answer leaves open"
+  default_prompt: "$keep-digging"
