@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 118" role="img" aria-labelledby="t d">
+<title id="t">How Drill checks an answer</title>
+<desc id="d">Read the opening. Investigate the decisive question. Inspect the finished answer from a fresh perspective.</desc>
+<rect width="760" height="118" fill="#102535" rx="14"/>
+<path d="M66 33H693" stroke="#7994a5" stroke-width="2"/>
+<path d="M233 28l9 5-9 5m255-10 9 5-9 5" fill="none" stroke="#f6ca7e" stroke-width="3"/>
+<g fill="#80dfd6"><circle cx="125" cy="33" r="9"/><circle cx="635" cy="33" r="9"/></g><circle cx="380" cy="33" r="9" fill="#f6ca7e"/>
+<g text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-weight="bold" font-size="21">
+<text x="125" y="72">Explore</text><text x="380" y="72">Test</text><text x="635" y="72">Look again</text></g>
+<g text-anchor="middle" fill="#bfdae8" font-family="sans-serif" font-size="16"><text x="125" y="98">Open the question</text><text x="380" y="98">Check the premise</text><text x="635" y="98">Name what is missing</text></g></svg>

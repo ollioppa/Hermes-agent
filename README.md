@@ -1,6 +1,6 @@
 # AI-assisted work you can inspect, verify, and resume
 
-Eight practical projects by **Roland Chotika**, developed with AI assistance. Turn an unclear question into a useful handoff, challenge a consequential decision, or deliver a change with evidence you can return to later.
+Nine practical projects by **Roland Chotika**, developed with AI assistance. Turn an unclear question into a useful handoff, challenge a consequential decision, or deliver a change with evidence you can return to later.
 
 ![Free Flight starts from an aim, alone or with independent agents. Claim vs. Evidence checks conflicting evidence. Two areas: clarify, challenge and deliver work; collect market data and research opportunities. Documentation Guide helps explain either.](docs/project-map.svg)
 
@@ -9,6 +9,10 @@ Eight practical projects by **Roland Chotika**, developed with AI assistance. Tu
 **Prefer to stay on GitHub? [See a worked before-and-after example](documentation-guide/example.md).** No installation or account needed. It shows the collection's underlying approach: make the inputs, result and checks inspectable—not just the assistant's final answer.
 
 ## Pick the problem you have
+
+### “Does the answer still address my question?”
+
+- **[Drill](drill/README.md#quickstart)** explores the question, checks the strongest premise in the proposed answer and identifies what remains open. Follow one gap later. [Try the example](https://ollioppa.github.io/Hermes-agent/drill/walkthrough.html#example) or [install with Free Flight and Claim vs. Evidence](drill/README.md#setup).
 
 ### “Why does the AI keep refining the same idea?”
 
@@ -55,6 +59,7 @@ Choose one project; there is no shared installer or Python environment. Agent wo
 Each project includes a self-contained walkthrough. Open it directly below—no download or account required. You can also download the HTML from the repository for offline use. No project code runs when you open it.
 
 - [Claim vs. Evidence walkthrough](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html) · [Quickstart](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html#try) · [Explore sources](https://ollioppa.github.io/Hermes-agent/claim-vs-evidence/walkthrough.html#sources) · [Manifest](claim-vs-evidence/walkthrough.json)
+- [Drill walkthrough](https://ollioppa.github.io/Hermes-agent/drill/walkthrough.html) · [Quickstart](https://ollioppa.github.io/Hermes-agent/drill/walkthrough.html#try) · [Explore sources](https://ollioppa.github.io/Hermes-agent/drill/walkthrough.html#sources) · [Manifest](drill/walkthrough.json)
 - [Free Flight walkthrough](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html) · [Quickstart](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html#try) · [Explore sources](https://ollioppa.github.io/Hermes-agent/free-flight/walkthrough.html#sources) · [Manifest](free-flight/walkthrough.json)
 - [Discovery walkthrough](https://ollioppa.github.io/Hermes-agent/project-discovery/walkthrough.html)
 - [Council walkthrough](https://ollioppa.github.io/Hermes-agent/decision-council/walkthrough.html)
@@ -63,7 +68,7 @@ Each project includes a self-contained walkthrough. Open it directly below—no 
 - [Radar walkthrough](https://ollioppa.github.io/Hermes-agent/opportunity-radar/walkthrough.html)
 - [Documentation method walkthrough](https://ollioppa.github.io/Hermes-agent/documentation-guide/walkthrough.html)
 
-All eight walkthroughs refer to a fixed source revision. They show how each project works without running it. Free Flight and Claim vs. Evidence have English navigation and searchable offline sources. The other six use German navigation. The comparison in Claim vs. Evidence uses invented numbers. Each HTML file has a JSON manifest alongside it.
+All nine walkthroughs refer to a fixed source revision. They show how each project works without running it. Drill, Free Flight and Claim vs. Evidence have English navigation and searchable offline sources. The other six use German navigation. The comparison in Claim vs. Evidence uses invented numbers. Each HTML file has a JSON manifest alongside it.
 
 <details>
 <summary><strong>Verification, provenance and limits</strong></summary>
@@ -75,6 +80,7 @@ All eight walkthroughs refer to a fixed source revision. They show how each proj
 - **Documentation Guide:** method preservation reviewed; example commands executed; local links and packaged entry files checked.
 - **Workflow projects:** local nominal checks saved a Discovery report, completed the Council coordinator using explicitly synthetic role responses, and completed a small text change with Delivery verification. These do not establish live model execution or universal host compatibility.
 - **Claim vs. Evidence** checks individual observations against a claim and its comparison group. [Review the boundaries](claim-vs-evidence/DESIGN.md).
+- **Drill** checks how an answer changes under review. [See the role order, shared evidence and follow-up rules](drill/DESIGN.md).
 - **Free Flight** combines independent exploration, optional context samples and local chance events with a separate review. [See the checks and host limits](free-flight/DESIGN.md).
 - **Earlier walkthroughs:** all six passed recorded desktop and mobile browser checks. This establishes tested navigation and layout behavior, not independent reader comprehension.
 
