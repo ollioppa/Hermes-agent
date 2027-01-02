@@ -1,0 +1,155 @@
+{
+  "kind": "complete-walkthrough",
+  "version": 2,
+  "title": "Keep Digging",
+  "target_commit": "2bf3273f878949903f43bc468692bfc9a26b9c09",
+  "product_contract": "Explore before coordinating. Check the actual synthesis, then inspect gaps independently.",
+  "authority": "Public Keep Digging sources at target_commit. Both dependencies are separate.",
+  "side_effect_boundary": "Read-only offline demonstration with an invented visitor sample. No live agent work.",
+  "scenario": {
+    "boundary": "No native Hermes run is presented."
+  },
+  "stages": [
+    {
+      "id": "Explore",
+      "title": "Whose waiting time?",
+      "purpose": "The opening raises a distinction. A change among recorded visitors may say little about evening visitors. The coordinator and the argument role receive this opening separately.",
+      "artifact": "Keep the evening question in view."
+    },
+    {
+      "id": "Test",
+      "title": "Which records cover the claim?",
+      "purpose": "One helper can check which times were sampled. A second can check the calculation. The joint reviewer waits until both finish. The argument role then writes a provisional answer and the coordinator checks the exact premise.",
+      "artifact": "The recorded average fell by six minutes. No evening is represented."
+    },
+    {
+      "id": "Look again",
+      "title": "Does the conclusion reach too far?",
+      "purpose": "The closing flight reads a neutral version of the result. It can ask whether comparable evening records exist for both periods. The main conversation weighs the gap and answers the original question.",
+      "artifact": "The daytime records cannot establish an evening improvement."
+    },
+    {
+      "id": "Follow up",
+      "title": "What would change the answer?",
+      "purpose": "Select Q1 to check whether comparable evening samples exist. Record what you found, its effect on the original answer and what remains open. A scoped check can reuse the record without another full investigation.",
+      "artifact": "Q1 remains open until the evening comparison is available."
+    }
+  ],
+  "inventory": [
+    {
+      "path": "keep-digging/DESIGN.md",
+      "sha256": "dd0703564c982f79300bda1e58b699ea88e71a1a9ae85f3ee0ab120375f94f96",
+      "bytes": 9530
+    },
+    {
+      "path": "keep-digging/LICENSE",
+      "sha256": "72afdb93faff9bc89c0e851aec471c1874ec6f9f060f0f36b7012872468f4825",
+      "bytes": 1071
+    },
+    {
+      "path": "keep-digging/README.md",
+      "sha256": "33dcfc9b0e95b2fa7aa834b0049c5ee5cb961a6fe5185acad9ed8398ae45bcd3",
+      "bytes": 6830
+    },
+    {
+      "path": "keep-digging/SKILL.md",
+      "sha256": "e16c47b57c1f7d0c88b6268e3e7b65ecc03b3a82feae007286a08c1abb554040",
+      "bytes": 4322
+    },
+    {
+      "path": "keep-digging/agents/openai.yaml",
+      "sha256": "27f9c6d1464570ee7d7037e5cc8fdbe5cc1d930eb20523d70eaf93377b42ee8b",
+      "bytes": 157
+    },
+    {
+      "path": "keep-digging/map.svg",
+      "sha256": "297e94d2bd4ce1c01307552344366052e61ddac8a90b8304da4dfe20c23695e4",
+      "bytes": 1052
+    },
+    {
+      "path": "keep-digging/references/de.md",
+      "sha256": "4f376eb56ce1a26bb9854800607e198bde1c57a75255198ce38a8849c454acbd",
+      "bytes": 2613
+    },
+    {
+      "path": "keep-digging/references/usage.md",
+      "sha256": "da5d5f71743841882c466bf911355b7fa76d4c3c0b01bdc18189dd015dff4631",
+      "bytes": 12106
+    },
+    {
+      "path": "keep-digging/roles/argumentation.md",
+      "sha256": "895f4260a21854d263d0aa9ac2fbadc77f88f91a2a99c9ad045a0cea3467e4b6",
+      "bytes": 661
+    },
+    {
+      "path": "keep-digging/roles/conclusion.md",
+      "sha256": "ab2a2aa404d877eef0f9c007c382da228d20245ca45f817a968e899678052031",
+      "bytes": 629
+    },
+    {
+      "path": "keep-digging/roles/coordinator.md",
+      "sha256": "2dbf52d5e65b582552b1edc7d7c851eeb69d27463086068d74804b8fbdafa7d1",
+      "bytes": 982
+    },
+    {
+      "path": "keep-digging/roles/helper.md",
+      "sha256": "3b51f6e21eb2a467d0c7e7a9f76cc1305fc887f94db65800350a559872128eed",
+      "bytes": 342
+    },
+    {
+      "path": "keep-digging/roles/reviewer.md",
+      "sha256": "3a1b369191a5ee0707a28b57790707ad44648de62039f78f7c52d43fc6ca86cb",
+      "bytes": 439
+    },
+    {
+      "path": "keep-digging/scripts/budget.py",
+      "sha256": "9d67b4947366db5fac4623c002cbb42a4260874a7422ff5487ac6445312e4455",
+      "bytes": 2015
+    },
+    {
+      "path": "keep-digging/scripts/keep_digging.py",
+      "sha256": "d50246bf35e56b2867d0755275d111407ece19a3352bb1a26e43a2eb3e9d6027",
+      "bytes": 2780
+    },
+    {
+      "path": "keep-digging/scripts/flight_adapter.py",
+      "sha256": "29d54b72c267b672e237128040beb81ecbc7968530bbc87b10d45ed2c764925b",
+      "bytes": 1685
+    },
+    {
+      "path": "keep-digging/scripts/install.py",
+      "sha256": "85d7d084af67a521b00e8d5ab2168fec3e4acff81abb710c355682fef8b3400c",
+      "bytes": 2505
+    },
+    {
+      "path": "keep-digging/scripts/orchestrator.py",
+      "sha256": "57b4c29712f5ac0f5c31041b5fdc7fc808c0fea9af420453c72adf4c19136a81",
+      "bytes": 8796
+    },
+    {
+      "path": "keep-digging/scripts/report.py",
+      "sha256": "48727a3bfe9b342f6df245948422ac8e80d1756c1707c0d4b2a9f397c09618ac",
+      "bytes": 2945
+    },
+    {
+      "path": "keep-digging/scripts/runtime.py",
+      "sha256": "b2a63c003e0c8b3dc5f6ca433f2a3182d22aaba8097de6226f347a75e562fb9c",
+      "bytes": 7094
+    },
+    {
+      "path": "keep-digging/scripts/sources.py",
+      "sha256": "eee008787467987aed00e054154c5d08cd6aff52978558394b8d97fce7fb2d5a",
+      "bytes": 1644
+    },
+    {
+      "path": "keep-digging/scripts/storage.py",
+      "sha256": "383363317b664e035e179868bbfe0e0916ea3249527434ed35b87b77e336a86a",
+      "bytes": 6988
+    },
+    {
+      "path": "keep-digging/tests/test_keep_digging.py",
+      "sha256": "df3ed41ab8257d219eeca5b4341ce4c69986f09c8dcd246198d29ab216336693",
+      "bytes": 5767
+    }
+  ]
+}
