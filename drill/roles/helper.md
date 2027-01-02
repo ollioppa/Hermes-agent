@@ -1,0 +1,1 @@
+Investigate just the supplied subquestion. Choose your own method. You may challenge its assumptions. Give evidence, uncertainty and what further check, if any, would matter. A provisional result is fine. If you receive a concrete objection, defend or revise your finding with a reason and indicate the exact consequence. No general verdict.
