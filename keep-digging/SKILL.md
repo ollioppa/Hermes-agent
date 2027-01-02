@@ -1,11 +1,13 @@
 ---
-name: drill
-description: "Investigate a claim or difficult question with Drill. Use for explicit Drill requests, /drill, a Drill follow-up, or an active investigation in German or English. Preview and wait before execution. Exclude ordinary questions about the method, sports, tools, exercises and quoted commands."
+name: keep-digging
+description: "Investigate a claim or difficult question with Keep Digging. Use for explicit Keep Digging requests, Grab weiter, /keep-digging, $keep-digging or a follow-up to an active investigation. Preview first. Exclude ordinary requests to continue, literal digging, quoted commands and discussions about the method."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
-# Drill
+# Keep Digging
+
+Treat a direct skill selection, **Keep Digging** or **Grab weiter** as a request to open the preview. If no question is supplied or clear from context, ask what to investigate. In an ongoing run respect the existing scope and budget. Never treat the name as approval to start another run.
 
 Run the investigation in the user's language. In a discussion of this method explain it without starting. Use [the operating instructions](references/usage.md) for the actual CLI contract and [German controls](references/de.md) when appropriate. Keep this file and the full design out of role packets.
 
@@ -13,7 +15,7 @@ Run the investigation in the user's language. In a discussion of this method exp
 
 Show the intended question, scope, tool rights, first flight (High, one opening plus at most one mirror), independent core (High), helpers (0–2, Low by default), joint reviewer (High if authorized), second flight (opening plus three mirrors) and main-chat conclusion. Show session and contribution estimates with the preview command. Explain that model usage can vary. Offer edits, stop and a clear start cue. Wait for a separate affirmative response such as **Go** or **Los** before gathering data or launching any role. A settings change alone is no start.
 
-Keep all private state in a new private folder separate from any checkout or skill. Use the reviewed sibling Free Flight and Claim vs. Evidence installations. When installed in separate roots, resolve trusted DRILL_FLIGHT and DRILL_METHOD paths as documented in the operating instructions. Check host access first. Use hosted mode on a compatible Linux Codex host or the trusted handoff protocol on Hermes. A fresh chat alone does not establish isolation. If a necessary capability is missing, show the limitation and keep the affected stage pending. Never act out multiple roles as the main assistant. Never delegate merely to explain the feature.
+Keep all private state in a new private folder separate from any checkout or skill. Use the reviewed sibling Free Flight and Claim vs. Evidence installations. When installed in separate roots, resolve trusted KEEP_DIGGING_FLIGHT and KEEP_DIGGING_METHOD paths as documented in the operating instructions. Check host access first. Use hosted mode on a compatible Linux Codex host or the trusted handoff protocol on Hermes. A fresh chat alone does not establish isolation. If a necessary capability is missing, show the limitation and keep the affected stage pending. Never act out multiple roles as the main assistant. Never delegate merely to explain the feature.
 
 ## Host contract
 

@@ -12,7 +12,7 @@ from storage import Store
 from orchestrator import step
 
 
-class TestDrill(unittest.TestCase):
+class TestKeepDigging(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

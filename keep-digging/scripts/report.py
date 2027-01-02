@@ -31,7 +31,7 @@ def follow(s,data):
 def render(s):
     de=s.c['language']=="de"
     status=s.status()
-    out=["# Drill · "+status["phase"],s.c["question"]]
+    out=["# Keep Digging · "+status["phase"],s.c["question"]]
     out.extend(i['body'] for i in s.rows("SELECT body FROM findings"))
     if status['reason']:
         out.append(status['reason'])
